@@ -516,12 +516,26 @@ export default function SeatPerspective3D({
   };
 
   // Fullscreen toggle
+  const isNativeApp =
+    typeof window !== "undefined" &&
+    (Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
+      window.location.protocol === "capacitor:" ||
+      window.location.protocol === "ionic:");
+
   const handleToggleFullscreen = () => {
     if (!containerRef.current) return;
+    if (isNativeApp || !containerRef.current.requestFullscreen) {
+      setIsFullscreen((prev) => !prev);
+      return;
+    }
     if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
+      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {
+        setIsFullscreen((prev) => !prev);
+      });
     } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
+      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {
+        setIsFullscreen(false);
+      });
     }
   };
 
@@ -538,7 +552,10 @@ export default function SeatPerspective3D({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (isFullscreen) {
-          document.exitFullscreen().catch(() => {});
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+          }
+          setIsFullscreen(false);
         } else if (onClose) {
           onClose();
         }
@@ -1336,7 +1353,7 @@ export default function SeatPerspective3D({
     <div
       ref={containerRef}
       className={`relative w-full ${
-        isEmbedded
+        isEmbedded && !isFullscreen
           ? "h-full w-full overflow-hidden bg-[#2b080c] flex flex-col"
           : "fixed inset-0 z-50 flex flex-col bg-[#2b080c] text-white"
       } font-sans select-none touch-none`}
