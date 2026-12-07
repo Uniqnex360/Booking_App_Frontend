@@ -241,7 +241,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#F5F5F5] text-slate-900 pb-20 md:pb-0 font-sans">
       <Header />
 
-      <div className="pt-16 lg:pt-[104px]">
+      <div className="pt-[calc(80px+env(safe-area-inset-top,0px))] lg:pt-[104px]">
         <section className="bg-white pb-6 pt-2">
           <div className="relative h-[180px] sm:h-[260px] md:h-[320px] max-w-[1240px] mx-auto overflow-hidden rounded-xl shadow-sm cursor-pointer group">
             {heroBanners.map((banner, idx) => (
