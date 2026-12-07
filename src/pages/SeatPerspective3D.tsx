@@ -1569,7 +1569,13 @@ export default function SeatPerspective3D({
         <canvas ref={canvasRef} className="w-full h-full block outline-none touch-none" />
 
         {/* Hint Pill */}
-        <div className="absolute left-2.5 sm:left-4 bottom-28 sm:bottom-28 z-20 pointer-events-none flex items-center gap-1.5 text-[10px] sm:text-[11px] text-rose-200/80 bg-[#1a0407]/90 backdrop-blur-xs px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-rose-900/40 shadow-sm">
+        <div
+          className={`absolute left-2.5 sm:left-4 z-20 pointer-events-none flex items-center gap-1.5 text-[10px] sm:text-[11px] text-rose-200/80 bg-[#1a0407]/90 backdrop-blur-xs px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-rose-900/40 shadow-sm ${
+            viewMode === "from_seat" && (selectedSeats.length > 1 || selectedSeats.length === 0)
+              ? "bottom-[calc(11.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-40"
+              : "bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-28"
+          }`}
+        >
           <span>Tap seat to preview • Drag/pinch to look around</span>
         </div>
       </div>
@@ -1614,7 +1620,7 @@ export default function SeatPerspective3D({
 
       {/* Multi-seat switcher in "From my seat" mode */}
       {viewMode === "from_seat" && selectedSeats.length > 1 && (
-        <div className="absolute bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:bottom-24 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
+        <div className="absolute bottom-[calc(8.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-28 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
           <div className="flex items-center gap-1.5 bg-[#1a0407]/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-rose-900/50 shadow-xl pointer-events-auto max-w-[calc(100vw-2rem)] overflow-x-auto scrollbar-none">
             <span className="text-[10px] text-rose-200/60 uppercase font-bold mr-1 shrink-0">Viewing:</span>
             {selectedSeats.map((s) => {
@@ -1642,7 +1648,7 @@ export default function SeatPerspective3D({
 
       {/* "From my seat" Empty Prompt if no seat is selected */}
       {viewMode === "from_seat" && selectedSeats.length === 0 && (
-        <div className="absolute bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:bottom-24 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
+        <div className="absolute bottom-[calc(8.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-28 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
           <div className="bg-[#1a0407]/95 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-rose-800/40 text-center shadow-xl pointer-events-auto max-w-[calc(100vw-2rem)]">
             <p className="text-[11px] sm:text-xs text-rose-300 font-medium">
               Tap any seat in 3D to preview your view from that seat
