@@ -371,7 +371,7 @@ export default function FoodPage() {
                     onChange={(e) => setContactEmail(e.target.value.trim())}
                     placeholder="name@example.com"
                     type="email"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#7B1E3D] focus:ring-1 focus:ring-[#7B1E3D]"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]"
                   />
                   {contactEmail.length > 0 && !/^\S+@\S+\.\S+$/.test(contactEmail) && (
                     <p className="text-[11px] text-rose-500 mt-1 font-medium flex items-center gap-1">
@@ -396,7 +396,7 @@ export default function FoodPage() {
                       placeholder="10-digit mobile number"
                       inputMode="tel"
                       maxLength={10}
-                      className="w-full pl-14 pr-3 py-2 text-sm border border-gray-300 rounded-lg outline-none focus:border-[#7B1E3D] focus:ring-1 focus:ring-[#7B1E3D]"
+                      className="w-full pl-14 pr-3 py-2 text-sm border border-gray-300 rounded-lg outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]"
                     />
                   </div>
                   {contactPhone.length > 0 && !isValidIndianMobile(contactPhone) && (
@@ -418,7 +418,7 @@ export default function FoodPage() {
             {/* Right Column: Order Breakdown & Payment Button */}
             <div className="bg-white rounded-xl border border-gray-200 h-fit shadow-xs overflow-hidden">
               <div className="px-4 py-3 border-b border-gray-100 text-sm font-bold flex items-center gap-2">
-                <Ticket className="h-4 w-4 text-[#7B1E3D]" />
+                <Ticket className="h-4 w-4 text-[#6D28D9]" />
                 <span>Order Summary</span>
               </div>
               <div className="p-4 space-y-3 text-xs">
@@ -464,7 +464,7 @@ export default function FoodPage() {
                 {/* Amount Payable */}
                 <div className="border-t border-dashed border-gray-200 pt-3 flex justify-between text-sm">
                   <span className="font-bold text-gray-900">Amount Payable</span>
-                  <span className="font-black text-[#7B1E3D] text-base">
+                  <span className="font-black text-[#6D28D9] text-base">
                     {formatRupees(
                       (booking.total_paise || booking.ticket_paise || 0) +
                         Object.entries(cart).reduce((acc, [id, q]) => {
@@ -483,7 +483,7 @@ export default function FoodPage() {
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
-                    className="text-[#7B1E3D] underline font-medium hover:text-[#5C0F2A] cursor-pointer"
+                    className="text-[#6D28D9] underline font-medium hover:text-[#8B5CF6] cursor-pointer"
                   >
                     Terms of Service
                   </button>{" "}
@@ -491,7 +491,7 @@ export default function FoodPage() {
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
-                    className="text-[#7B1E3D] underline font-medium hover:text-[#5C0F2A] cursor-pointer"
+                    className="text-[#6D28D9] underline font-medium hover:text-[#8B5CF6] cursor-pointer"
                   >
                     Cancellation Policy
                   </button>
@@ -501,7 +501,7 @@ export default function FoodPage() {
                   type="button"
                   onClick={startPay}
                   disabled={saving}
-                  className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] active:bg-[#43071c] disabled:opacity-60 text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition"
+                  className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] active:bg-[#43071c] disabled:opacity-60 text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition"
                 >
                   {saving ? (
                     <>

@@ -7,10 +7,10 @@
 
 @layer base {
   :root {
-    --primary-wine: #7B1E3D;
-    --primary-wine-hover: #5C0F2A;
-    --primary-wine-light: #FDF2F4;
-    --primary-wine-muted: #A33A5C;
+    --primary-wine: #6D28D9;
+    --primary-wine-hover: #8B5CF6;
+    --primary-wine-light: #F5F3FF;
+    --primary-wine-muted: #7C3AED;
     --surface: #FFFFFF;
     --text-primary: #222222;
     --text-secondary: #666666;
@@ -24,7 +24,7 @@
     --popover: 40 30% 99%;
     --popover-foreground: 30 15% 12%;
 
-    --primary: 349 60% 28%;
+    --primary: 263 70% 50%;
     --primary-foreground: 40 30% 98%;
 
     --secondary: 30 20% 94%;
@@ -33,7 +33,7 @@
     --muted: 30 15% 93%;
     --muted-foreground: 30 10% 42%;
 
-    --accent: 349 55% 38%;
+    --accent: 262 83% 58%;
     --accent-foreground: 40 30% 98%;
 
     --destructive: 0 72% 50%;
@@ -47,9 +47,9 @@
 
     --border: 30 15% 88%;
     --input: 30 15% 86%;
-    --ring: 349 60% 28%;
+    --ring: 263 70% 50%;
 
-    --chart-1: 349 60% 45%;
+    --chart-1: 262 83% 58%;
     --chart-2: 30 40% 55%;
     --chart-3: 142 30% 40%;
     --chart-4: 38 70% 60%;
@@ -57,39 +57,39 @@
 
     --radius: 0.625rem;
 
-    --wine-50: 349 60% 96%;
-    --wine-100: 349 55% 90%;
-    --wine-200: 349 55% 80%;
-    --wine-300: 349 55% 68%;
-    --wine-400: 349 58% 52%;
-    --wine-500: 349 60% 42%;
-    --wine-600: 349 62% 34%;
-    --wine-700: 349 65% 28%;
-    --wine-800: 349 68% 22%;
-    --wine-900: 349 70% 16%;
-    --wine-950: 350 75% 10%;
+    --wine-50: 250 100% 98%;
+    --wine-100: 251 91% 95%;
+    --wine-200: 251 95% 92%;
+    --wine-300: 252 95% 85%;
+    --wine-400: 255 92% 76%;
+    --wine-500: 258 90% 66%;
+    --wine-600: 262 83% 58%;
+    --wine-700: 263 70% 50%;
+    --wine-800: 263 69% 42%;
+    --wine-900: 264 67% 35%;
+    --wine-950: 261 73% 23%;
   }
 
   .dark {
-    --background: 350 40% 6%;
+    --background: 262 40% 6%;
     --foreground: 40 30% 95%;
 
-    --card: 350 38% 9%;
+    --card: 262 38% 9%;
     --card-foreground: 40 30% 95%;
 
-    --popover: 350 38% 9%;
+    --popover: 262 38% 9%;
     --popover-foreground: 40 30% 95%;
 
-    --primary: 349 55% 48%;
+    --primary: 258 90% 66%;
     --primary-foreground: 40 30% 98%;
 
-    --secondary: 350 25% 16%;
+    --secondary: 262 25% 16%;
     --secondary-foreground: 40 30% 92%;
 
-    --muted: 350 22% 18%;
+    --muted: 262 22% 18%;
     --muted-foreground: 30 12% 62%;
 
-    --accent: 349 50% 40%;
+    --accent: 263 70% 50%;
     --accent-foreground: 40 30% 98%;
 
     --destructive: 0 62% 42%;
@@ -101,9 +101,9 @@
     --warning: 38 75% 52%;
     --warning-foreground: 30 15% 12%;
 
-    --border: 350 22% 20%;
-    --input: 350 22% 22%;
-    --ring: 349 55% 48%;
+    --border: 262 22% 20%;
+    --input: 262 22% 22%;
+    --ring: 258 90% 66%;
   }
 }
 

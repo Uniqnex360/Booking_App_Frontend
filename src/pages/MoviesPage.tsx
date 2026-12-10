@@ -389,7 +389,7 @@ export default function MoviesPage() {
                 placeholder="Search for Movies..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#7B1E3D] focus:ring-1 focus:ring-[#7B1E3D]/30"
+                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]/30"
               />
               {search && (
                 <button
@@ -405,7 +405,7 @@ export default function MoviesPage() {
             <button
               type="button"
               onClick={() => setIsCityModalOpen(true)}
-              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#7B1E3D] flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#6D28D9] flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <span>{city?.toLowerCase() === "bangalore" || city?.toLowerCase() === "bengaluru" ? "Bengaluru" : city}</span>
               <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
@@ -416,10 +416,10 @@ export default function MoviesPage() {
               onClick={() => setIsMobileFilterOpen(true)}
               className="lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold text-gray-700 shadow-sm"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#7B1E3D]" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6D28D9]" />
               Filters
               {hasActiveFilters && (
-                <span className="w-2 h-2 rounded-full bg-[#7B1E3D]" />
+                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
               )}
             </button>
           </div>
@@ -434,7 +434,7 @@ export default function MoviesPage() {
               {hasActiveFilters && (
                 <button
                   onClick={clearAllFilters}
-                  className="text-xs text-[#7B1E3D] font-medium flex items-center gap-1 hover:underline"
+                  className="text-xs text-[#6D28D9] font-medium flex items-center gap-1 hover:underline"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Clear All
@@ -450,14 +450,14 @@ export default function MoviesPage() {
               >
                 <span className="flex items-center gap-2">
                   <ChevronDown
-                    className={`h-4 w-4 text-[#7B1E3D] transition-transform duration-200 ${
+                    className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
                       openSections.tags ? "rotate-0" : "-rotate-90"
                     }`}
                   />
                   Release Type
                 </span>
                 {selectedTag !== "all" && (
-                  <span className="text-[11px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
                     1
                   </span>
                 )}
@@ -469,8 +469,8 @@ export default function MoviesPage() {
                     onClick={() => setSelectedTag("all")}
                     className={`text-xs px-3 py-1.5 rounded-md border transition ${
                       selectedTag === "all"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
-                        : "bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
                     }`}
                   >
                     All Movies <span className="opacity-75 text-[10px]">({releaseCounts.all})</span>
@@ -479,8 +479,8 @@ export default function MoviesPage() {
                     onClick={() => setSelectedTag(selectedTag === "new" ? "all" : "new")}
                     className={`text-xs px-3 py-1.5 rounded-md border transition ${
                       selectedTag === "new"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
-                        : "bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
                     }`}
                   >
                     New Releases <span className="opacity-75 text-[10px]">({releaseCounts.new})</span>
@@ -491,8 +491,8 @@ export default function MoviesPage() {
                     }
                     className={`text-xs px-3 py-1.5 rounded-md border transition ${
                       selectedTag === "re-release"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
-                        : "bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
                     }`}
                   >
                     Re-Release <span className="opacity-75 text-[10px]">({releaseCounts.reRelease})</span>
@@ -510,14 +510,14 @@ export default function MoviesPage() {
                 >
                   <span className="flex items-center gap-2">
                     <ChevronDown
-                      className={`h-4 w-4 text-[#7B1E3D] transition-transform duration-200 ${
+                      className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
                         openSections.languages ? "rotate-0" : "-rotate-90"
                       }`}
                     />
                     Languages
                   </span>
                   {selectedLanguages.length > 0 && (
-                    <span className="text-[11px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
                       {selectedLanguages.length}
                     </span>
                   )}
@@ -533,8 +533,8 @@ export default function MoviesPage() {
                           onClick={() => toggleLanguageFilter(lang)}
                           className={`text-xs px-2.5 py-1.5 rounded-md border transition flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium shadow-xs"
-                              : "bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]"
+                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium shadow-xs"
+                              : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
                           }`}
                         >
                           <span>{lang}</span>
@@ -564,14 +564,14 @@ export default function MoviesPage() {
                 >
                   <span className="flex items-center gap-2">
                     <ChevronDown
-                      className={`h-4 w-4 text-[#7B1E3D] transition-transform duration-200 ${
+                      className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
                         openSections.genres ? "rotate-0" : "-rotate-90"
                       }`}
                     />
                     Genres
                   </span>
                   {selectedGenres.length > 0 && (
-                    <span className="text-[11px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
                       {selectedGenres.length}
                     </span>
                   )}
@@ -587,8 +587,8 @@ export default function MoviesPage() {
                           onClick={() => toggleGenreFilter(genre)}
                           className={`text-xs px-2.5 py-1.5 rounded-md border transition flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium shadow-xs"
-                              : "bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]"
+                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium shadow-xs"
+                              : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
                           }`}
                         >
                           <span>{genre}</span>
@@ -618,14 +618,14 @@ export default function MoviesPage() {
                 >
                   <span className="flex items-center gap-2">
                     <ChevronDown
-                      className={`h-4 w-4 text-[#7B1E3D] transition-transform duration-200 ${
+                      className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
                         openSections.certificates ? "rotate-0" : "-rotate-90"
                       }`}
                     />
                     Certification
                   </span>
                   {selectedCertificates.length > 0 && (
-                    <span className="text-[11px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
                       {selectedCertificates.length}
                     </span>
                   )}
@@ -641,8 +641,8 @@ export default function MoviesPage() {
                           onClick={() => toggleCertificateFilter(cert)}
                           className={`text-xs px-2.5 py-1.5 rounded-md border transition flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium shadow-xs"
-                              : "bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]"
+                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium shadow-xs"
+                              : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
                           }`}
                         >
                           <span>{cert}</span>
@@ -684,7 +684,7 @@ export default function MoviesPage() {
                 {hasActiveFilters && (
                   <button
                     onClick={clearAllFilters}
-                    className="mt-4 bg-[#7B1E3D] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#d83552] transition"
+                    className="mt-4 bg-[#6D28D9] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#d83552] transition"
                   >
                     Reset All Filters
                   </button>
@@ -717,7 +717,7 @@ export default function MoviesPage() {
                       {(movie.rating != null || movie.external_rating != null) && (
                         <div className="absolute bottom-0 inset-x-0 bg-black/80 px-2.5 py-1.5 flex items-center justify-between text-white text-[11px]">
                           <div className="flex items-center gap-1">
-                            <Star className="h-3 w-3 text-[#7B1E3D] fill-[#7B1E3D]" />
+                            <Star className="h-3 w-3 text-[#6D28D9] fill-[#6D28D9]" />
                             <span className="font-bold">
                               {movie.rating != null
                                 ? `${movie.rating}/10`
@@ -734,7 +734,7 @@ export default function MoviesPage() {
                     {/* Movie Info */}
                     <div className="pt-2.5 flex-1 flex flex-col justify-between">
                       <div>
-                        <h3 className="font-bold text-sm sm:text-base text-gray-900 line-clamp-1 group-hover:text-[#7B1E3D] transition leading-snug">
+                        <h3 className="font-bold text-sm sm:text-base text-gray-900 line-clamp-1 group-hover:text-[#6D28D9] transition leading-snug">
                           {movie.title}
                         </h3>
                         <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5 flex items-center gap-1.5">
@@ -794,7 +794,7 @@ export default function MoviesPage() {
                     onClick={() => setSortBy("popularity")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       sortBy === "popularity"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -804,7 +804,7 @@ export default function MoviesPage() {
                     onClick={() => setSortBy("rating")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       sortBy === "rating"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -814,7 +814,7 @@ export default function MoviesPage() {
                     onClick={() => setSortBy("latest")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       sortBy === "latest"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -833,7 +833,7 @@ export default function MoviesPage() {
                     onClick={() => setSelectedTag("all")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       selectedTag === "all"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -846,7 +846,7 @@ export default function MoviesPage() {
                     onClick={() => setSelectedTag(selectedTag === "new" ? "all" : "new")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       selectedTag === "new"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -861,7 +861,7 @@ export default function MoviesPage() {
                     }
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       selectedTag === "re-release"
-                        ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -888,7 +888,7 @@ export default function MoviesPage() {
                           onClick={() => toggleLanguageFilter(lang)}
                           className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                               : "bg-white border-gray-200 text-gray-700"
                           }`}
                         >
@@ -918,7 +918,7 @@ export default function MoviesPage() {
                           onClick={() => toggleGenreFilter(genre)}
                           className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                               : "bg-white border-gray-200 text-gray-700"
                           }`}
                         >
@@ -948,7 +948,7 @@ export default function MoviesPage() {
                           onClick={() => toggleCertificateFilter(cert)}
                           className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium"
+                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
                               : "bg-white border-gray-200 text-gray-700"
                           }`}
                         >
@@ -973,7 +973,7 @@ export default function MoviesPage() {
               </button>
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 py-3 text-xs font-bold text-white bg-[#7B1E3D] rounded-lg shadow-sm"
+                className="flex-1 py-3 text-xs font-bold text-white bg-[#6D28D9] rounded-lg shadow-sm"
               >
                 Apply
               </button>

@@ -409,7 +409,7 @@
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <Link
               to="/partner/dashboard"
-              className="mb-4 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-[#5C0F2A]"
+              className="mb-4 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-[#8B5CF6]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to dashboard
@@ -436,9 +436,9 @@
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all ${
                         isActive
-                          ? "border-wine-700 bg-[#7B1E3D] text-white"
+                          ? "border-wine-700 bg-[#6D28D9] text-white"
                           : isDone
-                            ? "border-wine-700 bg-[#7B1E3D]/5 text-[#7B1E3D]"
+                            ? "border-wine-700 bg-[#6D28D9]/5 text-[#6D28D9]"
                             : "border-slate-200 bg-white text-slate-500"
                       }`}
                     >
@@ -450,7 +450,7 @@
                     </div>
                     <span
                       className={`text-xs font-medium ${
-                        isActive ? "text-[#7B1E3D]" : "text-slate-500"
+                        isActive ? "text-[#6D28D9]" : "text-slate-500"
                       }`}
                     >
                       {s.label}
@@ -459,7 +459,7 @@
                   {i < steps.length - 1 && (
                     <div
                       className={`mx-2 h-0.5 flex-1 rounded-full transition-all ${
-                        step > s.id ? "bg-[#7B1E3D]" : "bg-border"
+                        step > s.id ? "bg-[#6D28D9]" : "bg-border"
                       }`}
                     />
                   )}
@@ -520,7 +520,7 @@
                                     return (
                                       <SelectItem key={cat.slug} value={cat.slug}>
                                         <span className="flex items-center gap-2">
-                                          <IconComp className="h-4 w-4 text-[#7B1E3D]" />
+                                          <IconComp className="h-4 w-4 text-[#6D28D9]" />
                                           {cat.name}
                                         </span>
                                       </SelectItem>
@@ -531,7 +531,7 @@
                                     return (
                                       <SelectItem key={value} value={value}>
                                         <span className="flex items-center gap-2">
-                                          <Icon className="h-4 w-4 text-[#7B1E3D]" />
+                                          <Icon className="h-4 w-4 text-[#6D28D9]" />
                                           {meta.label}
                                         </span>
                                       </SelectItem>
@@ -777,8 +777,8 @@
                               }}
                               className={`px-3 py-1.5 text-xs rounded-full border transition-all ${
                                 isSelected
-                                  ? "bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-sm font-semibold"
-                                  : "bg-white text-slate-700 border-slate-200 hover:border-[#7B1E3D]"
+                                  ? "bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold"
+                                  : "bg-white text-slate-700 border-slate-200 hover:border-[#6D28D9]"
                               }`}
                             >
                               {isSelected ? "✓ " : "+ "}
@@ -810,7 +810,7 @@
                               key={flag.id}
                               className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer text-xs transition-colors ${
                                 checked
-                                  ? "bg-[#FDF2F4] border-[#7B1E3D] text-[#7B1E3D] font-medium"
+                                  ? "bg-[#F5F3FF] border-[#6D28D9] text-[#6D28D9] font-medium"
                                   : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                               }`}
                             >
@@ -820,7 +820,7 @@
                                 onChange={(e) =>
                                   setValue(flag.id as any, e.target.checked)
                                 }
-                                className="rounded border-slate-300 text-[#7B1E3D] focus:ring-[#7B1E3D]"
+                                className="rounded border-slate-300 text-[#6D28D9] focus:ring-[#6D28D9]"
                               />
                               <span>{flag.label}</span>
                             </label>
@@ -1433,7 +1433,7 @@
                   <Button
                     type="button"
                     onClick={nextStep}
-                    className="rounded-xl bg-[#7B1E3D] text-sm font-semibold text-white shadow-sm hover:bg-[#5C0F2A]"
+                    className="rounded-xl bg-[#6D28D9] text-sm font-semibold text-white shadow-sm hover:bg-[#8B5CF6]"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4" />
@@ -1445,7 +1445,7 @@
   onClick={handleSubmit(onSubmit, () =>
     toast.error("Please fix the errors in the form before submitting"),
   )}
-  className="rounded-xl bg-[#7B1E3D] text-sm font-semibold text-white shadow-sm hover:bg-[#5C0F2A]"
+  className="rounded-xl bg-[#6D28D9] text-sm font-semibold text-white shadow-sm hover:bg-[#8B5CF6]"
 >
   {submitting ? (
     <Loader2 className="h-4 w-4 animate-spin" />

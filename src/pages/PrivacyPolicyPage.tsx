@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
         <div className="bg-white rounded-2xl shadow-xs border border-gray-200 p-6 sm:p-10 md:p-12">
           <div className="flex items-center justify-between border-b border-gray-100 pb-6 mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7B1E3D]/10 text-[#7B1E3D] text-xs font-bold mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6D28D9]/10 text-[#6D28D9] text-xs font-bold mb-3">
                 <Shield className="h-3.5 w-3.5" />
                 <span>Privacy & Data Protection</span>
               </div>
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
             </div>
             <Link
               to="/"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#7B1E3D] hover:underline"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#6D28D9] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Home
             </Link>
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-2">6. Contact Us</h2>
               <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#7B1E3D]" />
+                <Mail className="h-4 w-4 text-[#6D28D9]" />
                 <span>For any privacy inquiries or grievances: <strong>support@vybhz.com</strong></span>
               </p>
             </section>

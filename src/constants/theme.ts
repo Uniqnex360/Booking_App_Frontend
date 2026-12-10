@@ -1,6 +1,6 @@
 // Centralized theme color constants for Vybhz
-export const WINE_COLOR = '#7B1E3D';
-export const WINE_HOVER = '#5C0F2A';
-export const WINE_LIGHT = '#FDF2F4';
-export const WINE_MUTED = '#A33A5C';
+export const WINE_COLOR = '#6D28D9';
+export const WINE_HOVER = '#8B5CF6';
+export const WINE_LIGHT = '#F5F3FF';
+export const WINE_MUTED = '#7C3AED';
 

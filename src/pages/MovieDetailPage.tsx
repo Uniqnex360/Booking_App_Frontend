@@ -400,7 +400,7 @@ export default function MovieDetailPage() {
           </div>
           <button
             onClick={handleBookTicketsClick}
-            className="bg-[#7B1E3D] hover:bg-[#5C0F2A] active:scale-[0.98] text-white font-bold text-xs sm:text-sm px-6 sm:px-8 py-2.5 sm:py-2.5 rounded-lg transition shrink-0 shadow-md shadow-[#7B1E3D]/20 cursor-pointer"
+            className="bg-[#6D28D9] hover:bg-[#8B5CF6] active:scale-[0.98] text-white font-bold text-xs sm:text-sm px-6 sm:px-8 py-2.5 sm:py-2.5 rounded-lg transition shrink-0 shadow-md shadow-[#6D28D9]/20 cursor-pointer"
           >
             Book tickets
           </button>
@@ -581,7 +581,7 @@ export default function MovieDetailPage() {
               <div className="flex items-center gap-3 mt-5 sm:mt-8">
                 <button
                   onClick={handleBookTicketsClick}
-                  className="bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold text-sm px-8 sm:px-12 py-3 sm:py-3.5 rounded-lg transition shadow-lg shadow-[#7B1E3D]/30"
+                  className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold text-sm px-8 sm:px-12 py-3 sm:py-3.5 rounded-lg transition shadow-lg shadow-[#6D28D9]/30"
                 >
                   Book tickets
                 </button>
@@ -604,7 +604,7 @@ export default function MovieDetailPage() {
           {shouldTruncate && (
             <button
               onClick={() => setIsSynopsisExpanded(!isSynopsisExpanded)}
-              className="text-[#7B1E3D] text-xs font-bold hover:underline mt-2 inline-block cursor-pointer"
+              className="text-[#6D28D9] text-xs font-bold hover:underline mt-2 inline-block cursor-pointer"
             >
               {isSynopsisExpanded ? "Show Less" : "Read More"}
             </button>
@@ -654,7 +654,7 @@ export default function MovieDetailPage() {
             <button
               type="button"
               onClick={goToReviews}
-              className="text-[#7B1E3D] hover:text-[#5C0F2A] text-xs sm:text-sm font-semibold flex items-center gap-1 transition cursor-pointer"
+              className="text-[#6D28D9] hover:text-[#8B5CF6] text-xs sm:text-sm font-semibold flex items-center gap-1 transition cursor-pointer"
             >
               {reviews.length > 0 ? `${reviews.length} reviews` : "672 reviews"}
               <ChevronRight className="h-4 w-4" />
@@ -670,7 +670,7 @@ export default function MovieDetailPage() {
             {topHashtags.map(([tag, count]) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-gray-200 text-[#7B1E3D] text-[11px] sm:text-xs font-semibold bg-white whitespace-nowrap shadow-2xs hover:bg-gray-50 transition cursor-default"
+                className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-gray-200 text-[#6D28D9] text-[11px] sm:text-xs font-semibold bg-white whitespace-nowrap shadow-2xs hover:bg-gray-50 transition cursor-default"
               >
                 #{tag}
                 <span className="text-gray-400 font-normal">{count}</span>
@@ -753,7 +753,7 @@ export default function MovieDetailPage() {
                             onClick={() => handleReviewReaction(rId, "like")}
                             className={`flex items-center gap-1.5 transition cursor-pointer ${
                               isLiked
-                                ? "text-[#7B1E3D] font-bold"
+                                ? "text-[#6D28D9] font-bold"
                                 : "text-gray-400 hover:text-gray-700"
                             }`}
                             title={isLiked ? "Unlike" : "Helpful"}
@@ -769,7 +769,7 @@ export default function MovieDetailPage() {
                             onClick={() => handleReviewReaction(rId, "dislike")}
                             className={`flex items-center gap-1 transition cursor-pointer ${
                               reaction === "dislike"
-                                ? "text-[#7B1E3D] font-bold"
+                                ? "text-[#6D28D9] font-bold"
                                 : "text-gray-400 hover:text-gray-700"
                             }`}
                             title={
@@ -817,7 +817,7 @@ export default function MovieDetailPage() {
                   <button
                     type="button"
                     onClick={handleRateNow}
-                    className="bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white text-xs font-bold px-5 py-2.5 rounded-lg transition"
+                    className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white text-xs font-bold px-5 py-2.5 rounded-lg transition"
                   >
                     Write a review
                   </button>
@@ -838,7 +838,7 @@ export default function MovieDetailPage() {
               <button
                 type="button"
                 onClick={() => navigate(withCity("/movies", city))}
-                className="text-[#7B1E3D] hover:text-[#5C0F2A] text-xs sm:text-sm font-semibold flex items-center gap-1 transition cursor-pointer"
+                className="text-[#6D28D9] hover:text-[#8B5CF6] text-xs sm:text-sm font-semibold flex items-center gap-1 transition cursor-pointer"
               >
                 View All
                 <ChevronRight className="h-4 w-4" />
@@ -889,7 +889,7 @@ export default function MovieDetailPage() {
                       </div>
 
                       <div className="flex items-center gap-1.5 mb-1">
-                        <Star className="h-3.5 w-3.5 fill-[#7B1E3D] text-[#7B1E3D]" />
+                        <Star className="h-3.5 w-3.5 fill-[#6D28D9] text-[#6D28D9]" />
                         <span className="text-xs font-bold text-gray-900">
                           {ratingVal}
                         </span>
@@ -898,7 +898,7 @@ export default function MovieDetailPage() {
                         </span>
                       </div>
 
-                      <h3 className="text-sm font-bold text-gray-900 line-clamp-1 group-hover:text-[#7B1E3D] transition">
+                      <h3 className="text-sm font-bold text-gray-900 line-clamp-1 group-hover:text-[#6D28D9] transition">
                         {m.title}
                       </h3>
                       <p className="text-xs text-gray-500 truncate mt-0.5">
@@ -956,7 +956,7 @@ export default function MovieDetailPage() {
             </div>
             <Link
               to="/partner/become"
-              className="bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-semibold text-xs px-5 py-2.5 rounded-md transition shrink-0 cursor-pointer shadow-xs whitespace-nowrap"
+              className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold text-xs px-5 py-2.5 rounded-md transition shrink-0 cursor-pointer shadow-xs whitespace-nowrap"
             >
               Contact today!
             </Link>
@@ -1048,7 +1048,7 @@ export default function MovieDetailPage() {
                       <button
                         key={fmt}
                         onClick={() => handleSelectLangFormat(lang, fmt)}
-                        className="border border-slate-200 hover:border-[#7B1E3D] hover:bg-[#7B1E3D]/5 text-[#7B1E3D] font-semibold text-xs rounded-full px-5 py-2 transition-all shadow-sm"
+                        className="border border-slate-200 hover:border-[#6D28D9] hover:bg-[#6D28D9]/5 text-[#6D28D9] font-semibold text-xs rounded-full px-5 py-2 transition-all shadow-sm"
                       >
                         {fmt}
                       </button>
@@ -1056,7 +1056,7 @@ export default function MovieDetailPage() {
                     {formats.length > 1 && (
                       <button
                         onClick={() => handleSelectLangFormat(lang, formats[0])}
-                        className="text-xs font-semibold text-[#7B1E3D] hover:underline px-2 py-2"
+                        className="text-xs font-semibold text-[#6D28D9] hover:underline px-2 py-2"
                       >
                         Select all
                       </button>

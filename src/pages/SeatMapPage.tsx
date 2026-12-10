@@ -841,7 +841,7 @@ export default function SeatMapPage() {
 
   if (waitingRoom.inQueue) {
     return (
-      <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between selection:bg-[#7B1E3D] selection:text-white">
+      <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between selection:bg-[#6D28D9] selection:text-white">
         {/* Top Header */}
         <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md px-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -881,9 +881,9 @@ export default function SeatMapPage() {
           <div className="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-2xl backdrop-blur-lg">
             {/* Animated Radar Pulse */}
             <div className="relative mx-auto w-20 h-20 mb-6 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-2 border-[#7B1E3D]/50 animate-ping opacity-75" />
+              <div className="absolute inset-0 rounded-full border-2 border-[#6D28D9]/50 animate-ping opacity-75" />
               <div className="absolute inset-2 rounded-full border-2 border-amber-500/50 animate-pulse" />
-              <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#7B1E3D] to-amber-600 flex items-center justify-center text-white shadow-xl shadow-[#7B1E3D]/30">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#6D28D9] to-amber-600 flex items-center justify-center text-white shadow-xl shadow-[#6D28D9]/30">
                 <Users className="h-7 w-7" />
               </div>
             </div>
@@ -972,7 +972,7 @@ export default function SeatMapPage() {
             {isStale && !isSourceUnavailable && (
               <button
                 onClick={() => fetchSeatMap(true)}
-                className="text-[#7B1E3D] hover:bg-[#7B1E3D]/10 border border-[#7B1E3D]/30 px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                className="text-[#6D28D9] hover:bg-[#6D28D9]/10 border border-[#6D28D9]/30 px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> Refresh
               </button>
@@ -984,7 +984,7 @@ export default function SeatMapPage() {
             {/* Change Ticket Count Button */}
             <button
               onClick={() => setShowTicketModal(true)}
-              className="border border-[#7B1E3D] text-[#7B1E3D] hover:bg-[#7B1E3D]/5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-2xs shrink-0"
+              className="border border-[#6D28D9] text-[#6D28D9] hover:bg-[#6D28D9]/5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-2xs shrink-0"
               title="Change seat count"
             >
               <Edit2 className="h-3 w-3" />
@@ -1052,11 +1052,11 @@ export default function SeatMapPage() {
                     const target = getSeatPerspective(selectedSeats[selectedSeats.length - 1]);
                     if (target) setView3DSeat(target);
                   }}
-                  className="font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 hover:bg-[#7B1E3D]/20 px-2.5 py-1.5 rounded-lg border border-[#7B1E3D]/30 transition cursor-pointer flex items-center gap-1"
+                  className="font-bold text-[#6D28D9] bg-[#6D28D9]/10 hover:bg-[#6D28D9]/20 px-2.5 py-1.5 rounded-lg border border-[#6D28D9]/30 transition cursor-pointer flex items-center gap-1"
                   title="Preview in 3D from selected seat"
                 >
                   <span>{selectedSeats.length} of {requiredSeatCount} selected</span>
-                  <span className="hidden sm:inline text-[10px] text-[#7B1E3D]/80 font-normal">• View Seat 3D &rarr;</span>
+                  <span className="hidden sm:inline text-[10px] text-[#6D28D9]/80 font-normal">• View Seat 3D &rarr;</span>
                 </button>
               ) : (
                 <span className="text-gray-500 text-[11px] font-medium hidden xs:inline truncate">
@@ -1213,7 +1213,7 @@ export default function SeatMapPage() {
           >
         {isSourceUnavailable ? (
           <div className="flex flex-col items-center justify-center py-20 bg-white border border-gray-200 rounded-2xl max-w-lg mx-auto text-center px-6 mt-8 shadow-xs">
-            <AlertCircle className={`h-12 w-12 text-[#7B1E3D] mb-3 ${isRetrying ? "animate-pulse" : ""}`} />
+            <AlertCircle className={`h-12 w-12 text-[#6D28D9] mb-3 ${isRetrying ? "animate-pulse" : ""}`} />
             <h2 className="text-xl font-bold mb-2 text-gray-900">
               {isRetrying
                 ? "Connecting to cinema provider..."
@@ -1227,7 +1227,7 @@ export default function SeatMapPage() {
             <button
               onClick={() => fetchSeatMap(true)}
               disabled={isRetrying}
-              className="mt-6 bg-[#7B1E3D] hover:bg-[#5C0F2A] disabled:opacity-50 text-white font-bold py-2.5 px-6 rounded-lg text-sm transition cursor-pointer flex items-center justify-center gap-2 mx-auto"
+              className="mt-6 bg-[#6D28D9] hover:bg-[#8B5CF6] disabled:opacity-50 text-white font-bold py-2.5 px-6 rounded-lg text-sm transition cursor-pointer flex items-center justify-center gap-2 mx-auto"
             >
               {isRetrying && <RefreshCw className="h-4 w-4 animate-spin" />}
               {isRetrying ? "Retrying..." : "Retry Connection"}
@@ -1235,7 +1235,7 @@ export default function SeatMapPage() {
           </div>
         ) : tiers.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 bg-white border border-gray-200 rounded-2xl max-w-lg mx-auto text-center px-6 mt-8 shadow-xs">
-            <AlertCircle className="h-12 w-12 text-[#7B1E3D] mb-3" />
+            <AlertCircle className="h-12 w-12 text-[#6D28D9] mb-3" />
             <h2 className="text-xl font-bold mb-2 text-gray-900">
               Seat layout is being prepared
             </h2>
@@ -1260,7 +1260,7 @@ export default function SeatMapPage() {
                       <span className="px-4 text-xs font-semibold text-gray-500 tracking-wider uppercase flex items-center gap-2">
                         {formatRupees(tier.price_paise)} {tier.name}
                         {isCoupleScreen && (
-                          <span className="text-[10px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 border border-[#7B1E3D]/25 px-2 py-0.5 rounded-full normal-case">
+                          <span className="text-[10px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 border border-[#6D28D9]/25 px-2 py-0.5 rounded-full normal-case">
                             Booked in pairs of 2 •{" "}
                             {formatRupees(tier.price_paise * 2)}/pair
                           </span>
@@ -1637,7 +1637,7 @@ export default function SeatMapPage() {
             disabled={isCommitLoading || !canProceed}
             className={`w-full max-w-sm sm:max-w-md font-bold py-3.5 px-8 rounded-lg transition text-sm sm:text-base flex items-center justify-center gap-2 shadow-md ${
               canProceed && !isCommitLoading
-                ? "bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white cursor-pointer shadow-[#7B1E3D]/25 active:scale-[0.99]"
+                ? "bg-[#6D28D9] hover:bg-[#8B5CF6] text-white cursor-pointer shadow-[#6D28D9]/25 active:scale-[0.99]"
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
             }`}
           >
@@ -1686,12 +1686,12 @@ export default function SeatMapPage() {
             <span>Selected</span>
           </div>
           {isCoupleScreen && (
-            <div className="flex items-center gap-2 bg-[#7B1E3D]/5 border border-[#7B1E3D]/25 px-2.5 py-0.5 rounded-full">
+            <div className="flex items-center gap-2 bg-[#6D28D9]/5 border border-[#6D28D9]/25 px-2.5 py-0.5 rounded-full">
               <div className="flex items-center">
-                <span className="w-2.5 h-3 rounded-l-[2px] border border-[#7B1E3D] bg-white" />
-                <span className="w-2.5 h-3 rounded-r-[2px] border border-l-0 border-[#7B1E3D] bg-white" />
+                <span className="w-2.5 h-3 rounded-l-[2px] border border-[#6D28D9] bg-white" />
+                <span className="w-2.5 h-3 rounded-r-[2px] border border-l-0 border-[#6D28D9] bg-white" />
               </div>
-              <span className="text-[#7B1E3D] font-bold text-[11px]">
+              <span className="text-[#6D28D9] font-bold text-[11px]">
                 Couple Seats (Pairs of 2)
               </span>
             </div>
@@ -1719,7 +1719,7 @@ export default function SeatMapPage() {
                 How many seats?
               </h2>
               {isCoupleScreen && (
-                <p className="text-xs text-[#7B1E3D] font-semibold mt-1">
+                <p className="text-xs text-[#6D28D9] font-semibold mt-1">
                   Couple Recliner: Select tickets in pairs of 2 (2, 4, 6, 8, 10)
                 </p>
               )}
@@ -1748,7 +1748,7 @@ export default function SeatMapPage() {
                       isOddOnCouple
                         ? "text-gray-300 bg-gray-50 cursor-not-allowed line-through opacity-50"
                         : tempTicketCount === n
-                          ? "bg-[#7B1E3D] text-white shadow-md font-bold cursor-pointer"
+                          ? "bg-[#6D28D9] text-white shadow-md font-bold cursor-pointer"
                           : "text-gray-700 hover:bg-gray-100 cursor-pointer"
                     }`}
                   >
@@ -1778,7 +1778,7 @@ export default function SeatMapPage() {
               <button
                 type="button"
                 onClick={() => handleSeatCountConfirm(tempTicketCount)}
-                className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold py-3 rounded-lg text-sm transition cursor-pointer shadow-md"
+                className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg text-sm transition cursor-pointer shadow-md"
               >
                 Select Seats
               </button>

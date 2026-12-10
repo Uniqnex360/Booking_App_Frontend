@@ -475,7 +475,7 @@ export default function ProfilePage() {
                           <button
                             type="button"
                             onClick={() => setEditingPhone((v) => !v)}
-                            className="text-xs font-semibold text-[#7B1E3D] flex items-center gap-1 hover:underline"
+                            className="text-xs font-semibold text-[#6D28D9] flex items-center gap-1 hover:underline"
                           >
                             <Pencil size={12} />
                             {editingPhone ? "Cancel" : "Edit"}
@@ -512,7 +512,7 @@ export default function ProfilePage() {
                           <button
                             type="button"
                             onClick={() => setEditingEmail((v) => !v)}
-                            className="text-xs font-semibold text-[#7B1E3D] flex items-center gap-1 hover:underline"
+                            className="text-xs font-semibold text-[#6D28D9] flex items-center gap-1 hover:underline"
                           >
                             <Pencil size={12} />
                             {editingEmail ? "Cancel" : "Edit"}
@@ -557,7 +557,7 @@ export default function ProfilePage() {
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           placeholder="First Name"
-                          className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]/30 focus:border-[#7B1E3D]"
+                          className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/30 focus:border-[#6D28D9]"
                         />
                       </div>
                       <div>
@@ -569,7 +569,7 @@ export default function ProfilePage() {
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           placeholder="Last Name"
-                          className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]/30 focus:border-[#7B1E3D]"
+                          className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/30 focus:border-[#6D28D9]"
                         />
                       </div>
                     </div>
@@ -589,7 +589,7 @@ export default function ProfilePage() {
                             max={maxDobDateStr}
                             value={dateOfBirth}
                             onChange={(e) => setDateOfBirth(e.target.value)}
-                            className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]/30 focus:border-[#7B1E3D]"
+                            className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/30 focus:border-[#6D28D9]"
                           />
                           <CalendarIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
                         </div>
@@ -611,7 +611,7 @@ export default function ProfilePage() {
                                 }
                                 className={`px-4 py-2 rounded-lg text-sm font-semibold border transition ${
                                   active
-                                    ? "border-[#7B1E3D] text-[#7B1E3D] bg-[#7B1E3D]/5"
+                                    ? "border-[#6D28D9] text-[#6D28D9] bg-[#6D28D9]/5"
                                     : "border-gray-200 text-gray-600 hover:border-gray-300 bg-white"
                                 }`}
                               >
@@ -631,7 +631,7 @@ export default function ProfilePage() {
                         <select
                           value={preferredLanguage}
                           onChange={(e) => setPreferredLanguage(e.target.value)}
-                          className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]/30 focus:border-[#7B1E3D]"
+                          className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/30 focus:border-[#6D28D9]"
                         >
                           <option value="en">English</option>
                           <option value="ml">Malayalam</option>
@@ -663,7 +663,7 @@ export default function ProfilePage() {
                         onChange={(e) => setBio(e.target.value)}
                         rows={3}
                         placeholder="A short bio about you"
-                        className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]/30 focus:border-[#7B1E3D] resize-none"
+                        className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/30 focus:border-[#6D28D9] resize-none"
                       />
                     </div>
                   </div>
@@ -673,7 +673,7 @@ export default function ProfilePage() {
                       type="button"
                       disabled={saving || !hasChanges}
                       onClick={handleSaveProfile}
-                      className="bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-semibold px-8 rounded-lg disabled:opacity-50 transition"
+                      className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold px-8 rounded-lg disabled:opacity-50 transition"
                     >
                       {saving ? (
                         <>
@@ -725,7 +725,7 @@ export default function ProfilePage() {
                   </p>
                   <Button
                     asChild
-                    className="mt-6 bg-[#7B1E3D] hover:bg-[#5C0F2A]"
+                    className="mt-6 bg-[#6D28D9] hover:bg-[#8B5CF6]"
                   >
                     <Link to="/">Explore Now</Link>
                   </Button>
@@ -782,7 +782,7 @@ export default function ProfilePage() {
                   </p>
                 </div>
                 {wishlist.length > 0 && (
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#7B1E3D]/10 text-[#7B1E3D]">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#6D28D9]/10 text-[#6D28D9]">
                     {wishlist.length} item{wishlist.length > 1 ? "s" : ""}
                   </span>
                 )}
@@ -803,7 +803,7 @@ export default function ProfilePage() {
                   <div className="flex items-center justify-center gap-3 mt-6">
                     <Button
                       asChild
-                      className="bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white"
+                      className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white"
                     >
                       <Link to="/movies">Explore Movies</Link>
                     </Button>
@@ -852,7 +852,7 @@ export default function ProfilePage() {
                       </div>
                       <div className="p-4 flex flex-col flex-1 justify-between">
                         <div>
-                          <h4 className="font-bold text-gray-900 line-clamp-1 group-hover:text-[#7B1E3D] transition">
+                          <h4 className="font-bold text-gray-900 line-clamp-1 group-hover:text-[#6D28D9] transition">
                             {item.title}
                           </h4>
                           {item.subtitle && (
@@ -865,7 +865,7 @@ export default function ProfilePage() {
                           <Button
                             asChild
                             size="sm"
-                            className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white text-xs font-semibold"
+                            className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white text-xs font-semibold"
                           >
                             <Link to={item.link}>Book Now</Link>
                           </Button>
@@ -889,7 +889,7 @@ function SidebarItem({ icon: Icon, label, active, onClick }: any) {
       onClick={onClick}
       className={`flex items-center justify-between px-6 py-3.5 transition w-full text-left group ${
         active
-          ? "bg-gray-50 border-r-4 border-[#7B1E3D]"
+          ? "bg-gray-50 border-r-4 border-[#6D28D9]"
           : "hover:bg-gray-50 border-r-4 border-transparent"
       }`}
     >
@@ -897,7 +897,7 @@ function SidebarItem({ icon: Icon, label, active, onClick }: any) {
         <div
           className={`p-1.5 rounded-full ${
             active
-              ? "text-[#7B1E3D]"
+              ? "text-[#6D28D9]"
               : "text-gray-400 group-hover:text-gray-600"
           }`}
         >
@@ -906,14 +906,14 @@ function SidebarItem({ icon: Icon, label, active, onClick }: any) {
         <span
           className={`text-sm ${
             active
-              ? "font-bold text-[#7B1E3D]"
+              ? "font-bold text-[#6D28D9]"
               : "font-medium text-gray-600 group-hover:text-gray-900"
           }`}
         >
           {label}
         </span>
       </div>
-      {active && <ChevronRight size={16} className="text-[#7B1E3D]" />}
+      {active && <ChevronRight size={16} className="text-[#6D28D9]" />}
     </button>
   );
 }

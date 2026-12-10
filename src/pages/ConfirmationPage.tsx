@@ -79,7 +79,7 @@ export default function ConfirmationPage() {
               </p>
               <Link
                 to="/profile?tab=orders"
-                className="mt-4 inline-block text-[#7B1E3D] font-semibold hover:underline"
+                className="mt-4 inline-block text-[#6D28D9] font-semibold hover:underline"
               >
                 Go to My Bookings
               </Link>
@@ -91,7 +91,7 @@ export default function ConfirmationPage() {
               <div className="mt-6 text-center">
                 <Link
                   to={backPath}
-                  className="block w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold py-3 rounded-lg transition"
+                  className="block w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg transition"
                 >
                   {backLabel}
                 </Link>

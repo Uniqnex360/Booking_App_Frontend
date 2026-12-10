@@ -148,7 +148,7 @@ export default function OrderSummaryPage() {
               onChange={(e) => setEmail(e.target.value.trim())}
               placeholder="Email"
               type="email"
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-[#7B1E3D]"
+              className="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-[#6D28D9]"
             />
             {email.length > 0 && !/^\S+@\S+\.\S+$/.test(email) && (
               <p className="text-[11px] text-rose-500 mt-1 font-medium flex items-center gap-1">
@@ -170,7 +170,7 @@ export default function OrderSummaryPage() {
                 placeholder="10-digit mobile number"
                 inputMode="tel"
                 maxLength={10}
-                className="w-full pl-14 pr-3 py-2 text-sm border border-gray-300 rounded outline-none focus:border-[#7B1E3D]"
+                className="w-full pl-14 pr-3 py-2 text-sm border border-gray-300 rounded outline-none focus:border-[#6D28D9]"
               />
             </div>
             {phone.length > 0 && !isValidIndianMobile(phone) && (
@@ -249,7 +249,7 @@ export default function OrderSummaryPage() {
             <button
               onClick={pay}
               disabled={paying}
-              className="w-full bg-[#D6445B] hover:bg-[#c33a4f] disabled:opacity-60 text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-60 text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               {paying ? (
                 <>

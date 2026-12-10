@@ -547,7 +547,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
               className="md:hidden flex items-center gap-1 text-xs font-semibold text-gray-800 bg-gray-100 hover:bg-gray-200 active:scale-95 px-2.5 py-1.5 rounded-full transition cursor-pointer select-none shrink-0 border border-gray-200/80 shadow-2xs"
               title="Select City"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#7B1E3D] shrink-0" />
+              <MapPin className="h-3.5 w-3.5 text-[#6D28D9] shrink-0" />
               <span className="max-w-[85px] sm:max-w-[120px] truncate">{displayCityName(city)}</span>
               <ChevronDown className="h-3 w-3 text-gray-500 shrink-0" />
             </button>
@@ -572,9 +572,9 @@ export function Header({ hideLocation }: HeaderProps = {}) {
             <button
               type="button"
               onClick={() => setIsCityModalOpen(true)}
-              className="hidden md:flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-[#7B1E3D] transition-colors cursor-pointer select-none py-1 px-1.5 rounded-md hover:bg-gray-50"
+              className="hidden md:flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-[#6D28D9] transition-colors cursor-pointer select-none py-1 px-1.5 rounded-md hover:bg-gray-50"
             >
-              <MapPin className="h-4 w-4 text-[#7B1E3D] shrink-0" />
+              <MapPin className="h-4 w-4 text-[#6D28D9] shrink-0" />
               <span>{displayCityName(city)}</span>
               <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
             </button>
@@ -591,7 +591,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                 className="flex items-center gap-2 rounded-full hover:bg-gray-100 p-1 pr-2.5 transition cursor-pointer"
               >
                 <Avatar className="h-7 w-7 border border-gray-200">
-                  <AvatarFallback className="bg-[#7B1E3D]/10 text-xs font-bold text-[#7B1E3D]">
+                  <AvatarFallback className="bg-[#6D28D9]/10 text-xs font-bold text-[#6D28D9]">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
@@ -602,7 +602,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
             ) : (
               <Button
                 onClick={() => openAuthModal("get-started")}
-                className="rounded text-xs font-semibold h-8 px-4 bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white shadow-none transition cursor-pointer"
+                className="rounded text-xs font-semibold h-8 px-4 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white shadow-none transition cursor-pointer"
               >
                 Sign in
               </Button>
@@ -615,7 +615,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
               setDrawerTab("main");
               setDrawerOpen(true);
             }}
-            className="hidden md:flex text-gray-700 hover:text-[#7B1E3D] p-1.5 rounded-lg hover:bg-gray-100 transition cursor-pointer"
+            className="hidden md:flex text-gray-700 hover:text-[#6D28D9] p-1.5 rounded-lg hover:bg-gray-100 transition cursor-pointer"
             title="Menu"
           >
             <Menu className="h-6 w-6" />
@@ -625,7 +625,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           {user?.role === "THEATRE_PARTNER" && (
             <Link
               to="/theatre/dashboard"
-              className="md:hidden flex items-center gap-1 text-[11px] font-bold text-white bg-[#7B1E3D] hover:bg-[#5C0F2A] active:scale-95 px-2.5 py-1.5 rounded-full shadow-xs transition shrink-0"
+              className="md:hidden flex items-center gap-1 text-[11px] font-bold text-white bg-[#6D28D9] hover:bg-[#8B5CF6] active:scale-95 px-2.5 py-1.5 rounded-full shadow-xs transition shrink-0"
               title="Theatre Partner Portal"
             >
               <Building2 className="w-3.5 h-3.5" />
@@ -635,7 +635,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           {user?.role === "PARTNER" && (
             <Link
               to="/partner/dashboard"
-              className="md:hidden flex items-center gap-1 text-[11px] font-bold text-white bg-[#7B1E3D] hover:bg-[#5C0F2A] active:scale-95 px-2.5 py-1.5 rounded-full shadow-xs transition shrink-0"
+              className="md:hidden flex items-center gap-1 text-[11px] font-bold text-white bg-[#6D28D9] hover:bg-[#8B5CF6] active:scale-95 px-2.5 py-1.5 rounded-full shadow-xs transition shrink-0"
               title="Partner Dashboard"
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
@@ -645,7 +645,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           {isAnyAdminRole(user?.role) && (
             <Link
               to="/admin"
-              className="md:hidden flex items-center gap-1 text-[11px] font-bold text-white bg-[#7B1E3D] hover:bg-[#5C0F2A] active:scale-95 px-2.5 py-1.5 rounded-full shadow-xs transition shrink-0"
+              className="md:hidden flex items-center gap-1 text-[11px] font-bold text-white bg-[#6D28D9] hover:bg-[#8B5CF6] active:scale-95 px-2.5 py-1.5 rounded-full shadow-xs transition shrink-0"
               title="Admin Portal"
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
@@ -666,7 +666,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           >
             {user ? (
               <Avatar className="h-8 w-8 border border-gray-200 shadow-2xs">
-                <AvatarFallback className="bg-[#7B1E3D]/10 text-xs font-bold text-[#7B1E3D]">
+                <AvatarFallback className="bg-[#6D28D9]/10 text-xs font-bold text-[#6D28D9]">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -691,9 +691,9 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                   document.documentElement.scrollTop = 0;
                   document.body.scrollTop = 0;
                 }}
-                className={`text-[13px] font-medium transition-colors hover:text-[#7B1E3D] ${
+                className={`text-[13px] font-medium transition-colors hover:text-[#6D28D9] ${
                   location.pathname.startsWith(link.href)
-                    ? "text-[#7B1E3D] font-semibold"
+                    ? "text-[#6D28D9] font-semibold"
                     : "text-gray-600"
                 }`}
               >
@@ -704,7 +704,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           {user?.role === "THEATRE_PARTNER" ? (
             <Link
               to="/theatre/dashboard"
-              className="flex items-center gap-1.5 text-[13px] font-semibold text-[#7B1E3D] bg-[#7B1E3D]/5 hover:bg-[#7B1E3D]/10 px-2.5 py-1 rounded-full transition-colors"
+              className="flex items-center gap-1.5 text-[13px] font-semibold text-[#6D28D9] bg-[#6D28D9]/5 hover:bg-[#6D28D9]/10 px-2.5 py-1 rounded-full transition-colors"
             >
               <Building2 className="w-3.5 h-3.5" />
               <span>Theatre Dashboard</span>
@@ -712,7 +712,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           ) : user?.role === "PARTNER" ? (
             <Link
               to="/partner/dashboard"
-              className="flex items-center gap-1.5 text-[13px] font-semibold text-[#7B1E3D] bg-[#7B1E3D]/5 hover:bg-[#7B1E3D]/10 px-2.5 py-1 rounded-full transition-colors"
+              className="flex items-center gap-1.5 text-[13px] font-semibold text-[#6D28D9] bg-[#6D28D9]/5 hover:bg-[#6D28D9]/10 px-2.5 py-1 rounded-full transition-colors"
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
               <span>Partner Dashboard</span>
@@ -720,7 +720,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           ) : isAnyAdminRole(user?.role) ? (
             <Link
               to="/admin"
-              className="flex items-center gap-1.5 text-[13px] font-semibold text-[#7B1E3D] bg-[#7B1E3D]/5 hover:bg-[#7B1E3D]/10 px-2.5 py-1 rounded-full transition-colors"
+              className="flex items-center gap-1.5 text-[13px] font-semibold text-[#6D28D9] bg-[#6D28D9]/5 hover:bg-[#6D28D9]/10 px-2.5 py-1 rounded-full transition-colors"
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
               <span>Admin Portal</span>
@@ -728,7 +728,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
           ) : (
             <Link
               to="/partner/become"
-              className="text-[13px] font-medium text-gray-600 hover:text-[#7B1E3D] transition-colors"
+              className="text-[13px] font-medium text-gray-600 hover:text-[#6D28D9] transition-colors"
             >
               Become a Partner
             </Link>
@@ -771,12 +771,12 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                     <h2 className="text-xl font-bold text-gray-900 leading-tight">
                       {`Hi, ${displayName}`}
                     </h2>
-                    <p className="text-xs text-gray-500 mt-1 flex items-center gap-1 hover:text-[#7B1E3D] transition">
+                    <p className="text-xs text-gray-500 mt-1 flex items-center gap-1 hover:text-[#6D28D9] transition">
                       Edit Profile <ChevronRight size={14} />
                     </p>
                   </div>
                   <Avatar className="h-12 w-12 border border-gray-200 shadow-sm">
-                    <AvatarFallback className="bg-[#7B1E3D]/10 text-[#7B1E3D] font-bold text-base">
+                    <AvatarFallback className="bg-[#6D28D9]/10 text-[#6D28D9] font-bold text-base">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -797,7 +797,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                       setDrawerOpen(false);
                       openAuthModal("get-started");
                     }}
-                    className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-sm"
+                    className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-sm"
                   >
                     Login / Register
                   </Button>
@@ -945,7 +945,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                       signOut();
                     }}
                     variant="outline"
-                    className="w-full border border-[#7B1E3D] text-[#7B1E3D] hover:bg-[#7B1E3D]/5 hover:text-[#5C0F2A] rounded-lg h-11 font-semibold bg-white transition shadow-sm"
+                    className="w-full border border-[#6D28D9] text-[#6D28D9] hover:bg-[#6D28D9]/5 hover:text-[#8B5CF6] rounded-lg h-11 font-semibold bg-white transition shadow-sm"
                   >
                     Sign out
                   </Button>
@@ -970,7 +970,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                       Notifications
                     </h2>
                     {unreadNotifCount > 0 && (
-                      <span className="px-2 py-0.5 text-[10px] font-bold bg-[#7B1E3D] text-white rounded-full">
+                      <span className="px-2 py-0.5 text-[10px] font-bold bg-[#6D28D9] text-white rounded-full">
                         {unreadNotifCount}
                       </span>
                     )}
@@ -980,7 +980,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                   {unreadNotifCount > 0 && (
                     <button
                       onClick={handleMarkAllRead}
-                      className="text-xs font-semibold text-[#7B1E3D] hover:underline"
+                      className="text-xs font-semibold text-[#6D28D9] hover:underline"
                     >
                       Mark all read
                     </button>
@@ -1008,7 +1008,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                       key={notif.id}
                       onClick={() => handleNotificationClick(notif)}
                       className={`p-4 flex items-start gap-3 hover:bg-gray-50 transition cursor-pointer ${
-                        !notif.read ? "bg-[#7B1E3D]/[0.02]" : ""
+                        !notif.read ? "bg-[#6D28D9]/[0.02]" : ""
                       }`}
                     >
                       <div
@@ -1017,7 +1017,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                             ? "bg-green-100 text-green-700"
                             : notif.type === "offer"
                             ? "bg-amber-100 text-amber-700"
-                            : "bg-[#7B1E3D]/10 text-[#7B1E3D]"
+                            : "bg-[#6D28D9]/10 text-[#6D28D9]"
                         }`}
                       >
                         {notif.type === "booking" ? (
@@ -1038,7 +1038,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                             {notif.title}
                           </h4>
                           {!notif.read && (
-                            <span className="w-2 h-2 rounded-full bg-[#7B1E3D] shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-[#6D28D9] shrink-0" />
                           )}
                         </div>
                         <p className="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed">
@@ -1090,7 +1090,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
 
               <div className="flex-1 overflow-y-auto p-5 space-y-6">
                 <div className="text-center py-4">
-                  <div className="w-16 h-16 rounded-full bg-[#7B1E3D]/10 text-[#7B1E3D] flex items-center justify-center mx-auto mb-3">
+                  <div className="w-16 h-16 rounded-full bg-[#6D28D9]/10 text-[#6D28D9] flex items-center justify-center mx-auto mb-3">
                     <HeartHandshake size={32} />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900">Round Up for a Cause</h3>
@@ -1101,11 +1101,11 @@ export function Header({ hideLocation }: HeaderProps = {}) {
 
                 <div className="grid grid-cols-2 gap-3 text-center">
                   <div className="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="text-xl font-extrabold text-[#7B1E3D]">1.2 Cr+</p>
+                    <p className="text-xl font-extrabold text-[#6D28D9]">1.2 Cr+</p>
                     <p className="text-[11px] text-gray-500 mt-0.5">Lives Impacted</p>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="text-xl font-extrabold text-[#7B1E3D]">₹8.4 Cr</p>
+                    <p className="text-xl font-extrabold text-[#6D28D9]">₹8.4 Cr</p>
                     <p className="text-[11px] text-gray-500 mt-0.5">Funds Raised</p>
                   </div>
                 </div>
@@ -1176,7 +1176,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                       onClick={() => setFaqCategory(cat.id as any)}
                       className={`px-3 py-1 rounded-full whitespace-nowrap font-medium transition ${
                         faqCategory === cat.id
-                          ? "bg-[#7B1E3D] text-white shadow-sm"
+                          ? "bg-[#6D28D9] text-white shadow-sm"
                           : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -1212,7 +1212,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                           </span>
                           <ChevronDown
                             className={`h-4 w-4 text-gray-400 shrink-0 mt-0.5 transition-transform duration-200 ${
-                              isOpen ? "rotate-180 text-[#7B1E3D]" : ""
+                              isOpen ? "rotate-180 text-[#6D28D9]" : ""
                             }`}
                           />
                         </button>
@@ -1228,7 +1228,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
 
                 <div className="mt-6 p-4 rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white shadow-sm space-y-3">
                   <div className="flex items-center gap-2">
-                    <Headphones className="h-4 w-4 text-[#7B1E3D]" />
+                    <Headphones className="h-4 w-4 text-[#6D28D9]" />
                     <span className="text-xs font-bold text-gray-900">
                       Still need help?
                     </span>
@@ -1240,9 +1240,9 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <a
                       href="mailto:support@vybhz.com"
-                      className="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D] transition"
+                      className="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9] transition"
                     >
-                      <Mail className="h-3.5 w-3.5 text-[#7B1E3D]" />
+                      <Mail className="h-3.5 w-3.5 text-[#6D28D9]" />
                       <span>Email Us</span>
                     </a>
                     <button
@@ -1252,7 +1252,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                           { description: "Average wait time is under 1 minute." },
                         )
                       }
-                      className="flex items-center justify-center gap-1.5 p-2 rounded-lg bg-[#7B1E3D] text-white text-xs font-semibold hover:bg-[#5C0F2A] transition shadow-sm"
+                      className="flex items-center justify-center gap-1.5 p-2 rounded-lg bg-[#6D28D9] text-white text-xs font-semibold hover:bg-[#8B5CF6] transition shadow-sm"
                     >
                       <MessageSquare className="h-3.5 w-3.5" />
                       <span>Live Chat</span>
@@ -1301,7 +1301,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                         setDrawerOpen(false);
                         setIsCityModalOpen(true);
                       }}
-                      className="w-full flex items-center justify-between rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 hover:border-[#7B1E3D] transition cursor-pointer"
+                      className="w-full flex items-center justify-between rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 hover:border-[#6D28D9] transition cursor-pointer"
                     >
                       <span>{displayCityName(city)}</span>
                       <ChevronDown className="h-4 w-4 text-gray-400" />
@@ -1321,7 +1321,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                       type="checkbox"
                       checked={bookingNotifEnabled}
                       onChange={(e) => handleToggleBookingNotif(e.target.checked)}
-                      className="h-4 w-4 accent-[#7B1E3D] rounded cursor-pointer"
+                      className="h-4 w-4 accent-[#6D28D9] rounded cursor-pointer"
                     />
                   </div>
                   <p className="text-[11px] text-gray-500">
@@ -1336,7 +1336,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                   <Link
                     to="/terms"
                     onClick={() => setDrawerOpen(false)}
-                    className="flex items-center justify-between py-2 text-xs font-medium text-gray-700 hover:text-[#7B1E3D] transition border-b border-gray-50"
+                    className="flex items-center justify-between py-2 text-xs font-medium text-gray-700 hover:text-[#6D28D9] transition border-b border-gray-50"
                   >
                     <span>Terms & Conditions</span>
                     <ExternalLink className="h-3.5 w-3.5 text-gray-400" />
@@ -1344,7 +1344,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                   <Link
                     to="/privacy"
                     onClick={() => setDrawerOpen(false)}
-                    className="flex items-center justify-between py-2 text-xs font-medium text-gray-700 hover:text-[#7B1E3D] transition border-b border-gray-50"
+                    className="flex items-center justify-between py-2 text-xs font-medium text-gray-700 hover:text-[#6D28D9] transition border-b border-gray-50"
                   >
                     <span>Privacy Policy</span>
                     <ExternalLink className="h-3.5 w-3.5 text-gray-400" />
@@ -1391,14 +1391,14 @@ export function Header({ hideLocation }: HeaderProps = {}) {
               </div>
 
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                <div className="p-4 rounded-xl border border-[#7B1E3D]/20 bg-[#7B1E3D]/5 space-y-2">
+                <div className="p-4 rounded-xl border border-[#6D28D9]/20 bg-[#6D28D9]/5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 bg-[#7B1E3D] text-white text-[10px] font-bold rounded uppercase tracking-wider">
+                    <span className="px-2 py-0.5 bg-[#6D28D9] text-white text-[10px] font-bold rounded uppercase tracking-wider">
                       New User Special
                     </span>
                     <button
                       onClick={() => handleCopyVoucher("VYBHZ20")}
-                      className="flex items-center gap-1 text-xs font-semibold text-[#7B1E3D] hover:underline"
+                      className="flex items-center gap-1 text-xs font-semibold text-[#6D28D9] hover:underline"
                     >
                       {copiedCode === "VYBHZ20" ? (
                         <>
@@ -1415,7 +1415,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                     Flat 20% OFF on first event booking
                   </h3>
                   <p className="text-[11px] text-gray-600">
-                    Use coupon code <strong className="text-[#7B1E3D]">VYBHZ20</strong> at checkout on any live event or concert.
+                    Use coupon code <strong className="text-[#6D28D9]">VYBHZ20</strong> at checkout on any live event or concert.
                   </p>
                 </div>
 
@@ -1426,7 +1426,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
                     </span>
                     <button
                       onClick={() => handleCopyVoucher("WEEKEND100")}
-                      className="flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#7B1E3D] hover:underline"
+                      className="flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-[#6D28D9] hover:underline"
                     >
                       {copiedCode === "WEEKEND100" ? (
                         <>
@@ -1489,14 +1489,14 @@ function DrawerMenuItem({
       className="w-full flex items-center justify-between px-6 py-3.5 hover:bg-gray-50 transition border-b border-gray-50 last:border-none group text-left"
     >
       <div className={`flex ${subtitle ? "items-start" : "items-center"} gap-3.5 min-w-0`}>
-        <Icon className={`w-5 h-5 text-gray-500 group-hover:text-[#7B1E3D] transition shrink-0 ${subtitle ? "mt-0.5" : ""}`} />
+        <Icon className={`w-5 h-5 text-gray-500 group-hover:text-[#6D28D9] transition shrink-0 ${subtitle ? "mt-0.5" : ""}`} />
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[#7B1E3D] transition truncate">
+            <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[#6D28D9] transition truncate">
               {title}
             </h3>
             {badge && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#7B1E3D] text-white shadow-sm">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#6D28D9] text-white shadow-sm">
                 {badge}
               </span>
             )}

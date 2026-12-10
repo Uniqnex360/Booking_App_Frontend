@@ -345,7 +345,7 @@ export default function TheatreTicketValidatorPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-bold text-slate-900">Gate Ticket & QR Validator</h1>
-            <Badge className="bg-[#7B1E3D] text-white text-[10px] font-bold uppercase tracking-wider">
+            <Badge className="bg-[#6D28D9] text-white text-[10px] font-bold uppercase tracking-wider">
               Gate Control
             </Badge>
           </div>
@@ -416,7 +416,7 @@ export default function TheatreTicketValidatorPage() {
 
             {/* Video Camera Container */}
             {cameraActive && (
-              <div className="overflow-hidden rounded-xl border-2 border-dashed border-[#7B1E3D] bg-black p-2">
+              <div className="overflow-hidden rounded-xl border-2 border-dashed border-[#6D28D9] bg-black p-2">
                 <div id="reader" className="w-full"></div>
                 <p className="text-center text-[11px] text-white/70 mt-2">
                   Position the customer's QR ticket within the camera frame
@@ -442,7 +442,7 @@ export default function TheatreTicketValidatorPage() {
               <Button
                 type="submit"
                 disabled={loading || !code.trim()}
-                className="h-11 px-5 rounded-xl bg-[#7B1E3D] hover:bg-[#631831] text-white text-xs font-bold gap-1.5 shadow-sm"
+                className="h-11 px-5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-bold gap-1.5 shadow-sm"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                 Validate
@@ -534,7 +534,7 @@ export default function TheatreTicketValidatorPage() {
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                         Booking Ref
                       </span>
-                      <div className="font-mono font-bold text-sm text-[#7B1E3D]">
+                      <div className="font-mono font-bold text-sm text-[#6D28D9]">
                         {result.booking.ref_code}
                       </div>
                       {(result as any).cryptographically_verified && (
@@ -620,7 +620,7 @@ export default function TheatreTicketValidatorPage() {
           <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Ticket className="w-4 h-4 text-[#7B1E3D]" />
+                <Ticket className="w-4 h-4 text-[#6D28D9]" />
                 <h3 className="font-bold text-sm text-slate-900">Recent Gate Admissions</h3>
               </div>
               <Button
@@ -636,7 +636,7 @@ export default function TheatreTicketValidatorPage() {
 
             {loadingAdmissions && recentAdmissions.length === 0 ? (
               <div className="py-12 flex justify-center items-center">
-                <Loader2 className="w-6 h-6 animate-spin text-[#7B1E3D]" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#6D28D9]" />
               </div>
             ) : recentAdmissions.length === 0 ? (
               <div className="py-10 text-center text-xs text-slate-400">

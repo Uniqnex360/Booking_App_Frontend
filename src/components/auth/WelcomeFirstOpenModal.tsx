@@ -29,7 +29,7 @@ export function WelcomeFirstOpenModal({ isOpen, onClose }: WelcomeFirstOpenModal
         aria-modal="true"
       >
         {/* Top visual banner */}
-        <div className="relative bg-gradient-to-br from-[#7B1E3D] via-[#5C0F2A] to-[#3B0717] px-6 pt-7 pb-6 text-white text-center">
+        <div className="relative bg-gradient-to-br from-[#6D28D9] via-[#8B5CF6] to-[#3B0717] px-6 pt-7 pb-6 text-white text-center">
           <button
             onClick={handleSkip}
             className="absolute top-4 right-4 p-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer"
@@ -55,7 +55,7 @@ export function WelcomeFirstOpenModal({ isOpen, onClose }: WelcomeFirstOpenModal
           </p>
 
           <div className="flex items-start gap-3.5">
-            <div className="w-9 h-9 rounded-xl bg-rose-50 text-[#7B1E3D] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-rose-50 text-[#6D28D9] flex items-center justify-center shrink-0 mt-0.5">
               <Ticket className="w-5 h-5" />
             </div>
             <div>
@@ -94,7 +94,7 @@ export function WelcomeFirstOpenModal({ isOpen, onClose }: WelcomeFirstOpenModal
           <div className="pt-3 space-y-2.5">
             <button
               onClick={handleSignIn}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#7B1E3D] hover:bg-[#621630] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-[#7B1E3D]/25 transition flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#6D28D9] hover:bg-[#621630] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-[#6D28D9]/25 transition flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Sign In / Create Account</span>
               <ArrowRight className="w-4 h-4" />

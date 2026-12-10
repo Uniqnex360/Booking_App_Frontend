@@ -94,13 +94,13 @@ const MovieReviewsPage: React.FC = () => {
           <div className="flex items-center justify-center gap-4">
             <button 
               onClick={handleRateClick}
-              className="px-8 py-2.5 rounded-lg border border-[#7B1E3D] text-[#7B1E3D] font-semibold hover:bg-red-50 transition-colors"
+              className="px-8 py-2.5 rounded-lg border border-[#6D28D9] text-[#6D28D9] font-semibold hover:bg-red-50 transition-colors"
             >
               Rate Now
             </button>
             <button 
               onClick={() => navigate(`/buytickets/${id}`)}
-              className="px-8 py-2.5 rounded-lg bg-[#7B1E3D] text-white font-semibold hover:bg-[#5C0F2A] transition-colors"
+              className="px-8 py-2.5 rounded-lg bg-[#6D28D9] text-white font-semibold hover:bg-[#8B5CF6] transition-colors"
             >
               Book tickets
             </button>
@@ -109,13 +109,13 @@ const MovieReviewsPage: React.FC = () => {
 
         <div className="flex border-b mb-6">
           <button 
-            className={`flex-1 py-3 text-center font-medium ${activeTab === 'user' ? 'text-[#7B1E3D] border-b-2 border-[#7B1E3D]' : 'text-gray-500'}`}
+            className={`flex-1 py-3 text-center font-medium ${activeTab === 'user' ? 'text-[#6D28D9] border-b-2 border-[#6D28D9]' : 'text-gray-500'}`}
             onClick={() => setActiveTab('user')}
           >
             User reviews ({totalReviews})
           </button>
           {/* <button 
-            className={`flex-1 py-3 text-center font-medium ${activeTab === 'critic' ? 'text-[#7B1E3D] border-b-2 border-[#7B1E3D]' : 'text-gray-500'}`}
+            className={`flex-1 py-3 text-center font-medium ${activeTab === 'critic' ? 'text-[#6D28D9] border-b-2 border-[#6D28D9]' : 'text-gray-500'}`}
             onClick={() => setActiveTab('critic')}
           >
             Critic reviews (0)
@@ -159,14 +159,14 @@ const MovieReviewsPage: React.FC = () => {
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 text-[#7B1E3D]">
+                        <div className="flex items-center gap-1 text-[#6D28D9]">
                           <Star fill="currentColor" size={16} />
                           <span className="font-semibold text-sm">{review.rating}/10</span>
                         </div>
                       </div>
                       <div className="mb-4 text-gray-700 text-sm flex gap-2 flex-wrap">
                         {review.hashtags?.map(tag => (
-                          <span key={tag} className="text-[#7B1E3D]">#{tag}</span>
+                          <span key={tag} className="text-[#6D28D9]">#{tag}</span>
                         ))}
                       </div>
                       <div className="flex items-center justify-between text-gray-500 text-sm pt-4 border-t">

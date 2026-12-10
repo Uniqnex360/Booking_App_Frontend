@@ -38,7 +38,7 @@ export default function DeleteAccountPage() {
             </div>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7B1E3D] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6D28D9] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Home
             </Link>
@@ -76,7 +76,7 @@ export default function DeleteAccountPage() {
             {/* Web Request Form (Google Play requirement for users without the app) */}
             <div className="p-6 rounded-2xl border-2 border-red-100 bg-white shadow-xs space-y-4">
               <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#7B1E3D]" />
+                <Mail className="h-4 w-4 text-[#6D28D9]" />
                 Method 2: Web Deletion Request Form
               </h3>
               <p className="text-xs text-slate-500">
@@ -118,7 +118,7 @@ export default function DeleteAccountPage() {
                       placeholder="Help us improve: why are you deleting your account?"
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]/30"
+                      className="w-full rounded-xl border border-slate-200 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/30"
                     />
                   </div>
 
@@ -137,7 +137,7 @@ export default function DeleteAccountPage() {
               <span>
                 Questions regarding data privacy? Contact: <strong>privacy@vybhz.com</strong>
               </span>
-              <Link to="/privacy" className="text-[#7B1E3D] font-bold hover:underline inline-flex items-center gap-1">
+              <Link to="/privacy" className="text-[#6D28D9] font-bold hover:underline inline-flex items-center gap-1">
                 View Privacy Policy <ExternalLink className="h-3 w-3" />
               </Link>
             </div>

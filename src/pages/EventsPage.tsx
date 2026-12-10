@@ -105,7 +105,7 @@ function FilterAccordion({
       >
         <span className="flex items-center gap-2">
           <ChevronDown
-            className={`h-4 w-4 text-[#7B1E3D] transition-transform duration-200 ${
+            className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
               isOpen ? "rotate-0" : "-rotate-90"
             }`}
           />
@@ -113,7 +113,7 @@ function FilterAccordion({
         </span>
         <div className="flex items-center gap-2">
           {activeCount !== undefined && activeCount > 0 && (
-            <span className="text-[11px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
               {activeCount}
             </span>
           )}
@@ -123,7 +123,7 @@ function FilterAccordion({
                 e.stopPropagation();
                 onClear();
               }}
-              className="text-xs text-gray-400 hover:text-[#7B1E3D] transition-colors font-normal cursor-pointer"
+              className="text-xs text-gray-400 hover:text-[#6D28D9] transition-colors font-normal cursor-pointer"
             >
               Clear
             </span>
@@ -161,8 +161,8 @@ function FilterButton({
       onClick={onClick}
       className={`px-3 py-1.5 rounded-sm text-xs font-normal transition-colors border cursor-pointer ${
         isActive
-          ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-2xs'
-          : 'bg-white text-[#7B1E3D] border-gray-200 hover:border-[#7B1E3D]/50 hover:bg-[#7B1E3D]/5'
+          ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-2xs'
+          : 'bg-white text-[#6D28D9] border-gray-200 hover:border-[#6D28D9]/50 hover:bg-[#6D28D9]/5'
       }`}
     >
       {label}
@@ -435,7 +435,7 @@ export default function EventsPage() {
                 placeholder="Search for Events..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#7B1E3D] focus:ring-1 focus:ring-[#7B1E3D]/30"
+                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]/30"
               />
               {search && (
                 <button
@@ -452,7 +452,7 @@ export default function EventsPage() {
             <button
               type="button"
               onClick={() => setIsCityModalOpen(true)}
-              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#7B1E3D] flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#6D28D9] flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <span>{activeCity?.toLowerCase() === "bangalore" || activeCity?.toLowerCase() === "bengaluru" ? "Bengaluru" : activeCity}</span>
               <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
@@ -464,10 +464,10 @@ export default function EventsPage() {
               onClick={() => setIsMobileFilterOpen(true)}
               className="lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold text-gray-700 shadow-sm cursor-pointer"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#7B1E3D]" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6D28D9]" />
               Filters
               {activeFilterCount > 0 && (
-                <span className="w-2 h-2 rounded-full bg-[#7B1E3D]" />
+                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
               )}
             </button>
           </div>
@@ -483,7 +483,7 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs text-[#7B1E3D] font-medium flex items-center gap-1 hover:underline cursor-pointer"
+                  className="text-xs text-[#6D28D9] font-medium flex items-center gap-1 hover:underline cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Clear All
@@ -617,7 +617,7 @@ export default function EventsPage() {
             <button
               type="button"
               onClick={() => navigate(`/venues?city=${activeCity}`)}
-              className="w-full mt-2 py-2.5 border rounded-lg text-xs font-semibold transition-colors cursor-pointer hover:bg-[#7B1E3D]/5"
+              className="w-full mt-2 py-2.5 border rounded-lg text-xs font-semibold transition-colors cursor-pointer hover:bg-[#6D28D9]/5"
               style={{ color: WINE_COLOR, borderColor: WINE_COLOR }}
             >
               Browse by Venues
@@ -635,7 +635,7 @@ export default function EventsPage() {
                   onClick={() => updateCategory('all')}
                   className={`px-3.5 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                     activeCategory === 'all'
-                      ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-sm font-semibold'
+                      ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold'
                       : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
                   }`}
                 >
@@ -648,8 +648,8 @@ export default function EventsPage() {
                     onClick={() => updateCategory(cat.key)}
                     className={`px-3.5 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                       activeCategory === cat.key
-                        ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-sm font-semibold'
-                        : 'bg-white text-gray-700 border-gray-200 hover:border-[#7B1E3D]/50 hover:text-[#7B1E3D]'
+                        ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold'
+                        : 'bg-white text-gray-700 border-gray-200 hover:border-[#6D28D9]/50 hover:text-[#6D28D9]'
                     }`}
                   >
                     {cat.label}
@@ -665,7 +665,7 @@ export default function EventsPage() {
                       onClick={() => setFilter('date', opt.value)}
                       className={`md:hidden px-3 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                         activeDate === opt.value
-                          ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-2xs font-semibold'
+                          ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-2xs font-semibold'
                           : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -679,7 +679,7 @@ export default function EventsPage() {
                     onClick={() => setFilter('price', activePrice === 'free' ? '' : 'free')}
                     className={`md:hidden px-3 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                       activePrice === 'free'
-                        ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-2xs font-semibold'
+                        ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-2xs font-semibold'
                         : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
                     }`}
                   >
@@ -693,19 +693,19 @@ export default function EventsPage() {
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span className="text-xs text-gray-500 font-medium">Active:</span>
                   {activeCategory !== 'all' && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#FDF2F4] text-[#7B1E3D] border border-[#7B1E3D]/20 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium">
                       {DISPLAY_LABELS[activeCategory] || activeCategory}
                       <X className="h-3 w-3 cursor-pointer hover:text-black" onClick={() => updateCategory('all')} />
                     </span>
                   )}
                   {activeDate && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#FDF2F4] text-[#7B1E3D] border border-[#7B1E3D]/20 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium">
                       Date: {activeDate === 'today' ? 'Today' : activeDate === 'tomorrow' ? 'Tomorrow' : 'This Weekend'}
                       <X className="h-3 w-3 cursor-pointer hover:text-black" onClick={() => setFilter('date', '')} />
                     </span>
                   )}
                   {activePrice && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#FDF2F4] text-[#7B1E3D] border border-[#7B1E3D]/20 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium">
                       Price: {PRICE_OPTIONS.find((p) => p.value === activePrice)?.label || activePrice}
                       <X className="h-3 w-3 cursor-pointer hover:text-black" onClick={() => setFilter('price', '')} />
                     </span>
@@ -713,7 +713,7 @@ export default function EventsPage() {
                   {activeLangs.map((lang) => (
                     <span
                       key={lang}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#FDF2F4] text-[#7B1E3D] border border-[#7B1E3D]/20 font-medium capitalize"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium capitalize"
                     >
                       {lang}
                       <X
@@ -725,7 +725,7 @@ export default function EventsPage() {
                   {activeTags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#FDF2F4] text-[#7B1E3D] border border-[#7B1E3D]/20 font-medium"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium"
                     >
                       #{tag}
                       <X
@@ -737,7 +737,7 @@ export default function EventsPage() {
                   {activeFlags.map((flag) => (
                     <span
                       key={flag}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#FDF2F4] text-[#7B1E3D] border border-[#7B1E3D]/20 font-medium"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium"
                     >
                       {flag.replace('is_', '')}
                       <X
@@ -749,7 +749,7 @@ export default function EventsPage() {
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="text-xs text-[#7B1E3D] font-bold hover:underline ml-1 cursor-pointer flex items-center gap-1"
+                    className="text-xs text-[#6D28D9] font-bold hover:underline ml-1 cursor-pointer flex items-center gap-1"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Clear All
@@ -803,7 +803,7 @@ export default function EventsPage() {
                           )}
 
                           {isLive && (
-                            <div className="absolute top-2 right-2 bg-[#7B1E3D] text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow flex items-center gap-1">
+                            <div className="absolute top-2 right-2 bg-[#6D28D9] text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                               LIVE
                             </div>
@@ -819,7 +819,7 @@ export default function EventsPage() {
 
                         {/* Event Details */}
                         <div className="flex flex-col flex-grow">
-                          <h3 className="text-[16px] font-bold text-[#222222] leading-[20px] mb-1 line-clamp-2 group-hover:text-[#7B1E3D] transition-colors">
+                          <h3 className="text-[16px] font-bold text-[#222222] leading-[20px] mb-1 line-clamp-2 group-hover:text-[#6D28D9] transition-colors">
                             {event.title}
                           </h3>
 
@@ -879,10 +879,10 @@ export default function EventsPage() {
               {/* Header */}
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 shrink-0">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-[#7B1E3D]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#6D28D9]" />
                   <h3 className="font-bold text-base text-gray-900">Filters</h3>
                   {activeFilterCount > 0 && (
-                    <span className="bg-[#7B1E3D] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-[#6D28D9] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {activeFilterCount}
                     </span>
                   )}
@@ -892,7 +892,7 @@ export default function EventsPage() {
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="text-xs font-semibold text-[#7B1E3D] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[#6D28D9] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
@@ -920,7 +920,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => updateCategory('all')}
-                        className="text-[11px] text-[#7B1E3D] font-medium cursor-pointer"
+                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -932,7 +932,7 @@ export default function EventsPage() {
                       onClick={() => updateCategory('all')}
                       className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                         activeCategory === 'all'
-                          ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                          ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                     >
@@ -945,7 +945,7 @@ export default function EventsPage() {
                         onClick={() => updateCategory(cat.key)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeCategory === cat.key
-                            ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -965,7 +965,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => setFilter('date', '')}
-                        className="text-[11px] text-[#7B1E3D] font-medium cursor-pointer"
+                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -979,7 +979,7 @@ export default function EventsPage() {
                         onClick={() => setFilter('date', opt.value)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeDate === opt.value
-                            ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -999,7 +999,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => setFilter('price', '')}
-                        className="text-[11px] text-[#7B1E3D] font-medium cursor-pointer"
+                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1013,7 +1013,7 @@ export default function EventsPage() {
                         onClick={() => setFilter('price', opt.value)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activePrice === opt.value
-                            ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1033,7 +1033,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => clearFilterGroup(['lang'])}
-                        className="text-[11px] text-[#7B1E3D] font-medium cursor-pointer"
+                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1047,7 +1047,7 @@ export default function EventsPage() {
                         onClick={() => toggleMulti('lang', opt.value, activeLangs)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeLangs.includes(opt.value)
-                            ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1067,7 +1067,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => clearFilterGroup(['tag', 'flag'])}
-                        className="text-[11px] text-[#7B1E3D] font-medium cursor-pointer"
+                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1081,7 +1081,7 @@ export default function EventsPage() {
                         onClick={() => toggleMulti('tag', opt.value, activeTags)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeTags.includes(opt.value)
-                            ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1095,7 +1095,7 @@ export default function EventsPage() {
                         onClick={() => toggleMulti('flag', opt.value, activeFlags)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeFlags.includes(opt.value)
-                            ? 'bg-[#7B1E3D] text-white shadow-xs font-semibold'
+                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1113,7 +1113,7 @@ export default function EventsPage() {
                       setIsMobileFilterOpen(false);
                       navigate(`/venues?city=${activeCity}`);
                     }}
-                    className="w-full py-2.5 border border-[#7B1E3D] text-[#7B1E3D] rounded-xl text-xs font-bold hover:bg-[#7B1E3D]/5 transition cursor-pointer"
+                    className="w-full py-2.5 border border-[#6D28D9] text-[#6D28D9] rounded-xl text-xs font-bold hover:bg-[#6D28D9]/5 transition cursor-pointer"
                   >
                     Browse by Venues in {activeCity}
                   </button>
@@ -1125,7 +1125,7 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="w-full py-3 bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Show {filteredEvents.length} Events</span>
                 </button>

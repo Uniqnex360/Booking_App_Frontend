@@ -1360,10 +1360,10 @@ export default function SeatPerspective3D({
     >
       {/* Top Header Bar (When in fullscreen or modal overlay mode) */}
       {!isEmbedded && (
-        <div className="absolute top-0 inset-x-0 z-30 flex items-center justify-between px-3 sm:px-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 sm:pb-4 bg-gradient-to-b from-[#1a0407]/95 via-[#1a0407]/80 to-transparent pointer-events-none">
+        <div className="absolute top-0 inset-x-0 z-30 flex items-center justify-between px-3 sm:px-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 sm:pb-4 bg-gradient-to-b from-[#1E0B3A]/95 via-[#1E0B3A]/80 to-transparent pointer-events-none">
           <div className="flex items-center gap-2 pointer-events-auto">
             {onSwitchTo2D && (
-              <div className="flex items-center bg-[#1a0407]/90 border border-rose-900/40 rounded-xl p-0.5 shadow-lg backdrop-blur-md">
+              <div className="flex items-center bg-[#1E0B3A]/90 border border-rose-900/40 rounded-xl p-0.5 shadow-lg backdrop-blur-md">
                 <button
                   type="button"
                   onClick={onSwitchTo2D}
@@ -1402,7 +1402,7 @@ export default function SeatPerspective3D({
             <button
               type="button"
               onClick={handleResetView}
-              className="p-1.5 sm:p-2 rounded-xl bg-[#1a0407]/80 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/40 transition shadow-md cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-xl bg-[#1E0B3A]/80 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/40 transition shadow-md cursor-pointer"
               title="Reset View"
             >
               <RotateCcw className="w-4 h-4" />
@@ -1410,7 +1410,7 @@ export default function SeatPerspective3D({
             <button
               type="button"
               onClick={handleToggleFullscreen}
-              className="p-1.5 sm:p-2 rounded-xl bg-[#1a0407]/80 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/40 transition shadow-md cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-xl bg-[#1E0B3A]/80 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/40 transition shadow-md cursor-pointer"
               title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -1419,7 +1419,7 @@ export default function SeatPerspective3D({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 sm:p-2 rounded-xl bg-[#1a0407]/80 hover:bg-rose-900/60 text-rose-100 hover:text-white border border-rose-900/40 transition shadow-md cursor-pointer ml-1"
+                className="p-1.5 sm:p-2 rounded-xl bg-[#1E0B3A]/80 hover:bg-rose-900/60 text-rose-100 hover:text-white border border-rose-900/40 transition shadow-md cursor-pointer ml-1"
                 title="Close 3D View"
               >
                 <X className="w-4 h-4" />
@@ -1431,7 +1431,7 @@ export default function SeatPerspective3D({
 
       {/* 1. View Selector: Horizontal 5-Perspective Bar directly above the auditorium visual */}
       <div className={`absolute ${isEmbedded ? "top-2 sm:top-3.5" : "top-[calc(3.75rem+env(safe-area-inset-top,0px))] sm:top-[calc(4rem+env(safe-area-inset-top,0px))]"} inset-x-0 z-20 flex justify-center px-2.5 sm:px-4 pointer-events-none`}>
-        <div className="flex items-center gap-0.5 sm:gap-1.5 bg-[#1a0407]/95 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-2xl border border-rose-900/50 shadow-2xl pointer-events-auto max-w-[calc(100vw-1rem)] sm:max-w-fit overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 bg-[#1E0B3A]/95 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-2xl border border-rose-900/50 shadow-2xl pointer-events-auto max-w-[calc(100vw-1rem)] sm:max-w-fit overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {/* In embedded mode, direct 1-tap return to 2D Map */}
           {isEmbedded && onSwitchTo2D && (
             <button
@@ -1524,7 +1524,7 @@ export default function SeatPerspective3D({
       {viewMode === "from_seat" && currentSeat && (
         <div className={`absolute ${isEmbedded ? "top-12 sm:top-14" : "top-[calc(3.5rem+env(safe-area-inset-top,0px))] sm:top-28"} left-2.5 sm:left-4 z-20 pointer-events-none animate-in fade-in duration-200`}>
           {/* Mobile compact sightline chip */}
-          <div className="sm:hidden flex items-center gap-1.5 bg-[#1a0407]/95 backdrop-blur-md border border-rose-900/50 rounded-xl px-2.5 py-1 shadow-xl text-white pointer-events-auto">
+          <div className="sm:hidden flex items-center gap-1.5 bg-[#1E0B3A]/95 backdrop-blur-md border border-rose-900/50 rounded-xl px-2.5 py-1 shadow-xl text-white pointer-events-auto">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-[10px] font-bold text-rose-200">Seat {currentSeat.label}</span>
             <span className="text-[10px] font-black text-rose-300">• {viewMetrics.score}% View</span>
@@ -1532,7 +1532,7 @@ export default function SeatPerspective3D({
           </div>
 
           {/* Desktop detailed sightline card */}
-          <div className="hidden sm:block bg-[#1a0407]/90 backdrop-blur-md border border-rose-900/40 rounded-2xl p-3 shadow-xl text-white space-y-1.5 pointer-events-auto max-w-[240px]">
+          <div className="hidden sm:block bg-[#1E0B3A]/90 backdrop-blur-md border border-rose-900/40 rounded-2xl p-3 shadow-xl text-white space-y-1.5 pointer-events-auto max-w-[240px]">
             <div className="flex items-center justify-between">
               <span className="text-[10px] text-rose-400 font-bold uppercase tracking-wider flex items-center gap-1">
                 <Sparkles className="w-3 h-3" /> Sightline View
@@ -1554,7 +1554,7 @@ export default function SeatPerspective3D({
       {/* Floating Hover Tooltip */}
       {hoveredSeat && (
         <div className="absolute top-[calc(7rem+env(safe-area-inset-top,0px))] right-4 z-20 pointer-events-none animate-in fade-in duration-150">
-          <div className="bg-[#1a0407]/90 backdrop-blur-md border border-rose-900/40 rounded-xl px-3 py-1.5 shadow-xl text-white text-xs">
+          <div className="bg-[#1E0B3A]/90 backdrop-blur-md border border-rose-900/40 rounded-xl px-3 py-1.5 shadow-xl text-white text-xs">
             <span className="font-bold text-rose-300">Seat {hoveredSeat.label}</span>
             {hoveredSeat.tierName && <span className="text-rose-200/70 ml-1">({hoveredSeat.tierName})</span>}
             {hoveredSeat.price && hoveredSeat.price > 0 && (
@@ -1570,7 +1570,7 @@ export default function SeatPerspective3D({
 
         {/* Hint Pill */}
         <div
-          className={`absolute left-2.5 sm:left-4 z-20 pointer-events-none flex items-center gap-1.5 text-[10px] sm:text-[11px] text-rose-200/80 bg-[#1a0407]/90 backdrop-blur-xs px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-rose-900/40 shadow-sm ${
+          className={`absolute left-2.5 sm:left-4 z-20 pointer-events-none flex items-center gap-1.5 text-[10px] sm:text-[11px] text-rose-200/80 bg-[#1E0B3A]/90 backdrop-blur-xs px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-rose-900/40 shadow-sm ${
             viewMode === "from_seat" && (selectedSeats.length > 1 || selectedSeats.length === 0)
               ? "bottom-[calc(11.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-40"
               : "bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-28"
@@ -1586,7 +1586,7 @@ export default function SeatPerspective3D({
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1a0407]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1E0B3A]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
             title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -1595,7 +1595,7 @@ export default function SeatPerspective3D({
         <button
           type="button"
           onClick={handleZoomIn}
-          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1a0407]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1E0B3A]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
           title="Zoom In"
         >
           <ZoomIn className="w-4 h-4" />
@@ -1603,7 +1603,7 @@ export default function SeatPerspective3D({
         <button
           type="button"
           onClick={handleZoomOut}
-          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1a0407]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1E0B3A]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
           title="Zoom Out"
         >
           <ZoomOut className="w-4 h-4" />
@@ -1611,7 +1611,7 @@ export default function SeatPerspective3D({
         <button
           type="button"
           onClick={handleResetView}
-          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1a0407]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1E0B3A]/90 hover:bg-[#2d070d] text-rose-100 hover:text-white border border-rose-900/50 shadow-lg flex items-center justify-center transition cursor-pointer active:scale-95"
           title="Reset Angle & Zoom"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -1621,7 +1621,7 @@ export default function SeatPerspective3D({
       {/* Multi-seat switcher in "From my seat" mode */}
       {viewMode === "from_seat" && selectedSeats.length > 1 && (
         <div className="absolute bottom-[calc(8.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-28 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
-          <div className="flex items-center gap-1.5 bg-[#1a0407]/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-rose-900/50 shadow-xl pointer-events-auto max-w-[calc(100vw-2rem)] overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1.5 bg-[#1E0B3A]/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-rose-900/50 shadow-xl pointer-events-auto max-w-[calc(100vw-2rem)] overflow-x-auto scrollbar-none">
             <span className="text-[10px] text-rose-200/60 uppercase font-bold mr-1 shrink-0">Viewing:</span>
             {selectedSeats.map((s) => {
               const isCurrent =
@@ -1649,7 +1649,7 @@ export default function SeatPerspective3D({
       {/* "From my seat" Empty Prompt if no seat is selected */}
       {viewMode === "from_seat" && selectedSeats.length === 0 && (
         <div className="absolute bottom-[calc(8.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-28 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
-          <div className="bg-[#1a0407]/95 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-rose-800/40 text-center shadow-xl pointer-events-auto max-w-[calc(100vw-2rem)]">
+          <div className="bg-[#1E0B3A]/95 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-rose-800/40 text-center shadow-xl pointer-events-auto max-w-[calc(100vw-2rem)]">
             <p className="text-[11px] sm:text-xs text-rose-300 font-medium">
               Tap any seat in 3D to preview your view from that seat
             </p>
@@ -1658,8 +1658,8 @@ export default function SeatPerspective3D({
       )}
 
       {/* 2. Bottom Interactive Navigation, Legend & Booking Summary Bar */}
-      <div className="absolute bottom-0 inset-x-0 z-30 p-2 sm:p-4 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] bg-gradient-to-t from-[#140205] via-[#1a0407]/95 to-transparent pointer-events-none">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 pointer-events-auto bg-[#1a0407]/95 backdrop-blur-md p-2.5 sm:p-3.5 rounded-2xl border border-rose-900/40 shadow-2xl">
+      <div className="absolute bottom-0 inset-x-0 z-30 p-2 sm:p-4 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] bg-gradient-to-t from-[#140205] via-[#1E0B3A]/95 to-transparent pointer-events-none">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 pointer-events-auto bg-[#1E0B3A]/95 backdrop-blur-md p-2.5 sm:p-3.5 rounded-2xl border border-rose-900/40 shadow-2xl">
           {/* Legend */}
           <div className="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-2 sm:gap-4 text-[10px] sm:text-xs font-semibold text-rose-100/80 overflow-x-auto scrollbar-none py-0.5">
             <div className="flex items-center gap-1 shrink-0">

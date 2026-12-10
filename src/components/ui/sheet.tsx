@@ -68,7 +68,7 @@ const SheetContent = React.forwardRef<
     >
       {children}
       {!hideDefaultClose && (
-        <SheetPrimitive.Close className="absolute right-4 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-50 rounded-full p-2 bg-white/90 backdrop-blur-xs text-gray-500 hover:text-gray-900 hover:bg-gray-100 border border-gray-200 shadow-xs transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#7B1E3D] disabled:pointer-events-none">
+        <SheetPrimitive.Close className="absolute right-4 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-50 rounded-full p-2 bg-white/90 backdrop-blur-xs text-gray-500 hover:text-gray-900 hover:bg-gray-100 border border-gray-200 shadow-xs transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#6D28D9] disabled:pointer-events-none">
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>

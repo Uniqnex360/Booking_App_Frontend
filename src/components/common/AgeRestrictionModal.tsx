@@ -50,7 +50,7 @@ export function AgeRestrictionModal({
           <button
             type="button"
             onClick={onConfirm}
-            className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-semibold text-lg py-3 rounded-lg transition shadow-md cursor-pointer"
+            className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold text-lg py-3 rounded-lg transition shadow-md cursor-pointer"
           >
             Continue
           </button>

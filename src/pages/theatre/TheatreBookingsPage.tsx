@@ -355,7 +355,7 @@ export default function TheatreBookingsPage() {
             className="h-9 gap-1.5 text-xs text-slate-700 bg-white hover:bg-slate-50"
             title="Download CSV Report"
           >
-            <Download className="w-3.5 h-3.5 text-[#7B1E3D]" />
+            <Download className="w-3.5 h-3.5 text-[#6D28D9]" />
             Export CSV
           </Button>
 
@@ -536,7 +536,7 @@ export default function TheatreBookingsPage() {
         <div className="bg-slate-50/90 p-3 rounded-xl border border-slate-200/90 space-y-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2">
-              <CalendarDays className="w-4 h-4 text-[#7B1E3D]" />
+              <CalendarDays className="w-4 h-4 text-[#6D28D9]" />
               <span className="text-xs font-bold text-slate-900 tracking-tight">
                 Date-wise Tickets Filter
               </span>
@@ -562,7 +562,7 @@ export default function TheatreBookingsPage() {
               </button>
 
               <div className="flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200 shadow-2xs">
-                <Calendar className="w-3.5 h-3.5 text-[#7B1E3D]" />
+                <Calendar className="w-3.5 h-3.5 text-[#6D28D9]" />
                 <input
                   type="date"
                   max={todayStr}
@@ -630,7 +630,7 @@ export default function TheatreBookingsPage() {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                 !exactDate && dateRange === "ALL"
-                  ? "bg-[#7B1E3D] text-white shadow-2xs font-bold"
+                  ? "bg-[#6D28D9] text-white shadow-2xs font-bold"
                   : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -649,7 +649,7 @@ export default function TheatreBookingsPage() {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                 exactDate === todayStr
-                  ? "bg-[#7B1E3D] text-white shadow-2xs font-bold"
+                  ? "bg-[#6D28D9] text-white shadow-2xs font-bold"
                   : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -668,7 +668,7 @@ export default function TheatreBookingsPage() {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                 exactDate === yesterdayStr
-                  ? "bg-[#7B1E3D] text-white shadow-2xs font-bold"
+                  ? "bg-[#6D28D9] text-white shadow-2xs font-bold"
                   : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -699,7 +699,7 @@ export default function TheatreBookingsPage() {
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                       isSelected
-                        ? "bg-[#7B1E3D] text-white shadow-2xs font-bold"
+                        ? "bg-[#6D28D9] text-white shadow-2xs font-bold"
                         : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
                     }`}
                   >
@@ -720,7 +720,7 @@ export default function TheatreBookingsPage() {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 !exactDate && dateRange === "7D"
-                  ? "bg-[#7B1E3D] text-white shadow-2xs font-bold"
+                  ? "bg-[#6D28D9] text-white shadow-2xs font-bold"
                   : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -750,7 +750,7 @@ export default function TheatreBookingsPage() {
       {/* Bookings Table */}
       {loading ? (
         <div className="py-24 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#7B1E3D]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9]" />
         </div>
       ) : filteredBookings.length === 0 ? (
         <div className="py-20 bg-white rounded-2xl border border-slate-200 text-center text-sm text-slate-400">

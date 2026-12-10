@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
             <p className="text-slate-500 text-sm mb-6">
               This reset link is invalid or has expired. Request a new one.
             </p>
-            <Link to="/forgot-password" className="text-[#7B1E3D] font-medium hover:underline">
+            <Link to="/forgot-password" className="text-[#6D28D9] font-medium hover:underline">
               Request new link
             </Link>
           </div>
@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold py-3 rounded-lg disabled:opacity-50"
+            className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg disabled:opacity-50"
           >
             {loading ? "Updating…" : "Update password"}
           </button>

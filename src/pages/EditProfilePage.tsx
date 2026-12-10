@@ -377,9 +377,9 @@ export default function EditProfilePage() {
       <Header />
 
       {/* Banner */}
-      <div className="relative h-48 overflow-hidden bg-gradient-to-br from-[#5C0F2A] via-[#7B1E3D] to-[#3A0718] lg:h-56">
+      <div className="relative h-48 overflow-hidden bg-gradient-to-br from-[#8B5CF6] via-[#6D28D9] to-[#2E1065] lg:h-56">
         <div className="absolute inset-0 " />
-        <div className="absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#7B1E3D]/20 blur-3xl" />
+        <div className="absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#6D28D9]/20 blur-3xl" />
         <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-wine-400/10 blur-3xl" />
       </div>
 
@@ -388,7 +388,7 @@ export default function EditProfilePage() {
         <div className="-mt-16 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-end gap-4">
             <Avatar className="h-24 w-24 border-4 border-background shadow-md">
-              <AvatarFallback className="bg-[#7B1E3D] font-serif text-2xl font-semibold text-white">
+              <AvatarFallback className="bg-[#6D28D9] font-serif text-2xl font-semibold text-white">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -407,7 +407,7 @@ export default function EditProfilePage() {
           </div>
           <Link
             to="/profile"
-            className="mb-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#7B1E3D] transition-colors hover:text-slate-900"
+            className="mb-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#6D28D9] transition-colors hover:text-slate-900"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to profile
@@ -446,8 +446,8 @@ export default function EditProfilePage() {
               {/* Identity header (read-only) */}
               <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#7B1E3D]/5 ring-1 ring-wine-100">
-                    <User className="h-7 w-7 text-[#7B1E3D]" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6D28D9]/5 ring-1 ring-wine-100">
+                    <User className="h-7 w-7 text-[#6D28D9]" />
                   </div>
                   <div>
                     <p className="font-serif text-xl font-semibold text-slate-900">
@@ -461,7 +461,7 @@ export default function EditProfilePage() {
                 </div>
                 <Badge
                   variant="outline"
-                  className="w-fit border-[#7B1E3D]/30 bg-[#7B1E3D]/5 text-[#7B1E3D]"
+                  className="w-fit border-[#6D28D9]/30 bg-[#6D28D9]/5 text-[#6D28D9]"
                 >
                   {user?.role || "USER"}
                 </Badge>
@@ -577,7 +577,7 @@ export default function EditProfilePage() {
                   <Button
                     type="submit"
                     disabled={saving}
-                    className="h-11 rounded-xl bg-[#7B1E3D] px-6 text-sm font-semibold shadow-sm transition-all hover:bg-[#5C0F2A] hover:shadow-md"
+                    className="h-11 rounded-xl bg-[#6D28D9] px-6 text-sm font-semibold shadow-sm transition-all hover:bg-[#8B5CF6] hover:shadow-md"
                   >
                     {saving ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -647,7 +647,7 @@ export default function EditProfilePage() {
                 </div>
                 <Button
                   onClick={openAddAddress}
-                  className="rounded-full bg-[#7B1E3D] px-5 text-sm font-semibold shadow-sm transition-all hover:bg-[#5C0F2A] hover:shadow-md"
+                  className="rounded-full bg-[#6D28D9] px-5 text-sm font-semibold shadow-sm transition-all hover:bg-[#8B5CF6] hover:shadow-md"
                 >
                   <Plus className="h-4 w-4" />
                   Add New
@@ -658,8 +658,8 @@ export default function EditProfilePage() {
               <div className="mt-6 space-y-4">
                 {!Array.isArray(addresses) || addresses.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-12 text-center">
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#7B1E3D]/5">
-                      <MapPin className="h-7 w-7 text-[#7B1E3D]" />
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6D28D9]/5">
+                      <MapPin className="h-7 w-7 text-[#6D28D9]" />
                     </div>
                     <h3 className="font-serif text-lg font-semibold text-slate-900">
                       No saved addresses
@@ -672,14 +672,14 @@ export default function EditProfilePage() {
                   (Array.isArray(addresses) ? addresses : []).map((addr) => (
                     <div
                       key={addr.id}
-                      className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:border-[#7B1E3D]/30 hover:shadow-soft sm:flex-row sm:items-start sm:justify-between"
+                      className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:border-[#6D28D9]/30 hover:shadow-soft sm:flex-row sm:items-start sm:justify-between"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#7B1E3D]/5">
+                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#6D28D9]/5">
                           {addr.label.toLowerCase().includes("office") ? (
-                            <Building2 className="h-5 w-5 text-[#7B1E3D]" />
+                            <Building2 className="h-5 w-5 text-[#6D28D9]" />
                           ) : (
-                            <Home className="h-5 w-5 text-[#7B1E3D]" />
+                            <Home className="h-5 w-5 text-[#6D28D9]" />
                           )}
                         </div>
                         <div>
@@ -688,7 +688,7 @@ export default function EditProfilePage() {
                               {addr.label}
                             </p>
                             {addr.is_default && (
-                              <Badge className="rounded-full bg-[#7B1E3D] text-xs font-semibold text-white">
+                              <Badge className="rounded-full bg-[#6D28D9] text-xs font-semibold text-white">
                                 <Star className="mr-1 h-3 w-3 fill-white" />
                                 Default
                               </Badge>
@@ -710,7 +710,7 @@ export default function EditProfilePage() {
                             variant="outline"
                             size="sm"
                             onClick={() => handleSetDefault(addr.id)}
-                            className="rounded-full border-[#7B1E3D]/30 text-xs font-medium text-[#7B1E3D] hover:bg-[#7B1E3D]/5"
+                            className="rounded-full border-[#6D28D9]/30 text-xs font-medium text-[#6D28D9] hover:bg-[#6D28D9]/5"
                           >
                             <Check className="h-3.5 w-3.5" />
                             Set Default
@@ -773,7 +773,7 @@ export default function EditProfilePage() {
             <Button
               type="button"
               variant="outline"
-              className="w-full border-dashed border-wine-300 text-[#7B1E3D] hover:bg-[#7B1E3D]/5 hover:border-wine-500 transition-all"
+              className="w-full border-dashed border-wine-300 text-[#6D28D9] hover:bg-[#6D28D9]/5 hover:border-wine-500 transition-all"
               onClick={detectLocation}
             >
               <MapPin className="mr-2 h-4 w-4" />
@@ -924,7 +924,7 @@ export default function EditProfilePage() {
               <Button
                 type="submit"
                 disabled={addressSaving}
-                className="rounded-xl bg-[#7B1E3D] text-sm font-semibold shadow-sm hover:bg-[#5C0F2A]"
+                className="rounded-xl bg-[#6D28D9] text-sm font-semibold shadow-sm hover:bg-[#8B5CF6]"
               >
                 {addressSaving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
                 If that email is registered, we've sent instructions.
                 Check your inbox and spam folder.
               </p>
-              <Link to="/login" className="text-[#7B1E3D] font-medium hover:underline">
+              <Link to="/login" className="text-[#6D28D9] font-medium hover:underline">
                 Back to sign in
               </Link>
             </>
@@ -53,13 +53,13 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7B1E3D]"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6D28D9]"
                 required
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold py-3 rounded-lg disabled:opacity-50"
+                className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg disabled:opacity-50"
               >
                 {loading ? "Sending…" : "Send reset link"}
               </button>

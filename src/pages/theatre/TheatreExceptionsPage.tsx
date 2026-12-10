@@ -227,7 +227,7 @@ export default function TheatreExceptionsPage() {
       {/* Main Table */}
       {loading ? (
         <div className="py-24 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#7B1E3D]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9]" />
         </div>
       ) : exceptions.length === 0 ? (
         <div className="py-20 bg-white rounded-2xl border border-slate-200 text-center">
@@ -345,7 +345,7 @@ export default function TheatreExceptionsPage() {
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
-                  <ShieldAlert className="w-5 h-5 text-[#7B1E3D]" />
+                  <ShieldAlert className="w-5 h-5 text-[#6D28D9]" />
                   Reconciliation Case Audit
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -423,7 +423,7 @@ export default function TheatreExceptionsPage() {
                   value={resolutionNote}
                   onChange={(e) => setResolutionNote(e.target.value)}
                   placeholder="Record reconciliation evidence, bank statement ref, or resolution comments..."
-                  className="w-full rounded-xl border border-slate-200 p-3 bg-white text-xs text-slate-800 focus:outline-none focus:border-[#7B1E3D]"
+                  className="w-full rounded-xl border border-slate-200 p-3 bg-white text-xs text-slate-800 focus:outline-none focus:border-[#6D28D9]"
                 />
               </div>
 
@@ -441,7 +441,7 @@ export default function TheatreExceptionsPage() {
                   type="submit"
                   size="sm"
                   disabled={submitting}
-                  className="h-9 text-xs rounded-xl bg-[#7B1E3D] hover:bg-[#601730] text-white"
+                  className="h-9 text-xs rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white"
                 >
                   {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" /> : <Check className="w-3.5 h-3.5 mr-1" />}
                   Submit Case Update

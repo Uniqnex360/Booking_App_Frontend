@@ -322,7 +322,7 @@ export default function HomePage() {
             </h2>
             <Link
               to={withCity('/movies', city)}
-              className="text-sm font-semibold text-[#7B1E3D] hover:underline flex items-center"
+              className="text-sm font-semibold text-[#6D28D9] hover:underline flex items-center"
             >
               See All <ChevronRightIcon className="h-4 w-4 ml-0.5" />
             </Link>
@@ -384,7 +384,7 @@ export default function HomePage() {
             className="rounded-xl bg-[#2B314B] px-6 py-6 md:px-10 md:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md cursor-pointer hover:shadow-lg transition"
           >
             <div className="flex items-center gap-4">
-              <div className="bg-[#7B1E3D] w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+              <div className="bg-[#6D28D9] w-12 h-12 rounded-full flex items-center justify-center shrink-0">
                 <Film className="h-6 w-6 text-white ml-0.5" />
               </div>
               <div>
@@ -404,7 +404,7 @@ export default function HomePage() {
             <h2 className="text-2xl font-bold text-[#333333]">The Best Events</h2>
             <Link
               to={withCity('/events', city)}
-              className="text-sm font-semibold text-[#7B1E3D] hover:underline flex items-center"
+              className="text-sm font-semibold text-[#6D28D9] hover:underline flex items-center"
             >
               See All <ChevronRightIcon className="h-4 w-4 ml-0.5" />
             </Link>

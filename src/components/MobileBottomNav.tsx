@@ -131,7 +131,7 @@ export function MobileBottomNav() {
                   onClick={item.onClick}
                   className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors select-none cursor-pointer ${
                     item.isActive
-                      ? "text-[#7B1E3D] font-bold"
+                      ? "text-[#6D28D9] font-bold"
                       : "text-gray-500 hover:text-gray-800 font-medium"
                   }`}
                 >
@@ -146,7 +146,7 @@ export function MobileBottomNav() {
                   </div>
                   <span
                     className={`text-[10px] sm:text-xs mt-1 transition-all ${
-                      item.isActive ? "font-bold text-[#7B1E3D]" : "font-medium text-gray-500"
+                      item.isActive ? "font-bold text-[#6D28D9]" : "font-medium text-gray-500"
                     }`}
                   >
                     {item.label}
@@ -173,7 +173,7 @@ export function MobileBottomNav() {
                 }}
                 className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors select-none ${
                   item.isActive
-                    ? "text-[#7B1E3D] font-bold"
+                    ? "text-[#6D28D9] font-bold"
                     : "text-gray-500 hover:text-gray-800 font-medium"
                 }`}
               >
@@ -188,7 +188,7 @@ export function MobileBottomNav() {
                 </div>
                 <span
                   className={`text-[10px] sm:text-xs mt-1 transition-all ${
-                    item.isActive ? "font-bold text-[#7B1E3D]" : "font-medium text-gray-500"
+                    item.isActive ? "font-bold text-[#6D28D9]" : "font-medium text-gray-500"
                   }`}
                 >
                   {item.label}

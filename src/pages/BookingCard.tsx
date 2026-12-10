@@ -328,7 +328,7 @@ export function BookingCard({
             )}
             <Link
               to={`/bookings/${booking.id}`}
-              className="mt-1 inline-block text-[11px] text-gray-500 hover:text-[#7B1E3D] underline-offset-2 hover:underline"
+              className="mt-1 inline-block text-[11px] text-gray-500 hover:text-[#6D28D9] underline-offset-2 hover:underline"
             >
               Tap to see more
             </Link>
@@ -345,7 +345,7 @@ export function BookingCard({
           <button
             type="button"
             onClick={handleShare}
-            className="py-2 text-xs text-gray-500 hover:text-[#7B1E3D] transition"
+            className="py-2 text-xs text-gray-500 hover:text-[#6D28D9] transition"
           >
             Share ticket
           </button>
@@ -401,13 +401,13 @@ export function BookingCard({
       >
         <div className="flex items-center gap-1.5 text-gray-700">
           <span className="font-semibold text-gray-800">Total Paid</span>
-          <span className="text-[11px] text-gray-400 group-hover:text-[#7B1E3D] transition-colors">
+          <span className="text-[11px] text-gray-400 group-hover:text-[#6D28D9] transition-colors">
             {showBreakdown ? "(Hide breakdown)" : "(Tap for breakdown)"}
           </span>
           {showBreakdown ? (
-            <ChevronUp className="w-4 h-4 text-gray-500 group-hover:text-[#7B1E3D] transition-transform" />
+            <ChevronUp className="w-4 h-4 text-gray-500 group-hover:text-[#6D28D9] transition-transform" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-[#7B1E3D] transition-transform" />
+            <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-[#6D28D9] transition-transform" />
           )}
         </div>
         <div className="flex items-center gap-2">

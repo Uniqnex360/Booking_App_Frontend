@@ -385,7 +385,7 @@ export default function BookingPage() {
                 email: user?.email || '',
                 contact: (user as any)?.phone || '',
               },
-              theme: { color: '#7B1E3D' },
+              theme: { color: '#6D28D9' },
             } as any),
           });
           // result.response has { razorpay_payment_id, razorpay_order_id, razorpay_signature }
@@ -472,7 +472,7 @@ export default function BookingPage() {
           email: user?.email || '',
           contact: (user as any)?.phone || '',
         },
-        theme: { color: '#7B1E3D' },
+        theme: { color: '#6D28D9' },
         modal: {
           ondismiss: () => {
             toast.warning('Payment cancelled.');
@@ -729,7 +729,7 @@ export default function BookingPage() {
                 </div>
                 <p className="text-xs sm:text-sm text-gray-700">
                   Contactless Ticketing &amp; Fast-track Entry with M-ticket.{' '}
-                  <span className="text-[#7B1E3D] font-semibold cursor-pointer hover:underline">
+                  <span className="text-[#6D28D9] font-semibold cursor-pointer hover:underline">
                     Learn How
                   </span>
                 </p>
@@ -743,7 +743,7 @@ export default function BookingPage() {
                   Venue Details
                 </h2>
                 <div className="flex items-start gap-2 text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                  <MapPin className="h-5 w-5 text-[#7B1E3D] mt-0.5 shrink-0" />
+                  <MapPin className="h-5 w-5 text-[#6D28D9] mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-gray-900">{eventData.venue_name}</p>
                     <p className="text-sm text-gray-600">{eventData.venue_address}</p>
@@ -757,7 +757,7 @@ export default function BookingPage() {
             {eventData.artists && eventData.artists.length > 0 && (
               <div className="space-y-4">
                 <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <Users className="h-6 w-6 text-[#7B1E3D]" />
+                  <Users className="h-6 w-6 text-[#6D28D9]" />
                   Artists & Performers
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -766,7 +766,7 @@ export default function BookingPage() {
                       key={idx}
                       className="flex flex-col items-center text-center p-3 rounded-xl border border-gray-100 bg-gray-50/50 hover:bg-gray-50 transition-colors"
                     >
-                      <div className="h-20 w-20 rounded-full overflow-hidden bg-slate-200 border-2 border-[#7B1E3D]/20 mb-2 flex items-center justify-center">
+                      <div className="h-20 w-20 rounded-full overflow-hidden bg-slate-200 border-2 border-[#6D28D9]/20 mb-2 flex items-center justify-center">
                         {artist.image_url ? (
                           <img
                             src={artist.image_url}
@@ -780,7 +780,7 @@ export default function BookingPage() {
                       </div>
                       <p className="font-semibold text-gray-900 text-sm">{artist.name}</p>
                       {artist.role && (
-                        <p className="text-xs text-[#7B1E3D] font-medium">{artist.role}</p>
+                        <p className="text-xs text-[#6D28D9] font-medium">{artist.role}</p>
                       )}
                     </div>
                   ))}
@@ -792,7 +792,7 @@ export default function BookingPage() {
             {eventData.layout_image_url && (
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <Layers className="h-6 w-6 text-[#7B1E3D]" />
+                  <Layers className="h-6 w-6 text-[#6D28D9]" />
                   Seating & Venue Layout
                 </h2>
                 <div
@@ -816,7 +816,7 @@ export default function BookingPage() {
             {eventData.gallery_images && eventData.gallery_images.length > 0 && (
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <ImageIcon className="h-6 w-6 text-[#7B1E3D]" />
+                  <ImageIcon className="h-6 w-6 text-[#6D28D9]" />
                   Event Gallery
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -847,10 +847,10 @@ export default function BookingPage() {
                 eventData.offline_promoter.details) && (
                 <div className="space-y-3">
                   <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                    <UserCheck className="h-6 w-6 text-[#7B1E3D]" />
+                    <UserCheck className="h-6 w-6 text-[#6D28D9]" />
                     Official Offline Promoter
                   </h2>
-                  <div className="rounded-xl border border-wine-200 bg-[#7B1E3D]/5 p-5 space-y-2">
+                  <div className="rounded-xl border border-wine-200 bg-[#6D28D9]/5 p-5 space-y-2">
                     {eventData.offline_promoter.name && (
                       <p className="font-bold text-gray-900 text-base">
                         {eventData.offline_promoter.name}
@@ -858,7 +858,7 @@ export default function BookingPage() {
                     )}
                     {eventData.offline_promoter.contact && (
                       <p className="text-sm text-gray-700 flex items-center gap-2">
-                        <Phone className="h-4 w-4 text-[#7B1E3D]" />
+                        <Phone className="h-4 w-4 text-[#6D28D9]" />
                         <span>{eventData.offline_promoter.contact}</span>
                       </p>
                     )}
@@ -875,7 +875,7 @@ export default function BookingPage() {
             {eventData.faqs && eventData.faqs.length > 0 && (
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <HelpCircle className="h-6 w-6 text-[#7B1E3D]" />
+                  <HelpCircle className="h-6 w-6 text-[#6D28D9]" />
                   Frequently Asked Questions
                 </h2>
                 <div className="space-y-2">
@@ -918,7 +918,7 @@ export default function BookingPage() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                      <FileText className="h-6 w-6 text-[#7B1E3D]" />
+                      <FileText className="h-6 w-6 text-[#6D28D9]" />
                       Terms & Conditions
                     </h2>
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
@@ -932,7 +932,7 @@ export default function BookingPage() {
                           key={idx}
                           className="flex items-start gap-3 p-3 rounded-xl bg-white border border-gray-150 shadow-xs hover:border-orange-200 transition"
                         >
-                          <span className="w-5 h-5 rounded-full bg-[#7B1E3D]/10 text-[#7B1E3D] font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-5 h-5 rounded-full bg-[#6D28D9]/10 text-[#6D28D9] font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
                           <span className="text-xs text-gray-700 leading-relaxed font-normal">
@@ -1013,12 +1013,12 @@ export default function BookingPage() {
               {/* Special Offers Banner */}
               {availableCoupons.length > 0 && (
                 <div className="border-t border-gray-100 pt-3 pb-1">
-                  <div className="rounded-xl border border-dashed border-[#7B1E3D]/40 bg-[#7B1E3D]/5 p-3.5 space-y-2">
+                  <div className="rounded-xl border border-dashed border-[#6D28D9]/40 bg-[#6D28D9]/5 p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-[#7B1E3D]">
-                        <Sparkles className="h-3.5 w-3.5 text-[#7B1E3D]"  /> Offers Available
+                      <span className="flex items-center gap-1.5 text-xs font-bold text-[#6D28D9]">
+                        <Sparkles className="h-3.5 w-3.5 text-[#6D28D9]"  /> Offers Available
                       </span>
-                      <span className="text-[10px] bg-[#7B1E3D] text-white font-bold px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] bg-[#6D28D9] text-white font-bold px-2 py-0.5 rounded-full">
                         {availableCoupons.length} {availableCoupons.length === 1 ? 'OFFER' : 'OFFERS'}
                       </span>
                     </div>
@@ -1027,14 +1027,14 @@ export default function BookingPage() {
                         <div
                           key={c.id}
                           onClick={() => handleCopy(c.code)}
-                          className="cursor-pointer bg-white/95 hover:bg-white rounded-lg p-2 border border-[#7B1E3D]/20 text-xs flex items-center justify-between gap-2 transition shadow-2xs group"
+                          className="cursor-pointer bg-white/95 hover:bg-white rounded-lg p-2 border border-[#6D28D9]/20 text-xs flex items-center justify-between gap-2 transition shadow-2xs group"
                           title="Click to copy coupon code"
                         >
                           <div className="min-w-0 flex items-center gap-1.5">
                             <span className="font-mono font-bold text-gray-900 bg-gray-100 px-1.5 py-0.5 rounded text-[11px] border border-gray-200">
                               {c.code}
                             </span>
-                            <span className="text-[#7B1E3D] font-semibold text-[11px] truncate">
+                            <span className="text-[#6D28D9] font-semibold text-[11px] truncate">
                               {c.discount_label}
                             </span>
                           </div>
@@ -1048,7 +1048,7 @@ export default function BookingPage() {
                                 e.stopPropagation();
                                 handleCopy(c.code);
                               }}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-gray-100 hover:bg-[#7B1E3D]/10 text-gray-700 hover:text-[#7B1E3D] font-medium text-[10px] transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-gray-100 hover:bg-[#6D28D9]/10 text-gray-700 hover:text-[#6D28D9] font-medium text-[10px] transition cursor-pointer"
                             >
                               {copiedCode === c.code ? (
                                 <>
@@ -1057,7 +1057,7 @@ export default function BookingPage() {
                                 </>
                               ) : (
                                 <>
-                                  <Copy className="h-3 w-3 text-gray-500 group-hover:text-[#7B1E3D]" />
+                                  <Copy className="h-3 w-3 text-gray-500 group-hover:text-[#6D28D9]" />
                                   <span>Copy</span>
                                 </>
                               )}
@@ -1102,7 +1102,7 @@ export default function BookingPage() {
                   ) : (
                     <Button
                       onClick={handleBookNow}
-                      className="bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-semibold px-7 py-2.5 rounded-lg text-sm transition-colors shadow-sm"
+                      className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold px-7 py-2.5 rounded-lg text-sm transition-colors shadow-sm"
                     >
                       Book Now
                     </Button>
@@ -1274,7 +1274,7 @@ export default function BookingPage() {
                             onClick={() => setSelectedBookingDate(item.date)}
                             className={`py-2.5 px-1.5 rounded-md text-center text-xs transition-colors border ${
                               isSelected
-                                ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] font-semibold shadow-sm'
+                                ? 'bg-[#6D28D9] text-white border-[#6D28D9] font-semibold shadow-sm'
                                 : 'bg-white text-gray-800 border-gray-300 hover:border-gray-400 font-medium'
                             }`}
                           >
@@ -1286,7 +1286,7 @@ export default function BookingPage() {
                       <button
                         type="button"
                         onClick={() => setCalendarView(true)}
-                        className="flex items-center justify-center text-xs font-semibold text-[#7B1E3D] hover:underline cursor-pointer py-2.5"
+                        className="flex items-center justify-center text-xs font-semibold text-[#6D28D9] hover:underline cursor-pointer py-2.5"
                       >
                         See all dates &gt;
                       </button>
@@ -1300,7 +1300,7 @@ export default function BookingPage() {
                         </p>
                         <button
                           type="button"
-                          className="bg-[#7B1E3D] text-white font-semibold text-xs px-5 py-2.5 rounded-md shadow-sm"
+                          className="bg-[#6D28D9] text-white font-semibold text-xs px-5 py-2.5 rounded-md shadow-sm"
                         >
                           {selectedTime}
                         </button>
@@ -1360,7 +1360,7 @@ export default function BookingPage() {
                               isPast
                                 ? 'text-gray-300 cursor-not-allowed'
                                 : isSelected
-                                ? 'bg-[#7B1E3D] text-white font-bold shadow'
+                                ? 'bg-[#6D28D9] text-white font-bold shadow'
                                 : matchesScheduled
                                 ? 'font-bold text-gray-900 hover:bg-gray-100'
                                 : 'text-gray-700 hover:bg-gray-100'
@@ -1379,7 +1379,7 @@ export default function BookingPage() {
                       <button
                         type="button"
                         onClick={() => setCalendarView(false)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#7B1E3D] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#6D28D9] hover:underline"
                       >
                         &lt; Show quick dates
                       </button>
@@ -1428,16 +1428,16 @@ export default function BookingPage() {
                                 setSelectedTierId(tier.id);
                                 setTicketQuantity(1);
                               }}
-                              className="border border-[#7B1E3D] text-[#7B1E3D] bg-white hover:bg-[#7B1E3D]/5 text-xs font-bold px-6 py-1.5 rounded-md transition-colors"
+                              className="border border-[#6D28D9] text-[#6D28D9] bg-white hover:bg-[#6D28D9]/5 text-xs font-bold px-6 py-1.5 rounded-md transition-colors"
                             >
                               Add
                             </button>
                           ) : (
-                            <div className="border border-[#7B1E3D] rounded-md flex items-center bg-white text-[#7B1E3D] overflow-hidden">
+                            <div className="border border-[#6D28D9] rounded-md flex items-center bg-white text-[#6D28D9] overflow-hidden">
                               <button
                                 type="button"
                                 onClick={() => setTicketQuantity((q) => Math.max(0, q - 1))}
-                                className="px-3 py-1 text-sm font-bold hover:bg-[#7B1E3D]/10 text-[#7B1E3D] transition"
+                                className="px-3 py-1 text-sm font-bold hover:bg-[#6D28D9]/10 text-[#6D28D9] transition"
                               >
                                 -
                               </button>
@@ -1450,7 +1450,7 @@ export default function BookingPage() {
                                 onClick={() =>
                                   setTicketQuantity((q) => Math.min(maxAllowedTickets, q + 1))
                                 }
-                                className="px-3 py-1 text-sm font-bold hover:bg-[#7B1E3D]/10 text-[#7B1E3D] transition disabled:opacity-40"
+                                className="px-3 py-1 text-sm font-bold hover:bg-[#6D28D9]/10 text-[#6D28D9] transition disabled:opacity-40"
                               >
                                 +
                               </button>
@@ -1471,7 +1471,7 @@ export default function BookingPage() {
                         <button
                           type="button"
                           onClick={() => setIsCouponSectionOpen(!isCouponSectionOpen)}
-                          className="flex items-center justify-between w-full text-left text-xs font-bold text-[#7B1E3D] hover:underline"
+                          className="flex items-center justify-between w-full text-left text-xs font-bold text-[#6D28D9] hover:underline"
                         >
                           <span className="flex items-center gap-1.5">
                             <Tag className="h-3.5 w-3.5" /> Have a coupon code?
@@ -1497,13 +1497,13 @@ export default function BookingPage() {
                                   setCouponCodeInput(e.target.value.toUpperCase());
                                   setCouponError(null);
                                 }}
-                                className="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-mono uppercase font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-[#7B1E3D]"
+                                className="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-mono uppercase font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-[#6D28D9]"
                               />
                               <button
                                 type="button"
                                 onClick={handleApplyCoupon}
                                 disabled={isApplyingCoupon || !couponCodeInput.trim()}
-                                className="bg-[#7B1E3D] hover:bg-[#5C0F2A] disabled:bg-gray-300 text-white text-xs font-bold px-4 py-1.5 rounded-lg transition cursor-pointer"
+                                className="bg-[#6D28D9] hover:bg-[#8B5CF6] disabled:bg-gray-300 text-white text-xs font-bold px-4 py-1.5 rounded-lg transition cursor-pointer"
                               >
                                 {isApplyingCoupon ? 'Applying...' : 'Apply'}
                               </button>
@@ -1518,7 +1518,7 @@ export default function BookingPage() {
                             {availableCoupons.length > 0 && (
                               <div className="mt-4 pt-3 border-t border-gray-200">
                                 <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                                  <Sparkles className="h-3.5 w-3.5 text-[#7B1E3D]" />
+                                  <Sparkles className="h-3.5 w-3.5 text-[#6D28D9]" />
                                   Available Offers ({availableCoupons.length})
                                 </p>
                                 <div className="space-y-2">
@@ -1531,7 +1531,7 @@ export default function BookingPage() {
                                         key={coupon.id}
                                         className={`border rounded-lg p-2.5 transition flex items-start justify-between gap-3 ${
                                           isEligible
-                                            ? 'bg-white border-gray-200 hover:border-[#7B1E3D]'
+                                            ? 'bg-white border-gray-200 hover:border-[#6D28D9]'
                                             : 'bg-gray-50/80 border-gray-200'
                                         }`}
                                       >
@@ -1540,7 +1540,7 @@ export default function BookingPage() {
                                             <span className="font-mono text-xs font-bold text-gray-900 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
                                               {coupon.code}
                                             </span>
-                                            <span className="text-xs font-bold text-[#7B1E3D]">
+                                            <span className="text-xs font-bold text-[#6D28D9]">
                                               {coupon.discount_label}
                                             </span>
                                           </div>
@@ -1561,7 +1561,7 @@ export default function BookingPage() {
                                           onClick={() => handleApplySpecificCoupon(coupon.code)}
                                           className={`text-xs font-bold px-3 py-1 rounded transition cursor-pointer shrink-0 ${
                                             isEligible
-                                              ? 'bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white shadow-xs'
+                                              ? 'bg-[#6D28D9] hover:bg-[#8B5CF6] text-white shadow-xs'
                                               : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                           }`}
                                         >
@@ -1638,7 +1638,7 @@ export default function BookingPage() {
                   onClick={() => setBookingStep(2)}
                   className={`font-medium text-sm px-24 py-2.5 rounded-md transition-colors ${
                     selectedBookingDate
-                      ? 'bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white shadow-sm cursor-pointer'
+                      ? 'bg-[#6D28D9] hover:bg-[#8B5CF6] text-white shadow-sm cursor-pointer'
                       : 'bg-[#C4C4C4] text-white cursor-not-allowed'
                   }`}
                 >
@@ -1689,7 +1689,7 @@ export default function BookingPage() {
                       }
                       setShowTerms(true);
                     }}
-                    className="bg-[#7B1E3D] hover:bg-[#5C0F2A] disabled:bg-[#7B1E3D]/70 text-white font-medium text-sm px-8 py-2.5 rounded-md shadow-sm transition-colors cursor-pointer flex items-center gap-2"
+                    className="bg-[#6D28D9] hover:bg-[#8B5CF6] disabled:bg-[#6D28D9]/70 text-white font-medium text-sm px-8 py-2.5 rounded-md shadow-sm transition-colors cursor-pointer flex items-center gap-2"
                   >
                     {isBooking ? (
                       <>
@@ -1726,7 +1726,7 @@ export default function BookingPage() {
       </Dialog>
       {isBooking && (
         <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-3 bg-black/70 backdrop-blur-sm text-white px-6 text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-[#D6445B]" />
+          <Loader2 className="h-10 w-10 animate-spin text-[#7C3AED]" />
           <p className="text-lg font-semibold">Initiating payment...</p>
           <p className="text-sm text-white/80">
             Connecting to secure payment gateway, please wait...

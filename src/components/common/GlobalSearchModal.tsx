@@ -321,7 +321,7 @@ export function GlobalSearchModal({
                   <button
                     type="button"
                     onClick={clearRecentSearches}
-                    className="text-sm text-[#7B1E3D] hover:text-[#5C0F2A] font-semibold cursor-pointer transition"
+                    className="text-sm text-[#6D28D9] hover:text-[#8B5CF6] font-semibold cursor-pointer transition"
                   >
                     Clear
                   </button>
@@ -347,7 +347,7 @@ export function GlobalSearchModal({
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-[#7B1E3D]" />
+                  <TrendingUp className="w-4 h-4 text-[#6D28D9]" />
                   <h3 className="text-sm sm:text-base font-bold text-gray-900">
                     Popular Shows & Movies
                   </h3>
@@ -363,7 +363,7 @@ export function GlobalSearchModal({
                       onClick={() => setExploreFilter(filter)}
                       className={`px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                         exploreFilter === filter
-                          ? "bg-white text-[#7B1E3D] shadow-xs"
+                          ? "bg-white text-[#6D28D9] shadow-xs"
                           : "text-gray-600 hover:text-gray-900"
                       }`}
                     >
@@ -375,7 +375,7 @@ export function GlobalSearchModal({
 
               {loading ? (
                 <div className="flex items-center justify-center py-12 bg-white rounded-xl border border-gray-200">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#7B1E3D] mr-2" />
+                  <Loader2 className="w-5 h-5 animate-spin text-[#6D28D9] mr-2" />
                   <span className="text-sm text-gray-500">Loading shows in {city}...</span>
                 </div>
               ) : exploreItems.length > 0 ? (
@@ -422,7 +422,7 @@ export function GlobalSearchModal({
                             {item.type === "movie" ? "Movie" : item.type === "dining" ? "Dining" : "Event"}
                           </span>
                         </div>
-                        <h4 className="text-sm font-bold text-gray-900 group-hover:text-[#7B1E3D] transition-colors truncate">
+                        <h4 className="text-sm font-bold text-gray-900 group-hover:text-[#6D28D9] transition-colors truncate">
                           {item.title}
                         </h4>
                         <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">
@@ -431,7 +431,7 @@ export function GlobalSearchModal({
                       </div>
 
                       {/* Navigation Arrow */}
-                      <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#7B1E3D] group-hover:translate-x-0.5 transition shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#6D28D9] group-hover:translate-x-0.5 transition shrink-0" />
                     </div>
                   ))}
                 </div>
@@ -459,7 +459,7 @@ export function GlobalSearchModal({
                     onClick={() => setActiveTab(tab)}
                     className={`pb-2.5 text-xs sm:text-sm font-semibold transition-all relative shrink-0 cursor-pointer ${
                       isActive
-                        ? "text-[#7B1E3D] border-b-2 border-[#7B1E3D]"
+                        ? "text-[#6D28D9] border-b-2 border-[#6D28D9]"
                         : "text-gray-600 hover:text-gray-900"
                     }`}
                   >
@@ -473,7 +473,7 @@ export function GlobalSearchModal({
             <div className="my-3 text-xs text-gray-500 font-medium">
               {loading ? (
                 <span className="flex items-center gap-2">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7B1E3D]" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#6D28D9]" />
                   Searching experiences...
                 </span>
               ) : (
@@ -526,7 +526,7 @@ export function GlobalSearchModal({
                           {item.type === "movie" ? "Movie" : item.type === "dining" ? "Dining" : "Event"}
                         </span>
                       </div>
-                      <h4 className="text-sm font-bold text-gray-900 group-hover:text-[#7B1E3D] transition-colors truncate">
+                      <h4 className="text-sm font-bold text-gray-900 group-hover:text-[#6D28D9] transition-colors truncate">
                         {item.title}
                       </h4>
                       <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">
@@ -554,7 +554,7 @@ export function GlobalSearchModal({
                 <button
                   type="button"
                   onClick={handleViewAll}
-                  className="border border-[#7B1E3D] text-[#7B1E3D] hover:bg-[#7B1E3D]/5 font-semibold text-xs sm:text-sm rounded-md px-10 py-2.5 transition cursor-pointer"
+                  className="border border-[#6D28D9] text-[#6D28D9] hover:bg-[#6D28D9]/5 font-semibold text-xs sm:text-sm rounded-md px-10 py-2.5 transition cursor-pointer"
                 >
                   View All Results
                 </button>

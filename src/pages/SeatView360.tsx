@@ -259,7 +259,7 @@ export default function SeatView360({
               onClick={() => handleJumpToTier("silver")}
               className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                 activeZone === "silver" && !selectedSeatId
-                  ? "bg-[#7B1E3D] text-white shadow-md ring-1 ring-white/50"
+                  ? "bg-[#6D28D9] text-white shadow-md ring-1 ring-white/50"
                   : "bg-white/10 hover:bg-white/20 text-gray-300"
               }`}
             >
@@ -271,7 +271,7 @@ export default function SeatView360({
               onClick={() => handleJumpToTier("prime")}
               className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                 activeZone === "prime" && !selectedSeatId
-                  ? "bg-[#7B1E3D] text-white shadow-md ring-1 ring-white/50"
+                  ? "bg-[#6D28D9] text-white shadow-md ring-1 ring-white/50"
                   : "bg-white/10 hover:bg-white/20 text-gray-300"
               }`}
             >
@@ -283,7 +283,7 @@ export default function SeatView360({
               onClick={() => handleJumpToTier("recliner")}
               className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                 activeZone === "recliner" && !selectedSeatId
-                  ? "bg-[#7B1E3D] text-white shadow-md ring-1 ring-white/50"
+                  ? "bg-[#6D28D9] text-white shadow-md ring-1 ring-white/50"
                   : "bg-white/10 hover:bg-white/20 text-gray-300"
               }`}
             >

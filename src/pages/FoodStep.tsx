@@ -78,22 +78,22 @@ export function FoodStep({
     (cart[id] || 0) === 0 ? (
       <button
         onClick={() => setQty(id, 1)}
-        className="border border-[#7B1E3D] text-[#7B1E3D] rounded px-5 py-1 text-xs font-semibold hover:bg-[#7B1E3D]/5 cursor-pointer"
+        className="border border-[#6D28D9] text-[#6D28D9] rounded px-5 py-1 text-xs font-semibold hover:bg-[#6D28D9]/5 cursor-pointer"
       >
         Add
       </button>
     ) : (
-      <div className="flex items-center gap-2 border border-[#7B1E3D] rounded px-1 py-0.5">
+      <div className="flex items-center gap-2 border border-[#6D28D9] rounded px-1 py-0.5">
         <button
           onClick={() => setQty(id, cart[id] - 1)}
-          className="p-1 text-[#7B1E3D] cursor-pointer"
+          className="p-1 text-[#6D28D9] cursor-pointer"
         >
           <Minus className="h-3 w-3" />
         </button>
         <span className="text-xs font-bold w-4 text-center">{cart[id]}</span>
         <button
           onClick={() => setQty(id, cart[id] + 1)}
-          className="p-1 text-[#7B1E3D] cursor-pointer"
+          className="p-1 text-[#6D28D9] cursor-pointer"
         >
           <Plus className="h-3 w-3" />
         </button>
@@ -120,7 +120,7 @@ export function FoodStep({
           <button
             onClick={onProceed}
             disabled={loading}
-            className="bg-[#7B1E3D] text-white text-xs font-semibold px-4 py-2 rounded-md cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="bg-[#6D28D9] text-white text-xs font-semibold px-4 py-2 rounded-md cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {loading ? "..." : cartItems.length ? "Pay" : "Skip"}
           </button>
@@ -152,7 +152,7 @@ export function FoodStep({
                 onClick={() => setCat(c)}
                 className={`px-4 py-3 text-xs whitespace-nowrap cursor-pointer border-b-2 ${
                   cat === c
-                    ? "border-[#7B1E3D] text-[#7B1E3D] font-semibold"
+                    ? "border-[#6D28D9] text-[#6D28D9] font-semibold"
                     : "border-transparent text-gray-500"
                 }`}
               >
@@ -264,7 +264,7 @@ export function FoodStep({
         <button
           onClick={onProceed}
           disabled={loading}
-          className="w-full max-w-md bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold py-3 rounded-lg text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full max-w-md bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {loading ? (
             <>

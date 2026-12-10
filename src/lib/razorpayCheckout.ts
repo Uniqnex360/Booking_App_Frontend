@@ -44,7 +44,7 @@ export async function payForBooking(opts: {
           name: "Vybhz Cinemas",
           description: opts.description,
           prefill: opts.prefill,
-          theme: { color: "#7B1E3D" },
+          theme: { color: "#6D28D9" },
         } as any),
       });
       // result.response may be a JSON string or an object depending on platform/SDK version
@@ -96,7 +96,7 @@ export async function payForBooking(opts: {
       name: "Vybhz Cinemas",
       description: opts.description,
       prefill: opts.prefill,
-      theme: { color: "#7B1E3D" },
+      theme: { color: "#6D28D9" },
       handler: async (r: any) => {
         opts.onConfirming?.();
         try {

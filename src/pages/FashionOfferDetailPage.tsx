@@ -186,7 +186,7 @@ export default function FashionOfferDetailPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent lg:hidden" />
               {offer.is_vybhz_exclusive && (
-                <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#7B1E3D] text-white text-xs font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5 border border-pink-400/40">
+                <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5 border border-pink-400/40">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Vybhz Exclusive Offer</span>
                 </div>
@@ -297,7 +297,7 @@ export default function FashionOfferDetailPage() {
                     <button
                       onClick={handleClaimCoupon}
                       disabled={claiming}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#7B1E3D] to-rose-700 hover:from-[#922549] hover:to-rose-600 active:scale-98 text-white font-extrabold text-sm shadow-xl shadow-pink-950/50 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
+                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-rose-700 hover:from-[#8B5CF6] hover:to-rose-600 active:scale-98 text-white font-extrabold text-sm shadow-xl shadow-pink-950/50 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
                     >
                       <Sparkles className="w-4 h-4 text-pink-200" />
                       <span>{claiming ? 'Claiming Offer...' : 'Claim Free Coupon Now'}</span>

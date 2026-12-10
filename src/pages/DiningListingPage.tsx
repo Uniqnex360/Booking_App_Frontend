@@ -79,7 +79,7 @@ function FilterAccordion({
       >
         <span className="flex items-center gap-2">
           <ChevronDown
-            className={`h-4 w-4 text-[#7B1E3D] transition-transform duration-200 ${
+            className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
               isOpen ? 'rotate-0' : '-rotate-90'
             }`}
           />
@@ -87,7 +87,7 @@ function FilterAccordion({
         </span>
         <div className="flex items-center gap-2">
           {activeCount !== undefined && activeCount > 0 && (
-            <span className="text-[11px] font-bold text-[#7B1E3D] bg-[#7B1E3D]/10 px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
               {activeCount}
             </span>
           )}
@@ -97,7 +97,7 @@ function FilterAccordion({
                 e.stopPropagation();
                 onClear();
               }}
-              className="text-xs text-gray-400 hover:text-[#7B1E3D] transition-colors font-normal cursor-pointer"
+              className="text-xs text-gray-400 hover:text-[#6D28D9] transition-colors font-normal cursor-pointer"
             >
               Clear
             </span>
@@ -137,8 +137,8 @@ function FilterButton({
       onClick={onClick}
       className={`text-xs px-3 py-1.5 rounded-md border transition cursor-pointer ${
         isActive
-          ? 'bg-[#7B1E3D] border-[#7B1E3D] text-white font-medium'
-          : 'bg-white border-gray-200 text-gray-700 hover:border-[#7B1E3D] hover:text-[#7B1E3D]'
+          ? 'bg-[#6D28D9] border-[#6D28D9] text-white font-medium'
+          : 'bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]'
       }`}
     >
       {label}
@@ -316,7 +316,7 @@ export default function DiningListingPage() {
                 placeholder="Search restaurants, cuisines, or dining..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#7B1E3D] focus:ring-1 focus:ring-[#7B1E3D]/30"
+                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]/30"
               />
               {search && (
                 <button
@@ -333,7 +333,7 @@ export default function DiningListingPage() {
             <button
               type="button"
               onClick={() => setIsCityModalOpen(true)}
-              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#7B1E3D] flex items-center gap-2 cursor-pointer shadow-sm"
+              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#6D28D9] flex items-center gap-2 cursor-pointer shadow-sm"
             >
               <span>{cityParam?.toLowerCase() === 'bangalore' || cityParam?.toLowerCase() === 'bengaluru' ? 'Bengaluru' : cityParam}</span>
               <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
@@ -345,10 +345,10 @@ export default function DiningListingPage() {
               onClick={() => setIsMobileFilterOpen(true)}
               className="lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold text-gray-700 shadow-sm cursor-pointer"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#7B1E3D]" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6D28D9]" />
               Filters
               {activeFilterCount > 0 && (
-                <span className="w-2 h-2 rounded-full bg-[#7B1E3D]" />
+                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
               )}
             </button>
           </div>
@@ -364,7 +364,7 @@ export default function DiningListingPage() {
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs text-[#7B1E3D] font-medium flex items-center gap-1 hover:underline cursor-pointer"
+                  className="text-xs text-[#6D28D9] font-medium flex items-center gap-1 hover:underline cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Clear All
@@ -457,7 +457,7 @@ export default function DiningListingPage() {
             <button
               type="button"
               onClick={() => navigate(`/venues?city=${cityParam}`)}
-              className="w-full mt-2 py-2.5 border rounded-lg text-xs font-semibold transition-colors cursor-pointer hover:bg-[#7B1E3D]/5"
+              className="w-full mt-2 py-2.5 border rounded-lg text-xs font-semibold transition-colors cursor-pointer hover:bg-[#6D28D9]/5"
               style={{ color: WINE_COLOR, borderColor: WINE_COLOR }}
             >
               Browse by Venues
@@ -479,7 +479,7 @@ export default function DiningListingPage() {
                   }}
                   className={`px-3.5 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                     !tagsParam
-                      ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-sm font-semibold'
+                      ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold'
                       : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
                   }`}
                 >
@@ -494,8 +494,8 @@ export default function DiningListingPage() {
                       onClick={() => toggleTag(pill.value)}
                       className={`px-3.5 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                         isSelected
-                          ? 'bg-[#7B1E3D] text-white border-[#7B1E3D] shadow-sm font-semibold'
-                          : 'bg-white text-gray-700 border-gray-200 hover:border-[#7B1E3D]/50 hover:text-[#7B1E3D]'
+                          ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold'
+                          : 'bg-white text-gray-700 border-gray-200 hover:border-[#6D28D9]/50 hover:text-[#6D28D9]'
                       }`}
                     >
                       {pill.label}
@@ -530,7 +530,7 @@ export default function DiningListingPage() {
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="mt-4 px-4 py-2 bg-[#7B1E3D] text-white text-xs font-semibold rounded-lg hover:bg-[#5C0F2A] transition-colors"
+                    className="mt-4 px-4 py-2 bg-[#6D28D9] text-white text-xs font-semibold rounded-lg hover:bg-[#8B5CF6] transition-colors"
                   >
                     Reset All Filters
                   </button>
@@ -575,7 +575,7 @@ export default function DiningListingPage() {
 
                       {/* Card Details directly under the poster */}
                       <div className="pt-2.5 flex flex-col">
-                        <h3 className="font-bold text-sm text-gray-900 line-clamp-1 group-hover:text-[#7B1E3D] transition-colors">
+                        <h3 className="font-bold text-sm text-gray-900 line-clamp-1 group-hover:text-[#6D28D9] transition-colors">
                           {ev.title}
                         </h3>
 
@@ -679,7 +679,7 @@ export default function DiningListingPage() {
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="text-xs font-semibold text-[#7B1E3D] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[#6D28D9] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
@@ -779,7 +779,7 @@ export default function DiningListingPage() {
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="w-full py-3 bg-[#7B1E3D] hover:bg-[#5C0F2A] text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Show {filteredEvents.length} Experiences</span>
                 </button>

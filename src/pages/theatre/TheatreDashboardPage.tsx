@@ -58,7 +58,7 @@ export default function TheatreDashboardPage() {
   if (loading) {
     return (
       <div className="py-24 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#7B1E3D]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9]" />
       </div>
     );
   }
@@ -282,13 +282,13 @@ export default function TheatreDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Link
           to="/theatre/validate"
-          className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#7B1E3D] hover:shadow-md transition flex items-center gap-3.5 group"
+          className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#6D28D9] hover:shadow-md transition flex items-center gap-3.5 group"
         >
-          <div className="p-3 rounded-xl bg-orange-50 text-[#7B1E3D] group-hover:bg-[#7B1E3D] group-hover:text-white transition">
+          <div className="p-3 rounded-xl bg-orange-50 text-[#6D28D9] group-hover:bg-[#6D28D9] group-hover:text-white transition">
             <QrCode className="w-5 h-5" />
           </div>
           <div>
-            <div className="font-bold text-sm text-slate-900 group-hover:text-[#7B1E3D]">
+            <div className="font-bold text-sm text-slate-900 group-hover:text-[#6D28D9]">
               Gate QR Validator
             </div>
             <div className="text-xs text-slate-500">Scan customer tickets & verify admission</div>
@@ -297,7 +297,7 @@ export default function TheatreDashboardPage() {
 
         <Link
           to="/theatre/invoices"
-          className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#7B1E3D] hover:shadow-md transition flex items-center gap-3.5 group"
+          className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#6D28D9] hover:shadow-md transition flex items-center gap-3.5 group"
         >
           <div className="p-3 rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition">
             <FileText className="w-5 h-5" />
@@ -312,7 +312,7 @@ export default function TheatreDashboardPage() {
 
         <Link
           to="/theatre/venues"
-          className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#7B1E3D] hover:shadow-md transition flex items-center gap-3.5 group"
+          className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#6D28D9] hover:shadow-md transition flex items-center gap-3.5 group"
         >
           <div className="p-3 rounded-xl bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition">
             <Building2 className="w-5 h-5" />
@@ -332,12 +332,12 @@ export default function TheatreDashboardPage() {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div className="p-5 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Ticket className="w-4 h-4 text-[#7B1E3D]" />
+              <Ticket className="w-4 h-4 text-[#6D28D9]" />
               Recent Admissions
             </h2>
             <Link
               to="/theatre/bookings"
-              className="text-xs font-semibold text-[#7B1E3D] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#6D28D9] hover:underline flex items-center gap-1"
             >
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -374,12 +374,12 @@ export default function TheatreDashboardPage() {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div className="p-5 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#7B1E3D]" />
+              <Calendar className="w-4 h-4 text-[#6D28D9]" />
               Upcoming Showtimes
             </h2>
             <Link
               to="/theatre/showtimes"
-              className="text-xs font-semibold text-[#7B1E3D] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#6D28D9] hover:underline flex items-center gap-1"
             >
               View schedule <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -406,7 +406,7 @@ export default function TheatreDashboardPage() {
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5">
                       {new Date(sh.starts_at).toDateString() === new Date().toDateString() ? (
-                        <span className="text-[#7B1E3D] font-bold">Today</span>
+                        <span className="text-[#6D28D9] font-bold">Today</span>
                       ) : (
                         new Date(sh.starts_at).toLocaleDateString([], { month: "short", day: "numeric" })
                       )}
