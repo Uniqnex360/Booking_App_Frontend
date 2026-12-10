@@ -1,148 +1,101 @@
 import { Link } from 'react-router-dom';
-import { Wine, Facebook, Twitter, Instagram, Youtube, HeadphonesIcon, TicketIcon, MailIcon } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
 
-const footerSections = [
+type FooterLink = { name: string; path: string };
+
+const sections: { title: string; links: FooterLink[] }[] = [
   {
-    title: 'Movies By Genre',
-    links: ['Action Movies', 'Comedy Movies', 'Drama Movies', 'Romance Movies', 'Thriller Movies'],
-  },
-  {
-    title: 'Movies By Language',
-    links: ['Malayalam Movies', 'Tamil Movies', 'Hindi Movies', 'English Movies', 'Telugu Movies'],
-  },
-  {
-    title: 'Help & Support',
+    title: 'Explore',
     links: [
-      { name: 'About Us', path: '#' },
-      { name: 'Contact Us', path: '/support' },
-      { name: 'Terms & Conditions', path: '/terms' },
-      { name: 'Privacy Policy', path: '/privacy' },
-      { name: 'Delete Account', path: '/profile/edit' },
-      { name: 'FAQs', path: '/support' }
+      { name: 'Movies', path: '/movies' },
+      { name: 'Events', path: '/events' },
+      { name: 'Activities', path: '/activities' },
+      { name: 'My Bookings', path: '/profile' },
+    ],
+  },
+  {
+    title: 'Vybhz Exclusives',
+    links: [
+      { name: 'Vybhz Privilege — dining', path: '/restaurants' },
+      { name: 'Curtain-raiser previews', path: '/events' },
+      { name: 'Curated experiences', path: '/activities' },
+      { name: 'Gift a Vybhz night', path: '/support' },
     ],
   },
 ];
 
+const legal: FooterLink[] = [
+  { name: 'Terms & Conditions', path: '/terms' },
+  { name: 'Privacy Policy', path: '/privacy' },
+  { name: 'Help & Support', path: '/support' },
+  { name: 'Delete Account', path: '/profile/edit' },
+];
+
 const socials = [
-  { icon: Facebook, href: '#' },
-  { icon: Twitter, href: '#' },
-  { icon: Instagram, href: '#' },
-  { icon: Youtube, href: '#' },
+  { icon: Instagram, href: '#', label: 'Instagram' },
+  { icon: Facebook, href: '#', label: 'Facebook' },
+  { icon: Twitter, href: '#', label: 'Twitter' },
+  { icon: Youtube, href: '#', label: 'YouTube' },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-[#313035] text-[#cccccc] pt-8 pb-24 md:pb-12 mt-auto">
+    <footer className="mt-auto border-t border-violet-100 bg-violet-50 pb-24 pt-12 md:pb-10">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-        
-        <div className="flex flex-col md:flex-row items-center justify-around py-6 border-b border-[#444444] gap-6 mb-8 text-center">
-          <Link to="/support" className="flex flex-col items-center group cursor-pointer">
-            <div className="text-[#888888] group-hover:text-white transition-colors mb-2">
-              <HeadphonesIcon size={36} strokeWidth={1.5} />
-            </div>
-            <span className="text-xs font-semibold text-[#888888] group-hover:text-white transition-colors">24/7 CUSTOMER CARE</span>
-          </Link>
-          <Link to="/profile" className="flex flex-col items-center group cursor-pointer">
-            <div className="text-[#888888] group-hover:text-white transition-colors mb-2">
-              <TicketIcon size={36} strokeWidth={1.5} />
-            </div>
-            <span className="text-xs font-semibold text-[#888888] group-hover:text-white transition-colors">RESEND BOOKING CONFIRMATION</span>
-          </Link>
-          <Link to="/support" className="flex flex-col items-center group cursor-pointer">
-            <div className="text-[#888888] group-hover:text-white transition-colors mb-2">
-              <MailIcon size={36} strokeWidth={1.5} />
-            </div>
-            <span className="text-xs font-semibold text-[#888888] group-hover:text-white transition-colors">SUBSCRIBE TO NEWSLETTER</span>
-          </Link>
-        </div>
-
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-10">
-          <div className="lg:col-span-1">
-            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-white">
-              Vybhz App
+        <div className="grid gap-10 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Link to="/" aria-label="Vybhz home" className="inline-block">
+              <img src="/logo.png" alt="Vybhz" className="h-16 w-auto object-contain" />
+            </Link>
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-600">
+              Your gateway to premium cinema experiences, exclusive dining, events and curated experiences.
             </p>
-            <p className="max-w-xs text-xs leading-relaxed text-[#888888] mb-5">
-              Your gateway to premium cinema experiences, IMAX shows, live concerts, and fine dining reservations.
-            </p>
-            <div className="flex flex-col gap-2">
-              <a href="#" className="flex items-center gap-2 rounded-md border border-[#444444] px-3 py-2 hover:border-white transition max-w-[140px]">
-                <span className="text-[10px] leading-tight">
-                  <span className="block text-[#888888]">Get it on</span>
-                  <span className="block font-bold text-white">Google Play</span>
-                </span>
-              </a>
-              <a href="#" className="flex items-center gap-2 rounded-md border border-[#444444] px-3 py-2 hover:border-white transition max-w-[140px]">
-                <span className="text-[10px] leading-tight">
-                  <span className="block text-[#888888]">Download on</span>
-                  <span className="block font-bold text-white">App Store</span>
-                </span>
-              </a>
+            <div className="mt-6 flex gap-3">
+              {socials.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-violet-200 bg-violet-50 text-slate-600 transition-colors hover:border-primary-wine hover:bg-white hover:text-primary-wine focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-wine"
+                >
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                </a>
+              ))}
             </div>
           </div>
 
-          {footerSections.map((col) => (
-            <div key={col.title}>
-              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-white">
+          {sections.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="mb-5 text-sm font-bold uppercase tracking-[0.12em] text-slate-900">
                 {col.title}
               </p>
-              <ul className="space-y-2">
-                {col.links.map((link, idx) => (
-                  <li key={idx}>
-                    {typeof link === 'string' ? (
-                      <Link to="#" className="text-xs text-[#888888] transition-colors hover:text-white">
-                        {link}
-                      </Link>
-                    ) : link.path.endsWith('.html') ? (
-                      <a href={link.path} target="_blank" rel="noopener noreferrer" className="text-xs text-[#888888] transition-colors hover:text-white">
-                        {link.name}
-                      </a>
-                    ) : (
-                      <Link to={link.path} className="text-xs text-[#888888] transition-colors hover:text-white">
-                        {link.name}
-                      </Link>
-                    )}
+              <ul className="space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      to={link.path}
+                      className="text-base text-slate-600 transition-colors hover:text-primary-wine"
+                    >
+                      {link.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
-
-<div className="relative flex items-center justify-center py-6 my-4">
-  <div className="absolute inset-0 flex items-center">
-    <div className="w-full border-t border-[#444444]"></div>
-  </div>
-  <div className="relative bg-[#313035] px-6 flex items-center gap-2">
-    <img 
-      src="/logo.png" 
-      alt="Vybhz Logo" 
-      className="h-16 md:h-20 w-auto object-contain bg-white rounded-lg p-1.5 shadow-sm"
-    />
-  </div>
-</div>
-
-        <div className="flex justify-center gap-4 mb-8">
-          {socials.map((s, i) => (
-            <a
-              key={i}
-              href={s.href}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#444444] text-white hover:bg-white hover:text-[#313035] transition-colors duration-300"
-            >
-              <s.icon className="h-5 w-5" />
-            </a>
-          ))}
-        </div>
-
-        <div className="flex flex-col items-center justify-center text-[11px] text-[#888888] text-center">
-          <p className="mb-2">
-            Copyright {new Date().getFullYear()} © Vybhz Entertainment Pvt. Ltd. All Rights Reserved.
-          </p>
-          <p className="max-w-4xl mx-auto leading-relaxed">
-            The content and images used on this site are copyright protected and copyrights vests with the respective owners. 
-            The usage of the content and images on this website is intended to promote the works and no endorsement of the artist shall be implied. 
-            Unauthorized use is prohibited and punishable by law.
-          </p>
+        <div className="flex flex-col gap-3 border-t border-violet-100 pt-6 text-sm text-slate-600 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Vybhz Entertainment. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {legal.map((link) => (
+              <li key={link.name}>
+                <Link to={link.path} className="transition-colors hover:text-primary-wine">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
