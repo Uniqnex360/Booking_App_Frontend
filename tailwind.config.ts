@@ -28,10 +28,10 @@ const config: Config = {
       },
       colors: {
         'primary-wine': {
-          DEFAULT: 'var(--primary-wine, #7B1E3D)',
-          hover: 'var(--primary-wine-hover, #5C0F2A)',
-          light: 'var(--primary-wine-light, #FDF2F4)',
-          muted: 'var(--primary-wine-muted, #A33A5C)',
+          DEFAULT: 'var(--primary-wine, #6D28D9)',
+          hover: 'var(--primary-wine-hover, #8B5CF6)',
+          light: 'var(--primary-wine-light, #F5F3FF)',
+          muted: 'var(--primary-wine-muted, #7C3AED)',
         },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
