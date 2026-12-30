@@ -9,6 +9,12 @@ import { getWishlistApi, removeFromWishlistApi } from "@/api/wishlist.api";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Loader } from "@/components/common/Loader";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/useAuth";
 import { getBookings, linkGuestBookings } from "@/api/booking.api";
 import { getExtendedProfile, updateProfile } from "@/api/profile.api";
@@ -21,7 +27,6 @@ import type {
 import {
   ChevronRight,
   User,
-  ListOrdered,
   Heart,
   LogOut,
   X,
@@ -34,8 +39,14 @@ import {
   Building2,
   LayoutDashboard,
   Calendar as CalendarIcon,
+  HelpCircle,
+  QrCode,
+  MapPin,
+  Mail,
+  Phone,
+  ArrowRight,
 } from "lucide-react";
-import {  isUpcoming } from "@/utils/dateFormatter";
+import { isUpcoming, formatISTDateTime } from "@/utils/dateFormatter";
 import { toast } from "sonner";
 import { LoadingPage } from "./LoadingPage";
 import { BookingCard } from "./BookingCard";
@@ -134,6 +145,8 @@ export default function ProfilePage() {
   };
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [bookingsLoading, setBookingsLoading] = useState(true);
+  const [ticketFilter, setTicketFilter] = useState<"upcoming" | "past">("upcoming");
+  const [qrBooking, setQrBooking] = useState<Booking | null>(null);
 
   const [profile, setProfile] = useState<ExtendedProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(true);
@@ -386,6 +399,15 @@ export default function ProfilePage() {
 
   const currentFullName = (user?.full_name || profile?.full_name || "").trim();
   const newFullName = `${firstName.trim()} ${lastName.trim()}`.trim();
+  const displayName =
+    newFullName ||
+    (user.full_name && user.full_name !== "Phone User" ? user.full_name : "Vybhz User");
+  const initials = displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p: string) => p[0]?.toUpperCase() || "")
+    .join("") || "V";
 
   const hasChanges =
     currentFullName !== newFullName ||
@@ -396,22 +418,37 @@ export default function ProfilePage() {
     (preferredLanguage || "") !== (profile?.preferred_language || "en") ||
     (bio || "") !== (profile?.bio || "");
 
+  const displayedTickets = ticketFilter === "upcoming" ? upcoming : past;
+
   return (
-    <div className="min-h-screen bg-vybhz-mist font-sans">
+    <div className="min-h-screen bg-vybhz-bg text-vybhz-ink font-sans pb-20 md:pb-0">
       <Header />
 
       <main className="mx-auto max-w-[1200px] w-full px-4 pt-[calc(80px+env(safe-area-inset-top,0px))] lg:pt-[calc(136px+env(safe-area-inset-top,0px))] pb-16 flex flex-col lg:flex-row gap-6">
-        <aside className="w-full lg:w-72 shrink-0 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden h-fit">
-          <div className="p-5 flex items-center justify-between border-b border-gray-100">
-            <h2 className="text-xl font-bold text-gray-900">My Account</h2>
+        <aside className="w-full lg:w-72 shrink-0 bg-white rounded-2xl border border-vybhz-line shadow-sm overflow-hidden h-fit">
+          <div className="p-5 flex items-center justify-between border-b border-vybhz-line">
+            <h2 className="text-lg font-extrabold text-vybhz-ink">My Account</h2>
             <button
-              className="text-gray-400 hover:text-gray-700 transition lg:hidden"
+              className="text-vybhz-slate hover:text-vybhz-ink transition lg:hidden cursor-pointer"
               onClick={() => navigate("/")}
+              aria-label="Close"
             >
               <X size={20} />
             </button>
           </div>
           <nav className="flex flex-col py-2">
+            <SidebarItem
+              icon={Ticket}
+              label="My Tickets"
+              active={activeTab === "orders"}
+              onClick={() => handleTabChange("orders")}
+            />
+            <SidebarItem
+              icon={Heart}
+              label="Saved Events"
+              active={activeTab === "saved"}
+              onClick={() => handleTabChange("saved")}
+            />
             <SidebarItem
               icon={User}
               label="Profile"
@@ -419,16 +456,9 @@ export default function ProfilePage() {
               onClick={() => handleTabChange("profile")}
             />
             <SidebarItem
-              icon={ListOrdered}
-              label="Your Orders"
-              active={activeTab === "orders"}
-              onClick={() => handleTabChange("orders")}
-            />
-            <SidebarItem
-              icon={Heart}
-              label="Your Wishlist"
-              active={activeTab === "saved"}
-              onClick={() => handleTabChange("saved")}
+              icon={HelpCircle}
+              label="Support"
+              onClick={() => navigate("/support")}
             />
             {user?.role === "THEATRE_PARTNER" && (
               <SidebarItem
@@ -451,25 +481,25 @@ export default function ProfilePage() {
                 onClick={() => navigate("/admin")}
               />
             )}
-            <div className="my-2 border-t border-gray-100 mx-4" />
+            <div className="my-2 border-t border-vybhz-line mx-4" />
             <Link
-              to="/profile/edit"
-              className="flex items-center gap-4 px-6 py-3 text-red-600 hover:bg-red-50 transition text-sm font-medium w-full text-left"
+              to="/delete-account"
+              className="flex items-center gap-4 px-6 py-3 text-rose-600 hover:bg-rose-50 transition text-sm font-medium w-full text-left"
             >
               <Trash2 size={18} />
               Delete Account
             </Link>
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-4 px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition text-sm font-medium w-full text-left"
+              className="flex items-center gap-4 px-6 py-3 text-vybhz-slate hover:bg-vybhz-bg hover:text-vybhz-ink transition text-sm font-medium w-full text-left cursor-pointer"
             >
               <LogOut size={18} />
-              Sign Out
+              Log Out
             </button>
           </nav>
         </aside>
 
-        <div className="flex-1 bg-white rounded-xl border border-gray-200 shadow-sm p-6 sm:p-10 min-h-[600px]">
+        <div className="flex-1 bg-white rounded-2xl border border-vybhz-line shadow-sm p-5 sm:p-8 min-h-[560px]">
           {activeTab === "profile" && (
             <div className="animate-in fade-in duration-300">
               {profileLoading ? (
@@ -478,21 +508,100 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <>
-                  <div className="flex flex-col sm:flex-row items-center gap-6 mb-12">
-                    <div className="h-28 w-28 rounded-full bg-gray-200 flex items-end justify-center overflow-hidden shrink-0 border border-gray-100 shadow-sm">
+                  {/* Profile Summary Header (matches 8. User account / profile) */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-8 mb-8 border-b border-vybhz-line">
+                    <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-vybhz-purple text-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm text-2xl sm:text-3xl font-extrabold">
                       {profile?.avatar_url ? (
                         <img
                           src={profile.avatar_url}
-                          alt={user.full_name || "Avatar"}
+                          alt={displayName}
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <User className="h-20 w-20 text-gray-400 translate-y-2" />
+                        <span>{initials}</span>
                       )}
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center sm:text-left">
-                      {newFullName || (user.full_name && user.full_name !== "Phone User" ? user.full_name : "User")}
-                    </h1>
+                    <div className="space-y-1.5 min-w-0">
+                      <h1 className="text-2xl sm:text-3xl font-extrabold text-vybhz-ink truncate">
+                        {displayName}
+                      </h1>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-vybhz-slate">
+                        {email && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Mail className="h-3.5 w-3.5 text-vybhz-purple shrink-0" />
+                            <span>{email}</span>
+                          </span>
+                        )}
+                        {phone && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Phone className="h-3.5 w-3.5 text-vybhz-purple shrink-0" />
+                            <span>{phone}</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Saved Events Preview (from wishlist) */}
+                  <div className="mb-10">
+                    <div className="flex items-center justify-between mb-4">
+                      <h2 className="text-lg font-extrabold text-vybhz-ink">
+                        Saved Events ({wishlist.length})
+                      </h2>
+                      {wishlist.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => handleTabChange("saved")}
+                          className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-vybhz-purple hover:text-vybhz-pink transition cursor-pointer"
+                        >
+                          <span>See all</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                    {wishlist.length === 0 ? (
+                      <div className="rounded-xl border border-vybhz-line bg-vybhz-bg p-4 text-xs sm:text-sm text-vybhz-slate flex items-center justify-between gap-3">
+                        <span>No saved movies or events yet.</span>
+                        <Link
+                          to="/events"
+                          className="text-vybhz-purple font-semibold hover:underline shrink-0"
+                        >
+                          Explore Events
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {wishlist.slice(0, 3).map((item) => (
+                          <Link
+                            key={item.id}
+                            to={item.link}
+                            className="group rounded-xl border border-vybhz-line bg-white overflow-hidden hover:shadow-md transition"
+                          >
+                            <div className="aspect-[16/9] bg-vybhz-bg overflow-hidden">
+                              {item.image_url ? (
+                                <img
+                                  src={item.image_url}
+                                  alt={item.title}
+                                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                              ) : (
+                                <div className="h-full w-full flex items-center justify-center text-vybhz-slate/40">
+                                  <Film className="h-8 w-8" />
+                                </div>
+                              )}
+                            </div>
+                            <div className="p-3">
+                              <p className="text-sm font-bold text-vybhz-ink line-clamp-1 group-hover:text-vybhz-purple transition">
+                                {item.title}
+                              </p>
+                              <p className="text-xs text-vybhz-slate mt-0.5 line-clamp-1">
+                                {item.subtitle || item.type}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="mb-10">
@@ -738,30 +847,52 @@ export default function ProfilePage() {
 
           {activeTab === "orders" && (
             <div className="animate-in fade-in duration-300">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <h2 className="text-2xl font-extrabold text-vybhz-ink">
-                  My Bookings
+                  My Tickets
                 </h2>
-                {bookings.length > 0 && (
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20">
-                    {bookings.length} {bookings.length === 1 ? "Booking" : "Bookings"}
-                  </span>
-                )}
+                <div className="inline-flex rounded-full bg-vybhz-bg border border-vybhz-line p-1">
+                  <button
+                    type="button"
+                    onClick={() => setTicketFilter("upcoming")}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                      ticketFilter === "upcoming"
+                        ? "bg-vybhz-purple text-white shadow-2xs"
+                        : "text-vybhz-slate hover:text-vybhz-ink"
+                    }`}
+                  >
+                    Upcoming ({upcoming.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTicketFilter("past")}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                      ticketFilter === "past"
+                        ? "bg-vybhz-purple text-white shadow-2xs"
+                        : "text-vybhz-slate hover:text-vybhz-ink"
+                    }`}
+                  >
+                    Past ({past.length})
+                  </button>
+                </div>
               </div>
+
               {bookingsLoading ? (
                 <div className="flex justify-center py-12">
                   <Loader className="h-6 w-6" />
                 </div>
-              ) : bookings.length === 0 ? (
+              ) : displayedTickets.length === 0 ? (
                 <div className="rounded-2xl border border-vybhz-line bg-vybhz-bg py-16 text-center">
                   <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white border border-vybhz-line shadow-2xs">
                     <Ticket className="h-8 w-8 text-vybhz-purple" />
                   </div>
                   <h3 className="text-xl font-bold text-vybhz-ink">
-                    No bookings found
+                    No {ticketFilter} tickets
                   </h3>
                   <p className="mx-auto mt-2 max-w-sm text-sm text-vybhz-slate">
-                    Looks like you haven&apos;t booked anything yet.
+                    {ticketFilter === "upcoming"
+                      ? "You have no upcoming bookings right now."
+                      : "You have no past bookings yet."}
                   </p>
                   <Button
                     asChild
@@ -771,42 +902,94 @@ export default function ProfilePage() {
                   </Button>
                 </div>
               ) : (
-                <div className="space-y-8">
-                  {upcoming.length > 0 && (
-                    <div>
-                      <h3 className="mb-4 text-xs font-bold text-vybhz-purple uppercase tracking-wider">
-                        Upcoming ({upcoming.length})
-                      </h3>
-                      <div className="grid gap-4">
-                        {upcoming.map((b) => (
-                          <BookingCard
-                            key={b.id}
-                            booking={b}
-                            onCancelled={fetchBookings}
-                          />
-                        ))}
+                <div className="space-y-3">
+                  {displayedTickets.map((b: any) => {
+                    const title = b.movie_title || b.title || "Booking";
+                    const poster = b.poster_url || b.image_url;
+                    const dateSource = b.starts_at || b.booking_date;
+                    const venue = b.cinema_name || b.venue_name || b.venue || "";
+                    const qty =
+                      typeof b.quantity === "number" && b.quantity > 0
+                        ? b.quantity
+                        : b.seat_codes?.length || b.guests || 1;
+                    return (
+                      <div
+                        key={b.id}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border border-vybhz-line bg-white hover:border-vybhz-purple/40 transition shadow-2xs"
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="h-16 w-14 sm:h-20 sm:w-16 rounded-xl overflow-hidden bg-vybhz-bg border border-vybhz-line shrink-0 flex items-center justify-center">
+                            {poster ? (
+                              <img
+                                src={poster}
+                                alt={title}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <Ticket className="h-6 w-6 text-vybhz-purple/50" />
+                            )}
+                          </div>
+                          <div className="min-w-0 space-y-1">
+                            <h3 className="text-sm sm:text-base font-bold text-vybhz-ink truncate">
+                              {title}
+                            </h3>
+                            {dateSource && (
+                              <p className="text-xs font-medium text-vybhz-purple">
+                                {formatISTDateTime(dateSource)}
+                              </p>
+                            )}
+                            {venue && (
+                              <p className="text-xs text-vybhz-slate truncate flex items-center gap-1">
+                                <MapPin className="h-3 w-3 shrink-0" />
+                                <span className="truncate">{venue}</span>
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-vybhz-line">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20">
+                            {qty} {qty === 1 ? "Ticket" : "Tickets"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setQrBooking(b)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-vybhz-purple hover:bg-vybhz-pink text-white text-xs font-bold transition cursor-pointer shadow-2xs"
+                          >
+                            <QrCode className="h-3.5 w-3.5" />
+                            <span>View QR</span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  {past.length > 0 && (
-                    <div>
-                      <h3 className="mb-4 text-xs font-bold text-vybhz-slate uppercase tracking-wider">
-                        Past ({past.length})
-                      </h3>
-                      <div className="grid gap-4">
-                        {past.map((b) => (
-                          <BookingCard
-                            key={b.id}
-                            booking={b}
-                            past
-                            onCancelled={fetchBookings}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                    );
+                  })}
                 </div>
               )}
+
+              {/* Full Ticket Modal (with QR, Share, and Cancel) */}
+              <Dialog
+                open={Boolean(qrBooking)}
+                onOpenChange={(open) => {
+                  if (!open) setQrBooking(null);
+                }}
+              >
+                <DialogContent className="max-w-[460px] p-0 bg-transparent border-0 shadow-none">
+                  <DialogTitle className="sr-only">Ticket Details</DialogTitle>
+                  <DialogDescription className="sr-only">
+                    Full ticket with QR code, share, and cancellation options.
+                  </DialogDescription>
+                  {qrBooking && (
+                    <BookingCard
+                      booking={qrBooking}
+                      past={ticketFilter === "past"}
+                      onCancelled={() => {
+                        setQrBooking(null);
+                        fetchBookings();
+                      }}
+                    />
+                  )}
+                </DialogContent>
+              </Dialog>
             </div>
           )}
 
