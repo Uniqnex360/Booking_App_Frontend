@@ -205,12 +205,12 @@ export function CitySelectionModal({
             type="button"
             onClick={handleDetectLocation}
             disabled={detecting}
-            className="flex items-center gap-1.5 text-[#6D28D9] hover:text-[#8B5CF6] text-xs sm:text-[13px] font-medium transition-colors cursor-pointer group"
+            className="flex items-center gap-1.5 text-vybhz-purple hover:text-vybhz-pink text-xs sm:text-[13px] font-medium transition-colors cursor-pointer group"
           >
             {detecting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#6D28D9]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-vybhz-purple" />
             ) : (
-              <Crosshair className="w-3.5 h-3.5 text-[#6D28D9] group-hover:scale-110 transition-transform" />
+              <Crosshair className="w-3.5 h-3.5 text-vybhz-purple group-hover:scale-110 transition-transform" />
             )}
             <span>{detecting ? "Detecting location..." : "Detect my location"}</span>
           </button>
@@ -218,23 +218,23 @@ export function CitySelectionModal({
 
         {/* Dynamic Global Place Match (if user searched any town or village) */}
         {dynamicPlace && (
-          <div className="mb-4 p-3 bg-red-50/50 border border-[#6D28D9]/20 rounded-lg flex items-center justify-between gap-3 animate-in fade-in duration-150">
+          <div className="mb-4 p-3 bg-red-50/50 border border-vybhz-purple/20 rounded-lg flex items-center justify-between gap-3 animate-in fade-in duration-150">
             <div className="flex items-center gap-2.5 min-w-0">
-              <MapPin className="w-4 h-4 text-[#6D28D9] shrink-0" />
+              <MapPin className="w-4 h-4 text-vybhz-purple shrink-0" />
               <div className="truncate">
                 <span className="text-xs sm:text-sm font-bold text-gray-900">{dynamicPlace.name}</span>
                 {dynamicPlace.state && (
                   <span className="text-xs text-gray-500 ml-1.5 font-normal">({dynamicPlace.state})</span>
                 )}
                 <p className="text-[11px] text-gray-600">
-                  Covered under <strong className="text-[#6D28D9]">{CITIES.find(c => c.id === dynamicPlace.regionalHub)?.name || dynamicPlace.regionalHub}</strong> cinema region
+                  Covered under <strong className="text-vybhz-purple">{CITIES.find(c => c.id === dynamicPlace.regionalHub)?.name || dynamicPlace.regionalHub}</strong> cinema region
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => handleSelect(dynamicPlace.regionalHub, dynamicPlace.name)}
-              className="shrink-0 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white text-xs font-semibold px-3 py-1.5 rounded transition shadow-xs cursor-pointer"
+              className="shrink-0 bg-vybhz-purple hover:bg-vybhz-pink text-white text-xs font-semibold px-3 py-1.5 rounded transition shadow-xs cursor-pointer"
             >
               Select
             </button>
@@ -280,8 +280,8 @@ export function CitySelectionModal({
                   <span
                     className={`text-[11px] sm:text-xs mt-1.5 transition-colors ${
                       isSelected
-                        ? "text-[#6D28D9] font-bold"
-                        : "text-gray-700 group-hover:text-[#6D28D9] font-medium"
+                        ? "text-vybhz-purple font-bold"
+                        : "text-gray-700 group-hover:text-vybhz-purple font-medium"
                     }`}
                   >
                     {c.name}

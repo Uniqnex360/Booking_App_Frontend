@@ -520,7 +520,7 @@ export function Header({ hideLocation }: HeaderProps = {}) {
   });
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-300 font-sans pt-[env(safe-area-inset-top,0px)]">
+    <header className="vybhz-app-header fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-300 font-sans pt-[env(safe-area-inset-top,0px)]">
       <div className="mx-auto flex max-w-[1240px] items-center gap-2 sm:gap-6 px-3 sm:px-4 h-[72px] sm:h-[88px]">
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link

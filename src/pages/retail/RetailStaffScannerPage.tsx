@@ -242,7 +242,7 @@ export default function RetailStaffScannerPage() {
           <div className="pt-4 flex justify-center gap-3">
             <button
               onClick={() => navigate('/partner/dashboard')}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-rose-700 text-white font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-vybhz-purple to-rose-700 text-white font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer"
             >
               Partner Dashboard
             </button>

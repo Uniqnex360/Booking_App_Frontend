@@ -474,7 +474,7 @@ export default function TheatreShowtimesPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 scrollbar-none">
             <span className="text-xs font-bold text-slate-600 mr-1 flex items-center gap-1 shrink-0">
-              <Calendar className="w-3.5 h-3.5 text-[#6D28D9]" /> Date:
+              <Calendar className="w-3.5 h-3.5 text-vybhz-purple" /> Date:
             </span>
             {quickDates.map((qd) => {
               const isActive = !customDate && selectedDate === qd.value;
@@ -488,7 +488,7 @@ export default function TheatreShowtimesPage() {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "bg-[#6D28D9] text-white shadow-2xs"
+                      ? "bg-vybhz-purple text-white shadow-2xs"
                       : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200"
                   }`}
                 >
@@ -507,7 +507,7 @@ export default function TheatreShowtimesPage() {
                 setCustomDate(e.target.value);
                 setSelectedDate("CUSTOM");
               }}
-              className="h-8 px-2.5 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#6D28D9] shadow-2xs cursor-pointer"
+              className="h-8 px-2.5 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-vybhz-purple shadow-2xs cursor-pointer"
             />
           </div>
         </div>
@@ -675,7 +675,7 @@ export default function TheatreShowtimesPage() {
       {/* SHOWTIMES TABLE CONTENT */}
       {loading ? (
         <div className="py-24 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9]" />
+          <Loader2 className="w-8 h-8 animate-spin text-vybhz-purple" />
         </div>
       ) : showtimes.length === 0 ? (
         <div className="py-20 bg-white rounded-2xl border border-slate-200 text-center text-sm text-slate-400">
@@ -742,7 +742,7 @@ export default function TheatreShowtimesPage() {
                           {venueState !== "Other" && (
                             <>
                               <span>•</span>
-                              <span className="text-[#6D28D9] font-bold">{venueState}</span>
+                              <span className="text-vybhz-purple font-bold">{venueState}</span>
                             </>
                           )}
                         </div>
@@ -808,7 +808,7 @@ export default function TheatreShowtimesPage() {
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#6D28D9]" />
+                  <Layers className="w-5 h-5 text-vybhz-purple" />
                   Auditorium Seating Layout & Partner Hold Control
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -827,7 +827,7 @@ export default function TheatreShowtimesPage() {
             <div className="p-6 overflow-y-auto space-y-5 flex-1">
               {loadingSeats ? (
                 <div className="py-20 text-center">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9] mx-auto mb-2" />
+                  <Loader2 className="w-8 h-8 animate-spin text-vybhz-purple mx-auto mb-2" />
                   <p className="text-xs text-slate-500">Querying live seat availability from cinema engine...</p>
                 </div>
               ) : seatsData ? (
@@ -875,7 +875,7 @@ export default function TheatreShowtimesPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                         <span>Selected:</span>
-                        <span className="font-bold text-[#6D28D9]">{selectedSeatIds.length} seats</span>
+                        <span className="font-bold text-vybhz-purple">{selectedSeatIds.length} seats</span>
                         <span className="text-slate-400">•</span>
                         <span>Reason:</span>
                         <select
@@ -907,7 +907,7 @@ export default function TheatreShowtimesPage() {
                           size="sm"
                           disabled={selectedSeatIds.length === 0 || actionLoading}
                           onClick={() => handleSeatAction("BLOCK")}
-                          className="h-9 text-xs rounded-xl gap-1 bg-[#6D28D9] hover:bg-[#5B21B6] text-white"
+                          className="h-9 text-xs rounded-xl gap-1 bg-vybhz-purple hover:bg-vybhz-purple text-white"
                         >
                           {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Lock className="w-3.5 h-3.5" />}
                           Block from Users ({selectedSeatIds.length})

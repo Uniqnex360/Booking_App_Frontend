@@ -7,6 +7,7 @@ import { api, unwrap } from "@/api/client";
 import { Capacitor } from "@capacitor/core";
 import { PageLoader } from "./PageLoader";
 import { BookingCard } from "./BookingCard";
+import { ConfirmationActions } from "@/components/booking/ConfirmationActions";
 
 export default function ConfirmationPage() {
   const [params] = useSearchParams();
@@ -36,9 +37,21 @@ export default function ConfirmationPage() {
   }, [id]);
 
   const isDining = booking?.category === "dining";
-  const isEvent = booking?.type === "EVENT" || booking?.category;
+  const isEvent = booking?.type === "EVENT" || Boolean(booking?.category);
+  const isConfirmed = booking?.status === "CONFIRMED";
   const backLabel = isDining ? "Back to dining" : isEvent ? "Back to events" : "Back to movies";
-  const backPath = isDining ? "/restaurants" : isEvent ? "/events" : "/movies";
+  const backPath = isDining ? "/dining" : isEvent ? "/events" : "/movies";
+
+  const headingText = isDining
+    ? isConfirmed
+      ? "Table Reserved!"
+      : "Reservation Pending"
+    : "Booking Confirmed!";
+  const subtitleText = isDining
+    ? isConfirmed
+      ? "Your table reservation is confirmed. Show this QR code at the venue."
+      : "Your reservation details are below."
+    : "Show this QR code at the entrance.";
 
   const adapted = booking
     ? {
@@ -55,31 +68,33 @@ export default function ConfirmationPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#F5F5FA] flex flex-col">
+    <div className="min-h-screen bg-vybhz-bg text-vybhz-ink flex flex-col font-sans">
       <Header />
 
-      <main className="flex-grow flex items-start justify-center px-3 sm:px-6 py-4 sm:py-6 pt-[calc(84px+env(safe-area-inset-top,0px))] sm:pt-[calc(104px+env(safe-area-inset-top,0px))] lg:pt-[calc(144px+env(safe-area-inset-top,0px))]">
-        <div className="max-w-[420px] w-full">
+      <main className="flex-grow flex items-start justify-center px-3 sm:px-6 py-4 sm:py-8 pt-[calc(84px+env(safe-area-inset-top,0px))] sm:pt-[calc(104px+env(safe-area-inset-top,0px))] lg:pt-[calc(144px+env(safe-area-inset-top,0px))]">
+        <div className="max-w-[440px] w-full">
           <div className="text-center mb-6">
-            <CheckCircle2 className="w-16 h-16 text-[#1EA83C] mx-auto mb-4" />
-            <h1 className="text-2xl font-bold mb-2">Booking confirmed</h1>
-            <p className="text-slate-500 text-sm">
-              Show this QR at the entrance.
-            </p>
+            <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-4 shadow-2xs">
+              <CheckCircle2 className="w-9 h-9 text-emerald-600" />
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-vybhz-ink tracking-tight mb-1.5">
+              {headingText}
+            </h1>
+            <p className="text-vybhz-slate text-sm">{subtitleText}</p>
           </div>
 
           {loading ? (
-            <div className="bg-white rounded-2xl shadow-lg p-8 py-14 flex items-center justify-center">
+            <div className="bg-white rounded-2xl border border-vybhz-line shadow-sm p-8 py-14 flex items-center justify-center">
               <PageLoader fullScreen={false} />
             </div>
           ) : !adapted ? (
-            <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
-              <p className="text-slate-600 text-sm">
+            <div className="bg-white rounded-2xl border border-vybhz-line shadow-sm p-8 text-center">
+              <p className="text-vybhz-slate text-sm">
                 We couldn't load your ticket. Please check your bookings.
               </p>
               <Link
                 to="/profile?tab=orders"
-                className="mt-4 inline-block text-[#6D28D9] font-semibold hover:underline"
+                className="mt-4 inline-block text-vybhz-purple font-semibold hover:underline"
               >
                 Go to My Bookings
               </Link>
@@ -88,14 +103,21 @@ export default function ConfirmationPage() {
             <>
               <BookingCard booking={adapted} />
 
-              <div className="mt-6 text-center">
-                <Link
-                  to={backPath}
-                  className="block w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg transition"
-                >
-                  {backLabel}
-                </Link>
-              </div>
+              <ConfirmationActions
+                title={booking.movie_title || booking.title || "Vybhz Booking"}
+                startsAt={booking.starts_at || booking.booking_date}
+                endsAt={booking.ends_at}
+                venue={booking.cinema_name || booking.venue_name || booking.venue}
+                seatsOrQty={
+                  booking.seat_codes?.length
+                    ? `Seats: ${booking.seat_codes.join(", ")}`
+                    : `${booking.quantity || booking.guests || 1} ${(booking.quantity || booking.guests || 1) === 1 ? "Ticket" : "Tickets"}`
+                }
+                refCode={booking.ref_code}
+                qrValue={booking.barcode || booking.ref_code || booking.id}
+                backPath={backPath}
+                backLabel={backLabel}
+              />
             </>
           )}
         </div>

@@ -3,7 +3,7 @@ import React from 'react';
 
 const TermsAndConditionsPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#F5F5F7] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-vybhz-mist py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-sm p-8 md:p-12">
         <h1 className="text-3xl font-bold text-slate-900 mb-2">Terms & Conditions</h1>
         <p className="text-sm text-slate-500 mb-8 border-b border-slate-200 pb-6">

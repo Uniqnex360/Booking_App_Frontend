@@ -5,7 +5,7 @@ import { saveOfflinePass } from "@/utils/offlinePassStorage";
 import { MapPin, Users, Ticket, Loader2, AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/utils/currencyFormatter";
-import { formatDate } from "@/utils/dateFormatter";
+import { formatDate, formatISTDate, formatISTTime } from "@/utils/dateFormatter";
 import { toast } from "sonner";
 import { api, unwrap } from "@/api/client";
 import {
@@ -98,21 +98,18 @@ export function BookingCard({
         ? "Completed"
         : "Confirmed";
 
-  // Detailed price breakdown calculations
+  // Detailed price breakdown calculations (use only real recorded amounts)
   const discountPaise = b.discount_paise || 0;
   const fnbPaise = b.fnb_paise || 0;
-
-  // If convenience_fee_paise is recorded in DB, use it; otherwise provide standard split (₹35.40 incl 18% GST per ticket)
-  const defaultFeePerTicketPaise = 3540; // ₹30 base + 18% GST = ₹35.40
   const totalAvailablePaise = (b.total_paise ?? Math.round(totalRupees * 100)) - fnbPaise;
   const rawFeePaise =
-    b.convenience_fee_paise && b.convenience_fee_paise > 0
+    typeof b.convenience_fee_paise === "number" && b.convenience_fee_paise > 0
       ? b.convenience_fee_paise
-      : Math.min(Math.round(totalAvailablePaise * 0.15), seatCount * defaultFeePerTicketPaise);
+      : 0;
 
   const feePaise = Math.max(0, rawFeePaise);
   const rawTicketPaise =
-    b.ticket_paise && b.ticket_paise < (b.total_paise ?? totalRupees * 100)
+    typeof b.ticket_paise === "number" && b.ticket_paise >= 0
       ? b.ticket_paise
       : Math.max(0, totalAvailablePaise - feePaise);
 
@@ -141,16 +138,12 @@ export function BookingCard({
     }
   };
 
-  const dateStr = bookingDate.toLocaleString("en-IN", {
+  const dateStr = formatISTDate(bookingDate, {
     weekday: "short",
     day: "numeric",
     month: "short",
   });
-  const timeStr = bookingDate.toLocaleString("en-IN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  });
+  const timeStr = formatISTTime(bookingDate);
 
   const handleShare = async () => {
     const url = `${window.location.origin}/confirmation?id=${booking.id}`;
@@ -226,7 +219,7 @@ export function BookingCard({
   // ---------- movie: BMS-style M-Ticket with QR ----------
   return (
     <div
-      className={`relative w-full max-w-[420px] mx-auto rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden ${
+      className={`relative w-full max-w-[420px] mx-auto rounded-2xl bg-white border border-vybhz-line shadow-sm overflow-hidden ${
         past ? "opacity-80" : ""
       }`}
     >
@@ -294,41 +287,41 @@ export function BookingCard({
 
       {/* Notch + dashed divider */}
       <div className="relative h-4">
-        <span className="absolute -left-2 top-0 h-4 w-4 rounded-full bg-[#F5F5FA] border border-gray-200" />
-        <span className="absolute -right-2 top-0 h-4 w-4 rounded-full bg-[#F5F5FA] border border-gray-200" />
-        <div className="absolute left-4 right-4 top-1/2 border-t border-dashed border-gray-300" />
+        <span className="absolute -left-2 top-0 h-4 w-4 rounded-full bg-vybhz-bg border border-vybhz-line" />
+        <span className="absolute -right-2 top-0 h-4 w-4 rounded-full bg-vybhz-bg border border-vybhz-line" />
+        <div className="absolute left-4 right-4 top-1/2 border-t border-dashed border-vybhz-line" />
       </div>
 
       {/* Inner grey box: QR + details */}
       <div className="px-3 sm:px-4 pt-2.5 sm:pt-3">
-        <div className="rounded-xl bg-gray-50 border border-gray-100 p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
-          <div className="bg-white p-1.5 rounded shrink-0 shadow-2xs">
+        <div className="rounded-xl bg-vybhz-bg border border-vybhz-line p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
+          <div className="bg-white p-1.5 rounded-lg border border-vybhz-line shrink-0 shadow-2xs">
             <QRCodeSVG value={qrValue} size={88} className="w-[80px] h-[80px] sm:w-[96px] sm:h-[96px]" level="M" />
           </div>
           <div className="flex-1 text-center min-w-0">
-            <p className="text-[11px] sm:text-xs text-gray-500">
+            <p className="text-[11px] sm:text-xs text-vybhz-slate">
               {seatCount} Ticket{seatCount === 1 ? "" : "s"}
             </p>
-            <p className="mt-0.5 sm:mt-1 text-lg sm:text-xl font-bold text-gray-900 truncate">
+            <p className="mt-0.5 sm:mt-1 text-lg sm:text-xl font-bold text-vybhz-ink truncate">
               {screenOrTier}
             </p>
             {booking.seat_codes?.length ? (
-              <p className="text-xs text-gray-600 font-medium mt-0.5 break-words line-clamp-2">
+              <p className="text-xs text-vybhz-slate font-medium mt-0.5 break-words line-clamp-2">
                 {booking.seat_codes.join(", ")}
               </p>
             ) : booking.tier_name && venueDisplay ? (
-              <p className="text-xs text-gray-500 mt-0.5 break-words truncate">
+              <p className="text-xs text-vybhz-slate mt-0.5 break-words truncate">
                 {venueDisplay}
               </p>
             ) : null}
             {booking.ref_code && (
-              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] font-bold text-gray-900 truncate">
+              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] font-bold text-vybhz-purple truncate">
                 BOOKING ID: {booking.ref_code}
               </p>
             )}
             <Link
               to={`/bookings/${booking.id}`}
-              className="mt-1 inline-block text-[11px] text-gray-500 hover:text-[#6D28D9] underline-offset-2 hover:underline"
+              className="mt-1 inline-block text-[11px] text-gray-500 hover:text-vybhz-purple underline-offset-2 hover:underline"
             >
               Tap to see more
             </Link>
@@ -345,7 +338,7 @@ export function BookingCard({
           <button
             type="button"
             onClick={handleShare}
-            className="py-2 text-xs text-gray-500 hover:text-[#6D28D9] transition"
+            className="py-2 text-xs text-gray-500 hover:text-vybhz-purple transition"
           >
             Share ticket
           </button>
@@ -401,13 +394,13 @@ export function BookingCard({
       >
         <div className="flex items-center gap-1.5 text-gray-700">
           <span className="font-semibold text-gray-800">Total Paid</span>
-          <span className="text-[11px] text-gray-400 group-hover:text-[#6D28D9] transition-colors">
+          <span className="text-[11px] text-gray-400 group-hover:text-vybhz-purple transition-colors">
             {showBreakdown ? "(Hide breakdown)" : "(Tap for breakdown)"}
           </span>
           {showBreakdown ? (
-            <ChevronUp className="w-4 h-4 text-gray-500 group-hover:text-[#6D28D9] transition-transform" />
+            <ChevronUp className="w-4 h-4 text-gray-500 group-hover:text-vybhz-purple transition-transform" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-[#6D28D9] transition-transform" />
+            <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-vybhz-purple transition-transform" />
           )}
         </div>
         <div className="flex items-center gap-2">

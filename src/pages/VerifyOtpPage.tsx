@@ -94,7 +94,7 @@ const phone = searchParams.get('phone'); // keep, phone path unaffected
           
           <Button 
             type="submit" 
-            className="w-full h-12 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white rounded-xl font-semibold"
+            className="w-full h-12 bg-vybhz-purple hover:bg-vybhz-pink text-white rounded-xl font-semibold"
             disabled={loading || code.length !== 6}
           >
             {loading ? <Loader2 className="animate-spin" /> : "Verify Identity"}

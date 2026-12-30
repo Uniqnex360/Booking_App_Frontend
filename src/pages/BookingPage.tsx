@@ -68,10 +68,21 @@ import { loadScript } from '@/utils/loadScript';
 import { TermsModal } from './TermsModal';
 import { normalizeTermsToBullets, STANDARD_EVENT_TERMS } from '@/lib/eventTerms';
 import { applyCoupon, removeCoupon, getAvailableCoupons } from '@/api/coupon.api';
+import { formatISTDate, formatISTTime } from '@/utils/dateFormatter';
+import {
+  PaymentMethodSelector,
+  buildRazorpayDisplayConfig,
+  type RazorpayMethod,
+} from '@/components/checkout/PaymentMethodSelector';
 import type { ApplyCouponResult, AvailableCoupon } from '@/types/coupon.types';
 import { Capacitor } from '@capacitor/core';
 import { Checkout } from 'capacitor-razorpay';
 import { isInWishlist, toggleWishlist } from '@/utils/wishlist';
+import {
+  getWishlistApi,
+  addToWishlistApi,
+  removeFromWishlistApi,
+} from '@/api/wishlist.api';
 
 const categoryLabels: Record<string, string> = {
   concert: 'Music Shows',
@@ -84,45 +95,93 @@ const categoryLabels: Record<string, string> = {
   other: 'Events',
 };
 
+function parseTierGuestSize(tierName?: string): number | null {
+  if (!tierName) return null;
+  const forMatch = tierName.match(/\bfor\s+(\d+)\b/i);
+  if (forMatch) return Number(forMatch[1]);
+  const guestMatch = tierName.match(/\b(\d+)\s*-?\s*guest\b/i);
+  if (guestMatch) return Number(guestMatch[1]);
+  return null;
+}
+
 export default function BookingPage() {
   const { type, id } = useParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, openAuthModal } = useAuth();
 
   const [eventData, setEventData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [interestedCount, setInterestedCount] = useState(16);
   const [isInterested, setIsInterested] = useState(false);
   const [inWishlist, setInWishlist] = useState(false);
+  const [wishlistSaving, setWishlistSaving] = useState(false);
+  const [pendingWishlist, setPendingWishlist] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
 
   useEffect(() => {
-    if (eventData?.id) {
+    let cancelled = false;
+    if (!eventData?.id) return;
+    if (!user) {
       setInWishlist(isInWishlist(eventData.id));
+      return;
     }
-  }, [eventData]);
+    getWishlistApi()
+      .then((items) => {
+        if (!cancelled) {
+          setInWishlist(items.some((i) => i.id === eventData.id && i.type === 'EVENT'));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [eventData?.id, user?.id]);
 
-  const handleToggleWishlist = () => {
+  useEffect(() => {
+    if (user && pendingWishlist && eventData?.id) {
+      setPendingWishlist(false);
+      setWishlistSaving(true);
+      addToWishlistApi('EVENT', eventData.id)
+        .then(() => {
+          setInWishlist(true);
+          toast.success(`"${eventData.title}" added to your Wishlist`);
+        })
+        .catch(() => {
+          toast.error('Failed to add to wishlist');
+        })
+        .finally(() => setWishlistSaving(false));
+    }
+  }, [user, pendingWishlist, eventData?.id, eventData?.title]);
+
+  const handleToggleWishlist = async () => {
     if (!eventData) return;
-    const added = toggleWishlist({
-      id: eventData.id,
-      type: "EVENT",
-      title: eventData.title,
-      image_url: eventData.poster_image_url || eventData.banner_image_url || undefined,
-      subtitle: `${eventData.category || "Event"} • ${eventData.venue_name || eventData.city || ""}`,
-      link: `/events/${eventData.id}`,
-      addedAt: new Date().toISOString(),
-    });
-    setInWishlist(added);
-    if (added) {
-      toast.success(`"${eventData.title}" added to your Wishlist`);
-    } else {
-      toast.info(`"${eventData.title}" removed from your Wishlist`);
+    if (!user) {
+      setPendingWishlist(true);
+      openAuthModal('get-started');
+      return;
+    }
+    if (wishlistSaving) return;
+    setWishlistSaving(true);
+    try {
+      if (inWishlist) {
+        await removeFromWishlistApi('EVENT', eventData.id);
+        setInWishlist(false);
+        toast.info(`"${eventData.title}" removed from your Wishlist`);
+      } else {
+        await addToWishlistApi('EVENT', eventData.id);
+        setInWishlist(true);
+        toast.success(`"${eventData.title}" added to your Wishlist`);
+      }
+    } catch {
+      toast.error('Failed to update wishlist');
+    } finally {
+      setWishlistSaving(false);
     }
   };
 
   // Preview & Accordion States
+  const [activeTab, setActiveTab] = useState<'about' | 'venue' | 'gallery' | 'terms'>('about');
   const [activeImagePreview, setActiveImagePreview] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
@@ -152,6 +211,7 @@ export default function BookingPage() {
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isCouponSectionOpen, setIsCouponSectionOpen] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<RazorpayMethod>('upi');
 
   // Generate available booking dates (BookMyShow pattern: 7 dates + 1 "See all dates >" slot = 8 grid slots)
   const availableBookingDates = useMemo(() => {
@@ -172,7 +232,7 @@ export default function BookingPage() {
         const d = i === 0 ? current : addDays(current, i * 7);
         dates.push({
           date: d,
-          label: format(d, 'EEE dd MMM'),
+          label: formatISTDate(d, { weekday: 'short', day: '2-digit', month: 'short' }),
           status: i === 0 ? 'available' : i === 1 ? 'fast_filling' : 'available',
         });
       }
@@ -185,11 +245,7 @@ export default function BookingPage() {
   // Selected time slot (defaults from event starts_at)
   const selectedTime = useMemo(() => {
     if (!eventData?.starts_at) return '04:00 PM';
-    try {
-      return format(parseISO(eventData.starts_at), 'hh:mm a');
-    } catch {
-      return '04:00 PM';
-    }
+    return formatISTTime(eventData.starts_at) || '04:00 PM';
   }, [eventData]);
 
   // Calendar days grid for month view
@@ -314,6 +370,9 @@ export default function BookingPage() {
     toast.info('Coupon removed');
   };
 
+  const isDiningEvent = eventData?.category?.toLowerCase() === 'dining';
+  const tierGuestSize = parseTierGuestSize(selectedTier?.name);
+
   const handleBookNow = () => {
     if (isEventEnded) {
       toast.error('This event has already ended and cannot be booked.');
@@ -326,16 +385,22 @@ export default function BookingPage() {
     if (!selectedTierId && eventData.ticket_categories.length > 0) {
       setSelectedTierId(eventData.ticket_categories[0].id);
     }
-    setTicketQuantity(0);
     setAppliedCoupon(null);
     setCouponCodeInput('');
     setCouponError(null);
     setIsCouponSectionOpen(availableCoupons.length > 0);
 
-    // Initialize Date & Time step
-    setBookingStep(1);
-    setCalendarView(false);
-    setSelectedBookingDate(null);
+    if (isDiningEvent) {
+      setTicketQuantity(1);
+      setBookingStep(2);
+      setCalendarView(false);
+      setSelectedBookingDate(availableBookingDates[0]?.date ?? null);
+    } else {
+      setTicketQuantity(0);
+      setBookingStep(1);
+      setCalendarView(false);
+      setSelectedBookingDate(null);
+    }
     if (eventData?.starts_at) {
       try {
         setCalendarMonth(parseISO(eventData.starts_at));
@@ -385,7 +450,7 @@ export default function BookingPage() {
                 email: user?.email || '',
                 contact: (user as any)?.phone || '',
               },
-              theme: { color: '#6D28D9' },
+              theme: { color: '#6A00D7' },
             } as any),
           });
           // result.response has { razorpay_payment_id, razorpay_order_id, razorpay_signature }
@@ -472,7 +537,10 @@ export default function BookingPage() {
           email: user?.email || '',
           contact: (user as any)?.phone || '',
         },
-        theme: { color: '#6D28D9' },
+        theme: { color: '#6A00D7' },
+        ...(finalPaise > 0
+          ? { config: buildRazorpayDisplayConfig(paymentMethod) }
+          : {}),
         modal: {
           ondismiss: () => {
             toast.warning('Payment cancelled.');
@@ -609,56 +677,31 @@ export default function BookingPage() {
 
   const duration = getDuration();
   const categoryLabel = categoryLabels[eventData.category] || 'Event';
+  const hasFastFilling = Boolean(
+    eventData.is_fast_filling ||
+      (Array.isArray(eventData.tags) && eventData.tags.includes('fast_filling')),
+  );
+  const hasGallery =
+    Array.isArray(eventData.gallery_images) && eventData.gallery_images.length > 0;
+  const venueQuery = [eventData.venue_name, eventData.venue_address, eventData.city]
+    .filter(Boolean)
+    .join(', ');
+  const mapsUrl = venueQuery
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueQuery)}`
+    : null;
+  const ctaLabel =
+    eventData.category?.toLowerCase() === 'dining' ? 'Reserve a Table' : 'Book Tickets';
 
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="min-h-screen bg-vybhz-bg text-vybhz-ink font-sans">
       <Header />
 
-      {/* pt-32 to clear fixed header */}
-      <main className="mx-auto max-w-[1240px] px-4 pt-32 pb-16">
-        {/* Event Title */}
-        <div className="mb-6 flex items-start justify-between">
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
-            {eventData.title.toUpperCase()}
-          </h1>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              onClick={handleToggleWishlist}
-              className={`p-2 rounded-full transition cursor-pointer ${
-                inWishlist
-                  ? "bg-red-50 text-red-500 hover:bg-red-100"
-                  : "hover:bg-gray-100 text-gray-600"
-              }`}
-              title={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
-            >
-              <Heart className={`h-5 w-5 ${inWishlist ? "fill-red-500 text-red-500" : ""}`} />
-            </button>
-            <button
-              onClick={() => {
-                if (navigator.share) {
-                  navigator.share({
-                    title: eventData.title,
-                    url: window.location.href,
-                  }).catch(() => {});
-                } else {
-                  navigator.clipboard.writeText(window.location.href);
-                  toast.success('Link copied to clipboard');
-                }
-              }}
-              className="p-2 hover:bg-gray-100 rounded-full transition cursor-pointer"
-              title="Share"
-            >
-              <Share2 className="h-5 w-5 text-gray-600" />
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-3">
-          {/* Left Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Event Banner */}
-            <div className="relative overflow-hidden rounded-xl bg-gray-100 shadow-sm border border-gray-100">
-              <div className="aspect-[16/9] overflow-hidden">
+      <main className="mx-auto max-w-[1120px] px-4 pt-[calc(76px+env(safe-area-inset-top,0px))] lg:pt-[calc(132px+env(safe-area-inset-top,0px))] pb-24 md:pb-16">
+        {/* Hero Card matching 5. Event - Details mockup */}
+        <div className="bg-white rounded-2xl border border-vybhz-line p-4 sm:p-6 lg:p-8 shadow-sm mb-6">
+          <div className="grid gap-6 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-xl bg-vybhz-bg border border-vybhz-line aspect-[16/10]">
                 {eventData.poster_image_url ? (
                   <img
                     src={eventData.poster_image_url}
@@ -666,107 +709,261 @@ export default function BookingPage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300">
-                    <span className="text-gray-400">No Image</span>
+                  <div className="flex h-full w-full items-center justify-center bg-vybhz-mist text-vybhz-slate text-sm">
+                    No Image
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Tags matching BookMyShow */}
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-[#333338] hover:bg-[#333338] text-white text-xs font-medium px-3 py-1 rounded">
-                {categoryLabel}
-              </Badge>
-              {eventData.tags?.map((t: string, idx: number) => (
-                <Badge key={idx} className="bg-[#333338] hover:bg-[#333338] text-white text-xs font-medium px-3 py-1 rounded capitalize">
-                  {t.replace(/_/g, ' ')}
-                </Badge>
-              ))}
-              {eventData.cuisine?.map((c: string, idx: number) => (
-                <Badge key={idx} className="bg-[#333338] hover:bg-[#333338] text-white text-xs font-medium px-3 py-1 rounded">
-                  {c}
-                </Badge>
-              ))}
-              {eventData.city && (
-                <Badge className="bg-[#333338] hover:bg-[#333338] text-white text-xs font-medium px-3 py-1 rounded">
-                  {eventData.city}
-                </Badge>
-              )}
-              {eventData.is_outdoor && (
-                <Badge variant="outline" className="border-gray-300 text-gray-700 text-xs px-3 py-1 rounded">
-                  Outdoor
-                </Badge>
-              )}
-              {eventData.is_fast_filling && (
-                <Badge className="bg-amber-500 text-white text-xs px-3 py-1 rounded">
-                  Fast Filling
-                </Badge>
-              )}
+            <div className="lg:col-span-7 flex flex-col">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge className="bg-vybhz-purple hover:bg-vybhz-purple text-white border-0 text-xs font-semibold px-3 py-1 rounded-full">
+                    {categoryLabel}
+                  </Badge>
+                  {hasFastFilling && (
+                    <Badge className="bg-vybhz-orange/15 text-vybhz-orange border border-vybhz-orange/30 text-xs font-semibold px-3 py-1 rounded-full">
+                      Fast Filling
+                    </Badge>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (navigator.share) {
+                      navigator.share({
+                        title: eventData.title,
+                        url: window.location.href,
+                      }).catch(() => {});
+                    } else {
+                      navigator.clipboard.writeText(window.location.href);
+                      toast.success('Link copied to clipboard');
+                    }
+                  }}
+                  className="p-2 bg-vybhz-bg hover:bg-vybhz-mist border border-vybhz-line rounded-full transition cursor-pointer shrink-0"
+                  title="Share"
+                  aria-label="Share event"
+                >
+                  <Share2 className="h-4 w-4 text-vybhz-slate" />
+                </button>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-vybhz-ink tracking-tight mt-3">
+                {eventData.title}
+              </h1>
+
+              <div className="mt-4 space-y-2 text-xs sm:text-sm text-vybhz-slate">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-vybhz-purple shrink-0" />
+                  <span className="font-medium text-vybhz-ink">
+                    {formatISTDate(eventData.starts_at)} • {formatISTTime(eventData.starts_at)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-vybhz-purple shrink-0" />
+                  <span>{eventData.venue_name}{eventData.city ? `, ${eventData.city}` : ''}</span>
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-vybhz-line flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-[11px] text-vybhz-slate uppercase tracking-wide font-semibold">From</p>
+                  <p className="text-xl sm:text-2xl font-extrabold text-vybhz-ink">
+                    {minPrice === 0 ? 'Free' : `₹${Math.round(minPrice / 100).toLocaleString('en-IN')}`}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  {isEventEnded ? (
+                    <Button
+                      type="button"
+                      disabled
+                      className="bg-slate-200 text-slate-500 cursor-not-allowed font-bold px-7 py-5 rounded-xl"
+                    >
+                      Event Ended
+                    </Button>
+                  ) : (
+                    <Button
+                      type="button"
+                      onClick={handleBookNow}
+                      className="bg-vybhz-pink hover:bg-vybhz-purple text-white font-bold px-8 py-5 rounded-xl shadow-md shadow-vybhz-pink/20 cursor-pointer transition-colors"
+                    >
+                      {ctaLabel}
+                    </Button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleToggleWishlist}
+                    disabled={wishlistSaving}
+                    className={`p-3 rounded-xl border transition cursor-pointer ${
+                      inWishlist
+                        ? 'bg-rose-50 border-rose-200 text-rose-500 hover:bg-rose-100'
+                        : 'bg-vybhz-bg hover:bg-vybhz-mist border-vybhz-line text-vybhz-slate hover:text-vybhz-purple'
+                    }`}
+                    title={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                    aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                  >
+                    <Heart className={`h-5 w-5 ${inWishlist ? 'fill-rose-500 text-rose-500' : ''}`} />
+                  </button>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
 
-           
+        {/* Section Tabs: About (default), Venue, Gallery (conditional), Terms */}
+        <div className="border-b border-vybhz-line mb-6 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-6 min-w-max">
+            {(
+              [
+                { id: 'about', label: 'About' },
+                { id: 'venue', label: 'Venue' },
+                ...(hasGallery ? [{ id: 'gallery', label: 'Gallery' }] : []),
+                { id: 'terms', label: 'Terms' },
+              ] as const
+            ).map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={`pb-3 text-sm sm:text-base transition-colors border-b-2 cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'border-vybhz-purple text-vybhz-purple font-bold'
+                      : 'border-transparent text-vybhz-slate hover:text-vybhz-ink font-medium'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-            <div className="space-y-3">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                About The Event
+        {/* Tab Content */}
+        {activeTab === 'about' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-4">
+              <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink">
+                About the Event
               </h2>
-              <div className="text-gray-700 leading-relaxed text-sm sm:text-base">
+              <div className="text-vybhz-slate leading-relaxed text-sm sm:text-base">
                 {eventData.description ? (
                   <p className="whitespace-pre-line">{eventData.description}</p>
                 ) : (
-                  <p className="text-gray-500">No description available.</p>
+                  <p className="text-vybhz-slate">No description available.</p>
+                )}
+              </div>
+
+              {/* Duration, Age, Language */}
+              <div className="pt-4 border-t border-vybhz-line grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div className="flex items-center gap-2.5 text-vybhz-ink">
+                  <Hourglass className="h-4 w-4 text-vybhz-purple shrink-0" />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wide text-vybhz-slate font-semibold">Duration</p>
+                    <p className="font-medium">{duration}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5 text-vybhz-ink">
+                  <Users className="h-4 w-4 text-vybhz-purple shrink-0" />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wide text-vybhz-slate font-semibold">Age Limit</p>
+                    <p className="font-medium">
+                      {eventData.age_restriction || eventData.certificate || 'All age groups'}
+                    </p>
+                  </div>
+                </div>
+                {eventData.language && (
+                  <div className="flex items-center gap-2.5 text-vybhz-ink">
+                    <Languages className="h-4 w-4 text-vybhz-purple shrink-0" />
+                    <div>
+                      <p className="text-[11px] uppercase tracking-wide text-vybhz-slate font-semibold">Language</p>
+                      <p className="font-medium">{eventData.language}</p>
+                    </div>
+                  </div>
                 )}
               </div>
             </div>
 
-            {/* M-Ticket Banner matching BookMyShow */}
-            <div className="space-y-2 pt-1">
-              <h3 className="text-base font-bold text-gray-900">M-Ticket</h3>
-              <div className="rounded-xl bg-[#FFF6F3] border border-[#FFE2D9] p-3.5 sm:p-4 flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-white border border-[#FFE2D9] shadow-xs text-gray-700">
-                  <Ticket className="h-5 w-5 text-gray-800" />
-                </div>
-                <p className="text-xs sm:text-sm text-gray-700">
-                  Contactless Ticketing &amp; Fast-track Entry with M-ticket.{' '}
-                  <span className="text-[#6D28D9] font-semibold cursor-pointer hover:underline">
-                    Learn How
-                  </span>
-                </p>
+            {/* M-Ticket Banner */}
+            <div className="rounded-2xl bg-vybhz-mist/70 border border-vybhz-purple/15 p-4 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-white border border-vybhz-line shadow-2xs text-vybhz-purple">
+                <Ticket className="h-5 w-5" />
               </div>
+              <p className="text-xs sm:text-sm text-vybhz-ink">
+                <span className="font-semibold">M-Ticket:</span> Contactless Ticketing &amp; Fast-track Entry with your digital pass.
+              </p>
             </div>
 
-            {/* Venue Details */}
-            {eventData.venue_address && (
-              <div className="space-y-3">
-                <h2 className="text-2xl font-bold text-gray-900">
-                  Venue Details
-                </h2>
-                <div className="flex items-start gap-2 text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                  <MapPin className="h-5 w-5 text-[#6D28D9] mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-semibold text-gray-900">{eventData.venue_name}</p>
-                    <p className="text-sm text-gray-600">{eventData.venue_address}</p>
-                    <p className="text-sm text-gray-600">{eventData.city}</p>
-                  </div>
+            {/* Special Offers Banner */}
+            {availableCoupons.length > 0 && (
+              <div className="rounded-2xl border border-dashed border-vybhz-purple/40 bg-vybhz-purple/5 p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-vybhz-purple">
+                    <Sparkles className="h-4 w-4 text-vybhz-purple" /> Offers Available
+                  </span>
+                  <span className="text-[10px] bg-vybhz-purple text-white font-bold px-2.5 py-0.5 rounded-full">
+                    {availableCoupons.length} {availableCoupons.length === 1 ? 'OFFER' : 'OFFERS'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {availableCoupons.slice(0, 2).map((c) => (
+                    <div
+                      key={c.id}
+                      onClick={() => handleCopy(c.code)}
+                      className="cursor-pointer bg-white/95 hover:bg-white rounded-lg p-2.5 border border-vybhz-purple/20 text-xs flex items-center justify-between gap-2 transition shadow-2xs group"
+                      title="Click to copy coupon code"
+                    >
+                      <div className="min-w-0 flex items-center gap-1.5">
+                        <span className="font-mono font-bold text-gray-900 bg-gray-100 px-1.5 py-0.5 rounded text-[11px] border border-gray-200">
+                          {c.code}
+                        </span>
+                        <span className="text-vybhz-purple font-semibold text-[11px] truncate">
+                          {c.discount_label}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopy(c.code);
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-gray-100 hover:bg-vybhz-purple/10 text-gray-700 hover:text-vybhz-purple font-medium text-[10px] transition cursor-pointer shrink-0"
+                      >
+                        {copiedCode === c.code ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-600" />
+                            <span className="text-emerald-600 font-bold">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3 text-gray-500 group-hover:text-vybhz-purple" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
             {/* Artists Section */}
             {eventData.artists && eventData.artists.length > 0 && (
-              <div className="space-y-4">
-                <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <Users className="h-6 w-6 text-[#6D28D9]" />
-                  Artists & Performers
+              <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-4">
+                <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink flex items-center gap-2">
+                  <Users className="h-5 w-5 text-vybhz-purple" />
+                  Artists &amp; Performers
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                   {eventData.artists.map((artist: any, idx: number) => (
                     <div
                       key={idx}
-                      className="flex flex-col items-center text-center p-3 rounded-xl border border-gray-100 bg-gray-50/50 hover:bg-gray-50 transition-colors"
+                      className="flex flex-col items-center text-center p-3 rounded-xl border border-vybhz-line bg-vybhz-bg/60 hover:bg-vybhz-bg transition-colors"
                     >
-                      <div className="h-20 w-20 rounded-full overflow-hidden bg-slate-200 border-2 border-[#6D28D9]/20 mb-2 flex items-center justify-center">
+                      <div className="h-20 w-20 rounded-full overflow-hidden bg-vybhz-mist border-2 border-vybhz-purple/20 mb-2 flex items-center justify-center">
                         {artist.image_url ? (
                           <img
                             src={artist.image_url}
@@ -775,12 +972,12 @@ export default function BookingPage() {
                             onError={(e) => ((e.target as any).style.display = "none")}
                           />
                         ) : (
-                          <Users className="h-8 w-8 text-gray-400" />
+                          <Users className="h-8 w-8 text-vybhz-slate/50" />
                         )}
                       </div>
                       <p className="font-semibold text-gray-900 text-sm">{artist.name}</p>
                       {artist.role && (
-                        <p className="text-xs text-[#6D28D9] font-medium">{artist.role}</p>
+                        <p className="text-xs text-vybhz-purple font-medium">{artist.role}</p>
                       )}
                     </div>
                   ))}
@@ -790,14 +987,14 @@ export default function BookingPage() {
 
             {/* Seating / Stage Layout */}
             {eventData.layout_image_url && (
-              <div className="space-y-3">
-                <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <Layers className="h-6 w-6 text-[#6D28D9]" />
-                  Seating & Venue Layout
+              <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-3">
+                <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-vybhz-purple" />
+                  Seating &amp; Venue Layout
                 </h2>
                 <div
                   onClick={() => setActiveImagePreview(eventData.layout_image_url)}
-                  className="group relative cursor-pointer overflow-hidden rounded-xl border border-gray-200 bg-slate-50 p-2 transition-all hover:shadow-md"
+                  className="group relative cursor-pointer overflow-hidden rounded-xl border border-vybhz-line bg-vybhz-bg p-2 transition-all hover:shadow-md"
                 >
                   <img
                     src={eventData.layout_image_url}
@@ -812,58 +1009,30 @@ export default function BookingPage() {
               </div>
             )}
 
-            {/* Gallery Images */}
-            {eventData.gallery_images && eventData.gallery_images.length > 0 && (
-              <div className="space-y-3">
-                <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <ImageIcon className="h-6 w-6 text-[#6D28D9]" />
-                  Event Gallery
-                </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {eventData.gallery_images.map((imgUrl: string, idx: number) => (
-                    <div
-                      key={idx}
-                      onClick={() => setActiveImagePreview(imgUrl)}
-                      className="group relative h-36 rounded-xl overflow-hidden cursor-pointer border border-gray-100 bg-gray-100"
-                    >
-                      <img
-                        src={imgUrl}
-                        alt={`Gallery ${idx + 1}`}
-                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-                        <Maximize2 className="h-5 w-5" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {/* Official Offline Promoter */}
             {eventData.offline_promoter &&
               (eventData.offline_promoter.name ||
                 eventData.offline_promoter.contact ||
                 eventData.offline_promoter.details) && (
-                <div className="space-y-3">
-                  <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                    <UserCheck className="h-6 w-6 text-[#6D28D9]" />
+                <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-3">
+                  <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink flex items-center gap-2">
+                    <UserCheck className="h-5 w-5 text-vybhz-purple" />
                     Official Offline Promoter
                   </h2>
-                  <div className="rounded-xl border border-wine-200 bg-[#6D28D9]/5 p-5 space-y-2">
+                  <div className="rounded-xl border border-vybhz-purple/20 bg-vybhz-purple/5 p-4 space-y-2">
                     {eventData.offline_promoter.name && (
-                      <p className="font-bold text-gray-900 text-base">
+                      <p className="font-bold text-vybhz-ink text-base">
                         {eventData.offline_promoter.name}
                       </p>
                     )}
                     {eventData.offline_promoter.contact && (
-                      <p className="text-sm text-gray-700 flex items-center gap-2">
-                        <Phone className="h-4 w-4 text-[#6D28D9]" />
+                      <p className="text-sm text-vybhz-slate flex items-center gap-2">
+                        <Phone className="h-4 w-4 text-vybhz-purple" />
                         <span>{eventData.offline_promoter.contact}</span>
                       </p>
                     )}
                     {eventData.offline_promoter.details && (
-                      <p className="text-xs text-gray-600">
+                      <p className="text-xs text-vybhz-slate">
                         {eventData.offline_promoter.details}
                       </p>
                     )}
@@ -873,9 +1042,9 @@ export default function BookingPage() {
 
             {/* FAQs */}
             {eventData.faqs && eventData.faqs.length > 0 && (
-              <div className="space-y-3">
-                <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <HelpCircle className="h-6 w-6 text-[#6D28D9]" />
+              <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-3">
+                <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink flex items-center gap-2">
+                  <HelpCircle className="h-5 w-5 text-vybhz-purple" />
                   Frequently Asked Questions
                 </h2>
                 <div className="space-y-2">
@@ -884,22 +1053,22 @@ export default function BookingPage() {
                     return (
                       <div
                         key={idx}
-                        className="rounded-xl border border-gray-200 bg-white overflow-hidden transition-colors"
+                        className="rounded-xl border border-vybhz-line bg-white overflow-hidden transition-colors"
                       >
                         <button
                           type="button"
                           onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                          className="w-full flex items-center justify-between p-4 text-left font-semibold text-gray-900 text-sm hover:bg-gray-50 transition-colors cursor-pointer"
+                          className="w-full flex items-center justify-between p-4 text-left font-semibold text-vybhz-ink text-sm hover:bg-vybhz-bg transition-colors cursor-pointer"
                         >
                           <span>{faq.question}</span>
                           {isOpen ? (
-                            <ChevronUp className="h-4 w-4 text-gray-500 shrink-0 ml-2" />
+                            <ChevronUp className="h-4 w-4 text-vybhz-slate shrink-0 ml-2" />
                           ) : (
-                            <ChevronDown className="h-4 w-4 text-gray-500 shrink-0 ml-2" />
+                            <ChevronDown className="h-4 w-4 text-vybhz-slate shrink-0 ml-2" />
                           )}
                         </button>
                         {isOpen && (
-                          <div className="px-4 pb-4 text-sm text-gray-600 border-t border-gray-100 pt-3">
+                          <div className="px-4 pb-4 text-sm text-vybhz-slate border-t border-vybhz-line pt-3">
                             <p className="whitespace-pre-line">{faq.answer}</p>
                           </div>
                         )}
@@ -909,226 +1078,137 @@ export default function BookingPage() {
                 </div>
               </div>
             )}
+          </div>
+        )}
 
-            {/* Terms and Conditions (Bullet-wise) */}
+        {activeTab === 'venue' && (
+          <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-4">
+            <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink">
+              Venue Details
+            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-vybhz-bg p-4 rounded-xl border border-vybhz-line">
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 text-vybhz-purple mt-0.5 shrink-0" />
+                <div>
+                  <p className="font-semibold text-vybhz-ink">{eventData.venue_name}</p>
+                  {eventData.venue_address && (
+                    <p className="text-sm text-vybhz-slate mt-0.5">{eventData.venue_address}</p>
+                  )}
+                  {eventData.city && (
+                    <p className="text-sm text-vybhz-slate">{eventData.city}</p>
+                  )}
+                </div>
+              </div>
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-vybhz-purple hover:text-vybhz-pink transition-colors shrink-0"
+                >
+                  <span>Open in Maps</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'gallery' && hasGallery && (
+          <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-4">
+            <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink flex items-center gap-2">
+              <ImageIcon className="h-5 w-5 text-vybhz-purple" />
+              Event Gallery
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {eventData.gallery_images.map((imgUrl: string, idx: number) => (
+                <div
+                  key={idx}
+                  onClick={() => setActiveImagePreview(imgUrl)}
+                  className="group relative h-40 rounded-xl overflow-hidden cursor-pointer border border-vybhz-line bg-vybhz-bg"
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`Gallery ${idx + 1}`}
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                    <Maximize2 className="h-5 w-5" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'terms' && (
+          <div className="bg-white rounded-2xl border border-vybhz-line p-5 sm:p-6 space-y-4">
             {(() => {
               const bullets = normalizeTermsToBullets(eventData.terms_and_conditions);
               const list = bullets.length > 0 ? bullets : STANDARD_EVENT_TERMS;
               return (
-                <div className="space-y-4">
+                <>
                   <div className="flex items-center justify-between">
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                      <FileText className="h-6 w-6 text-[#6D28D9]" />
-                      Terms & Conditions
+                    <h2 className="text-lg sm:text-xl font-bold text-vybhz-ink flex items-center gap-2">
+                      <FileText className="h-5 w-5 text-vybhz-purple" />
+                      Terms &amp; Conditions
                     </h2>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
-                      {list.length} Bullet Points
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20">
+                      {list.length} Points
                     </span>
                   </div>
-                  <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4 sm:p-5">
-                    <div className="grid grid-cols-1 gap-2.5">
-                      {list.map((term: string, idx: number) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-3 p-3 rounded-xl bg-white border border-gray-150 shadow-xs hover:border-orange-200 transition"
-                        >
-                          <span className="w-5 h-5 rounded-full bg-[#6D28D9]/10 text-[#6D28D9] font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
-                            {idx + 1}
-                          </span>
-                          <span className="text-xs text-gray-700 leading-relaxed font-normal">
-                            {term}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                  <ul className="space-y-2.5">
+                    {list.map((term: string, idx: number) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-3 p-3 rounded-xl bg-vybhz-bg/60 border border-vybhz-line"
+                      >
+                        <span className="w-5 h-5 rounded-full bg-vybhz-purple/10 text-vybhz-purple font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <span className="text-xs sm:text-sm text-vybhz-slate leading-relaxed">
+                          {term}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               );
             })()}
           </div>
-
-          {/* Right Booking Card */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-[136px] rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">
-              {/* Date & Time Info */}
-              <div className="space-y-3 text-sm">
-                {/* Date */}
-                <div className="flex items-center gap-3 text-gray-700">
-                  <Calendar className="h-5 w-5 text-gray-500 shrink-0" />
-                  <span className="font-medium">
-                    {format(eventDate, 'EEE d MMM yyyy')}
-                  </span>
-                </div>
-
-                {/* Time */}
-                <div className="flex items-center gap-3 text-gray-700">
-                  <Clock className="h-5 w-5 text-gray-500 shrink-0" />
-                  <span className="font-medium">
-                    {format(eventDate, 'h:mm a')}
-                  </span>
-                </div>
-
-                {/* Duration */}
-                {duration && (
-                  <div className="flex items-center gap-3 text-gray-700">
-                    <Hourglass className="h-5 w-5 text-gray-500 shrink-0" />
-                    <span>{duration}</span>
-                  </div>
-                )}
-
-                {/* Age Restriction */}
-                <div className="flex items-center gap-3 text-gray-700">
-                  <Users className="h-5 w-5 text-gray-500 shrink-0" />
-                  <span>
-                    {eventData.age_restriction || eventData.certificate || 'All age groups'}
-                  </span>
-                </div>
-
-                {/* Language */}
-                {eventData.language && (
-                  <div className="flex items-center gap-3 text-gray-700">
-                    <Languages className="h-5 w-5 text-gray-500 shrink-0" />
-                    <span>{eventData.language}</span>
-                  </div>
-                )}
-
-                {/* Category */}
-                <div className="flex items-start gap-3 text-gray-700">
-                  <Tag className="h-5 w-5 text-gray-500 mt-0.5 shrink-0" />
-                  <div>
-                    <p>{categoryLabel}</p>
-                  </div>
-                </div>
-
-                {/* Venue Link */}
-                <div className="flex items-start gap-3 text-gray-700">
-                  <MapPin className="h-5 w-5 text-gray-500 mt-0.5 shrink-0" />
-                  <div className="flex items-center gap-1 font-medium">
-                    <span>{eventData.venue_name}</span>
-                    <ExternalLink className="h-3 w-3 text-blue-500" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Special Offers Banner */}
-              {availableCoupons.length > 0 && (
-                <div className="border-t border-gray-100 pt-3 pb-1">
-                  <div className="rounded-xl border border-dashed border-[#6D28D9]/40 bg-[#6D28D9]/5 p-3.5 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-[#6D28D9]">
-                        <Sparkles className="h-3.5 w-3.5 text-[#6D28D9]"  /> Offers Available
-                      </span>
-                      <span className="text-[10px] bg-[#6D28D9] text-white font-bold px-2 py-0.5 rounded-full">
-                        {availableCoupons.length} {availableCoupons.length === 1 ? 'OFFER' : 'OFFERS'}
-                      </span>
-                    </div>
-                    <div className="space-y-1.5">
-                      {availableCoupons.slice(0, 2).map((c) => (
-                        <div
-                          key={c.id}
-                          onClick={() => handleCopy(c.code)}
-                          className="cursor-pointer bg-white/95 hover:bg-white rounded-lg p-2 border border-[#6D28D9]/20 text-xs flex items-center justify-between gap-2 transition shadow-2xs group"
-                          title="Click to copy coupon code"
-                        >
-                          <div className="min-w-0 flex items-center gap-1.5">
-                            <span className="font-mono font-bold text-gray-900 bg-gray-100 px-1.5 py-0.5 rounded text-[11px] border border-gray-200">
-                              {c.code}
-                            </span>
-                            <span className="text-[#6D28D9] font-semibold text-[11px] truncate">
-                              {c.discount_label}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="text-[10px] text-gray-500 hidden sm:inline">
-                              {c.min_order_label}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleCopy(c.code);
-                              }}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-gray-100 hover:bg-[#6D28D9]/10 text-gray-700 hover:text-[#6D28D9] font-medium text-[10px] transition cursor-pointer"
-                            >
-                              {copiedCode === c.code ? (
-                                <>
-                                  <Check className="h-3 w-3 text-emerald-600" />
-                                  <span className="text-emerald-600 font-bold">Copied</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="h-3 w-3 text-gray-500 group-hover:text-[#6D28D9]" />
-                                  <span>Copy</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                      {availableCoupons.length > 2 && (
-                        <p className="text-[10px] text-gray-500 text-center pt-0.5 font-medium">
-                          +{availableCoupons.length - 2} more discount code(s) available at checkout
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Price & Book Button */}
-              <div className="border-t border-gray-200 pt-4">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <p className="text-2xl font-bold text-gray-900 leading-tight">
-                      ₹{Math.round(minPrice / 100).toLocaleString('en-IN')}
-                    </p>
-                    {isEventEnded ? (
-                      <p className="text-xs text-rose-700 font-semibold mt-0.5">
-                        Event Concluded
-                      </p>
-                    ) : (
-                      <p className="text-xs text-emerald-600 font-semibold mt-0.5">
-                        Available
-                      </p>
-                    )}
-                  </div>
-                  {isEventEnded ? (
-                    <Button
-                      disabled
-                      className="bg-slate-200 text-slate-500 cursor-not-allowed font-semibold px-6 py-2.5 rounded-lg text-sm"
-                    >
-                      Event Ended
-                    </Button>
-                  ) : (
-                    <Button
-                      onClick={handleBookNow}
-                      className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold px-7 py-2.5 rounded-lg text-sm transition-colors shadow-sm"
-                    >
-                      Book Now
-                    </Button>
-                  )}
-                </div>
-
-                {/* Additional Info */}
-                {/* <div className="space-y-2 text-xs text-gray-500 pt-2 border-t border-gray-100">
-                  <div className="flex items-center gap-2">
-                    <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
-                    <span>Instant booking confirmation</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
-                    <span>e-Ticket on email & SMS</span>
-                  </div>
-                </div> */}
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
       </main>
+
+      {/* Mobile sticky Book button */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-vybhz-line px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] flex items-center justify-between gap-3 shadow-lg">
+        <div>
+          <p className="text-[11px] text-vybhz-slate font-semibold uppercase">From</p>
+          <p className="text-lg font-extrabold text-vybhz-ink leading-tight">
+            {minPrice === 0 ? 'Free' : `₹${Math.round(minPrice / 100).toLocaleString('en-IN')}`}
+          </p>
+        </div>
+        {isEventEnded ? (
+          <Button
+            type="button"
+            disabled
+            className="bg-slate-200 text-slate-500 cursor-not-allowed font-bold px-6 py-3 rounded-xl"
+          >
+            Event Ended
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            onClick={handleBookNow}
+            className="bg-vybhz-pink hover:bg-vybhz-purple text-white font-bold px-7 py-3 rounded-xl shadow-md shadow-vybhz-pink/20 cursor-pointer"
+          >
+            {ctaLabel}
+          </Button>
+        )}
+      </div>
 
       {/* Full Screen BookMyShow-style Booking Flow */}
       {bookingModalOpen && (
-        <div className="fixed inset-0 z-[100] bg-[#F5F5F5] overflow-y-auto flex flex-col min-h-screen text-gray-900 font-sans">
+        <div className="fixed inset-0 z-[100] bg-vybhz-mist overflow-y-auto flex flex-col min-h-screen text-gray-900 font-sans">
           {/* Top Header Bar */}
           <header className="bg-white border-b border-gray-200 min-h-16 pt-[env(safe-area-inset-top,0px)] flex items-center px-4 sm:px-8 sticky top-0 z-50 shrink-0">
             <div className="flex items-center gap-6 sm:gap-10 w-full max-w-6xl mx-auto">
@@ -1169,64 +1249,65 @@ export default function BookingPage() {
           {/* Stepper Strip & Venue Subtitle */}
           <div className="bg-[#EEEEEE] border-b border-gray-200 py-2.5 px-4 shrink-0">
             <div className="max-w-4xl mx-auto flex flex-col items-center justify-center gap-1">
-              {/* Stepper items */}
-              <div className="flex items-center gap-2 sm:gap-4 text-xs font-medium">
-                <button
-                  type="button"
-                  onClick={() => setBookingStep(1)}
-                  className={`flex items-center gap-1.5 transition-colors ${
-                    bookingStep === 1
-                      ? 'text-gray-900 font-semibold'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                >
-                  <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+              {!isDiningEvent && (
+                <div className="flex items-center gap-2 sm:gap-4 text-xs font-medium">
+                  <button
+                    type="button"
+                    onClick={() => setBookingStep(1)}
+                    className={`flex items-center gap-1.5 transition-colors ${
                       bookingStep === 1
-                        ? 'bg-black text-white'
-                        : 'bg-gray-400 text-white'
+                        ? 'text-gray-900 font-semibold'
+                        : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
-                    1
-                  </span>
-                  <span>Date &amp; Time</span>
-                </button>
+                    <span
+                      className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                        bookingStep === 1
+                          ? 'bg-black text-white'
+                          : 'bg-gray-400 text-white'
+                      }`}
+                    >
+                      1
+                    </span>
+                    <span>Date &amp; Time</span>
+                  </button>
 
-                <span className="text-gray-400 text-xs">&gt;</span>
+                  <span className="text-gray-400 text-xs">&gt;</span>
 
-                <div
-                  className={`flex items-center gap-1.5 ${
-                    bookingStep === 2
-                      ? 'text-gray-900 font-semibold'
-                      : 'text-gray-400'
-                  }`}
-                >
-                  <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                  <div
+                    className={`flex items-center gap-1.5 ${
                       bookingStep === 2
-                        ? 'bg-black text-white'
-                        : 'bg-gray-300 text-white'
+                        ? 'text-gray-900 font-semibold'
+                        : 'text-gray-400'
                     }`}
                   >
-                    2
-                  </span>
-                  <span>Ticket</span>
-                </div>
+                    <span
+                      className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                        bookingStep === 2
+                          ? 'bg-black text-white'
+                          : 'bg-gray-300 text-white'
+                      }`}
+                    >
+                      2
+                    </span>
+                    <span>Ticket</span>
+                  </div>
 
-                <span className="text-gray-400 text-xs">&gt;</span>
+                  <span className="text-gray-400 text-xs">&gt;</span>
 
-                <div className="flex items-center gap-1.5 text-gray-400">
-                  <span className="w-4 h-4 rounded-full bg-gray-300 text-white flex items-center justify-center text-[10px] font-bold">
-                    3
-                  </span>
-                  <span>Review &amp; Proceed to Pay</span>
+                  <div className="flex items-center gap-1.5 text-gray-400">
+                    <span className="w-4 h-4 rounded-full bg-gray-300 text-white flex items-center justify-center text-[10px] font-bold">
+                      3
+                    </span>
+                    <span>Review &amp; Proceed to Pay</span>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Venue & Scheduled Info */}
               <div className="text-[11px] sm:text-xs text-gray-600 font-medium text-center">
                 <span>{eventData.venue_name}{eventData.city ? `: ${eventData.city}` : ''}</span>
-                {bookingStep === 2 && selectedBookingDate && (
+                {!isDiningEvent && bookingStep === 2 && selectedBookingDate && (
                   <span className="block text-gray-800 font-semibold mt-0.5">
                     {format(selectedBookingDate, 'EEE dd MMM')} | {selectedTime}
                   </span>
@@ -1237,7 +1318,127 @@ export default function BookingPage() {
 
           {/* Main Content Area */}
           <main className="flex-1 py-8 px-4 pb-32">
-            {bookingStep === 1 ? (
+            {isDiningEvent ? (
+              <div className="max-w-xl mx-auto space-y-5">
+                <div className="bg-white border border-vybhz-line rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                  <h2 className="text-xl font-extrabold text-vybhz-ink">
+                    Reserve a Table
+                  </h2>
+
+                  {eventData.ticket_categories && eventData.ticket_categories.length > 1 && (
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-wider text-vybhz-slate block">
+                        Table Option
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {eventData.ticket_categories.map((tier: any) => {
+                          const active = selectedTier?.id === tier.id;
+                          const tierPrice = Math.round((tier.price_paise || 0) / 100);
+                          return (
+                            <button
+                              key={tier.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedTierId(tier.id);
+                                const nextMax = Math.min(tier.max_per_booking || 10, 10);
+                                setTicketQuantity((q) => Math.max(1, Math.min(q || 1, nextMax)));
+                              }}
+                              className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                                active
+                                  ? 'border-vybhz-purple bg-vybhz-mist/80 text-vybhz-ink shadow-2xs'
+                                  : 'border-vybhz-line bg-white hover:border-vybhz-purple/40 text-vybhz-slate'
+                              }`}
+                            >
+                              <p className="text-xs font-bold text-vybhz-ink">{tier.name}</p>
+                              <p className="text-xs font-semibold text-vybhz-purple mt-0.5">
+                                {tierPrice === 0 ? 'Free' : `₹${tierPrice.toLocaleString('en-IN')}`}
+                              </p>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Date dropdown */}
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="dining-date-select"
+                      className="text-xs font-bold uppercase tracking-wider text-vybhz-slate block"
+                    >
+                      Date
+                    </label>
+                    <select
+                      id="dining-date-select"
+                      value={
+                        selectedBookingDate
+                          ? availableBookingDates.findIndex((d) =>
+                              isSameDay(d.date, selectedBookingDate)
+                            )
+                          : 0
+                      }
+                      onChange={(e) => {
+                        const item = availableBookingDates[Number(e.target.value)];
+                        if (item) setSelectedBookingDate(item.date);
+                      }}
+                      className="w-full rounded-xl border border-vybhz-line bg-white px-3.5 py-2.5 text-sm font-medium text-vybhz-ink focus:outline-none focus:ring-2 focus:ring-vybhz-purple/20 focus:border-vybhz-purple cursor-pointer"
+                    >
+                      {availableBookingDates.map((item, idx) => (
+                        <option key={idx} value={idx}>
+                          {formatISTDate(item.date, {
+                            weekday: 'short',
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Guests (or Quantity when tier size is unclear) dropdown */}
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="dining-guests-select"
+                      className="text-xs font-bold uppercase tracking-wider text-vybhz-slate block"
+                    >
+                      {tierGuestSize !== null ? 'Guests' : 'Quantity'}
+                    </label>
+                    <select
+                      id="dining-guests-select"
+                      value={Math.max(1, ticketQuantity)}
+                      onChange={(e) => setTicketQuantity(Number(e.target.value))}
+                      className="w-full rounded-xl border border-vybhz-line bg-white px-3.5 py-2.5 text-sm font-medium text-vybhz-ink focus:outline-none focus:ring-2 focus:ring-vybhz-purple/20 focus:border-vybhz-purple cursor-pointer"
+                    >
+                      {Array.from({ length: Math.max(1, maxAllowedTickets) }, (_, i) => i + 1).map(
+                        (qtyOption) => (
+                          <option key={qtyOption} value={qtyOption}>
+                            {tierGuestSize !== null
+                              ? `${qtyOption * tierGuestSize} Guests`
+                              : `${qtyOption} ${qtyOption === 1 ? 'Ticket' : 'Tickets'}`}
+                          </option>
+                        ),
+                      )}
+                    </select>
+                  </div>
+
+                  {/* Time buttons (real time only) */}
+                  <div className="space-y-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-vybhz-slate block">
+                      Time
+                    </span>
+                    <div className="flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        className="px-5 py-2.5 rounded-xl text-sm font-bold bg-vybhz-pink text-white shadow-sm cursor-default"
+                      >
+                        {selectedTime}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : bookingStep === 1 ? (
               /* STEP 1: Date & Time Selection (matches Screenshots 3 & 4) */
               <div className="max-w-xl mx-auto bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
                 {/* Status Legend */}
@@ -1274,7 +1475,7 @@ export default function BookingPage() {
                             onClick={() => setSelectedBookingDate(item.date)}
                             className={`py-2.5 px-1.5 rounded-md text-center text-xs transition-colors border ${
                               isSelected
-                                ? 'bg-[#6D28D9] text-white border-[#6D28D9] font-semibold shadow-sm'
+                                ? 'bg-vybhz-purple text-white border-vybhz-purple font-semibold shadow-sm'
                                 : 'bg-white text-gray-800 border-gray-300 hover:border-gray-400 font-medium'
                             }`}
                           >
@@ -1286,7 +1487,7 @@ export default function BookingPage() {
                       <button
                         type="button"
                         onClick={() => setCalendarView(true)}
-                        className="flex items-center justify-center text-xs font-semibold text-[#6D28D9] hover:underline cursor-pointer py-2.5"
+                        className="flex items-center justify-center text-xs font-semibold text-vybhz-purple hover:underline cursor-pointer py-2.5"
                       >
                         See all dates &gt;
                       </button>
@@ -1300,7 +1501,7 @@ export default function BookingPage() {
                         </p>
                         <button
                           type="button"
-                          className="bg-[#6D28D9] text-white font-semibold text-xs px-5 py-2.5 rounded-md shadow-sm"
+                          className="bg-vybhz-purple text-white font-semibold text-xs px-5 py-2.5 rounded-md shadow-sm"
                         >
                           {selectedTime}
                         </button>
@@ -1360,7 +1561,7 @@ export default function BookingPage() {
                               isPast
                                 ? 'text-gray-300 cursor-not-allowed'
                                 : isSelected
-                                ? 'bg-[#6D28D9] text-white font-bold shadow'
+                                ? 'bg-vybhz-purple text-white font-bold shadow'
                                 : matchesScheduled
                                 ? 'font-bold text-gray-900 hover:bg-gray-100'
                                 : 'text-gray-700 hover:bg-gray-100'
@@ -1379,7 +1580,7 @@ export default function BookingPage() {
                       <button
                         type="button"
                         onClick={() => setCalendarView(false)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#6D28D9] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-vybhz-purple hover:underline"
                       >
                         &lt; Show quick dates
                       </button>
@@ -1388,7 +1589,7 @@ export default function BookingPage() {
                 )}
               </div>
             ) : (
-              /* STEP 2: Ticket Selection (matches Screenshots 1 & 2) */
+              /* STEP 2: Ticket Selection for non-dining events */
               <div className="max-w-xl mx-auto">
                 <h2 className="text-base font-bold text-gray-900">
                   Select Tickets
@@ -1428,16 +1629,16 @@ export default function BookingPage() {
                                 setSelectedTierId(tier.id);
                                 setTicketQuantity(1);
                               }}
-                              className="border border-[#6D28D9] text-[#6D28D9] bg-white hover:bg-[#6D28D9]/5 text-xs font-bold px-6 py-1.5 rounded-md transition-colors"
+                              className="border border-vybhz-purple text-vybhz-purple bg-white hover:bg-vybhz-purple/5 text-xs font-bold px-6 py-1.5 rounded-md transition-colors"
                             >
                               Add
                             </button>
                           ) : (
-                            <div className="border border-[#6D28D9] rounded-md flex items-center bg-white text-[#6D28D9] overflow-hidden">
+                            <div className="border border-vybhz-purple rounded-md flex items-center bg-white text-vybhz-purple overflow-hidden">
                               <button
                                 type="button"
                                 onClick={() => setTicketQuantity((q) => Math.max(0, q - 1))}
-                                className="px-3 py-1 text-sm font-bold hover:bg-[#6D28D9]/10 text-[#6D28D9] transition"
+                                className="px-3 py-1 text-sm font-bold hover:bg-vybhz-purple/10 text-vybhz-purple transition"
                               >
                                 -
                               </button>
@@ -1450,7 +1651,7 @@ export default function BookingPage() {
                                 onClick={() =>
                                   setTicketQuantity((q) => Math.min(maxAllowedTickets, q + 1))
                                 }
-                                className="px-3 py-1 text-sm font-bold hover:bg-[#6D28D9]/10 text-[#6D28D9] transition disabled:opacity-40"
+                                className="px-3 py-1 text-sm font-bold hover:bg-vybhz-purple/10 text-vybhz-purple transition disabled:opacity-40"
                               >
                                 +
                               </button>
@@ -1461,17 +1662,19 @@ export default function BookingPage() {
                     );
                   })}
                 </div>
+              </div>
+            )}
 
-                {/* Coupon & Order Summary Breakdown */}
-                {ticketQuantity > 0 && (
-                  <div className="mt-6 border border-gray-200 rounded-xl p-4 bg-gray-50/60 mb-20">
+            {/* Coupon & Order Summary Breakdown */}
+            {(isDiningEvent || bookingStep === 2) && ticketQuantity > 0 && (
+              <div className="max-w-xl mx-auto mt-6 border border-gray-200 rounded-xl p-4 bg-gray-50/60 mb-20">
                     {/* Have a coupon code toggle */}
                     {!appliedCoupon ? (
                       <div>
                         <button
                           type="button"
                           onClick={() => setIsCouponSectionOpen(!isCouponSectionOpen)}
-                          className="flex items-center justify-between w-full text-left text-xs font-bold text-[#6D28D9] hover:underline"
+                          className="flex items-center justify-between w-full text-left text-xs font-bold text-vybhz-purple hover:underline"
                         >
                           <span className="flex items-center gap-1.5">
                             <Tag className="h-3.5 w-3.5" /> Have a coupon code?
@@ -1497,13 +1700,13 @@ export default function BookingPage() {
                                   setCouponCodeInput(e.target.value.toUpperCase());
                                   setCouponError(null);
                                 }}
-                                className="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-mono uppercase font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-[#6D28D9]"
+                                className="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-mono uppercase font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-vybhz-purple"
                               />
                               <button
                                 type="button"
                                 onClick={handleApplyCoupon}
                                 disabled={isApplyingCoupon || !couponCodeInput.trim()}
-                                className="bg-[#6D28D9] hover:bg-[#8B5CF6] disabled:bg-gray-300 text-white text-xs font-bold px-4 py-1.5 rounded-lg transition cursor-pointer"
+                                className="bg-vybhz-purple hover:bg-vybhz-pink disabled:bg-gray-300 text-white text-xs font-bold px-4 py-1.5 rounded-lg transition cursor-pointer"
                               >
                                 {isApplyingCoupon ? 'Applying...' : 'Apply'}
                               </button>
@@ -1518,7 +1721,7 @@ export default function BookingPage() {
                             {availableCoupons.length > 0 && (
                               <div className="mt-4 pt-3 border-t border-gray-200">
                                 <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                                  <Sparkles className="h-3.5 w-3.5 text-[#6D28D9]" />
+                                  <Sparkles className="h-3.5 w-3.5 text-vybhz-purple" />
                                   Available Offers ({availableCoupons.length})
                                 </p>
                                 <div className="space-y-2">
@@ -1531,7 +1734,7 @@ export default function BookingPage() {
                                         key={coupon.id}
                                         className={`border rounded-lg p-2.5 transition flex items-start justify-between gap-3 ${
                                           isEligible
-                                            ? 'bg-white border-gray-200 hover:border-[#6D28D9]'
+                                            ? 'bg-white border-gray-200 hover:border-vybhz-purple'
                                             : 'bg-gray-50/80 border-gray-200'
                                         }`}
                                       >
@@ -1540,7 +1743,7 @@ export default function BookingPage() {
                                             <span className="font-mono text-xs font-bold text-gray-900 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
                                               {coupon.code}
                                             </span>
-                                            <span className="text-xs font-bold text-[#6D28D9]">
+                                            <span className="text-xs font-bold text-vybhz-purple">
                                               {coupon.discount_label}
                                             </span>
                                           </div>
@@ -1561,7 +1764,7 @@ export default function BookingPage() {
                                           onClick={() => handleApplySpecificCoupon(coupon.code)}
                                           className={`text-xs font-bold px-3 py-1 rounded transition cursor-pointer shrink-0 ${
                                             isEligible
-                                              ? 'bg-[#6D28D9] hover:bg-[#8B5CF6] text-white shadow-xs'
+                                              ? 'bg-vybhz-purple hover:bg-vybhz-pink text-white shadow-xs'
                                               : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                           }`}
                                         >
@@ -1617,19 +1820,77 @@ export default function BookingPage() {
                         </div>
                       )}
                       <div className="flex justify-between pt-2 border-t border-gray-200 text-sm font-bold text-gray-900">
-                        <span>Amount payable</span>
+                        <span>Total Amount</span>
                         <span>₹{Math.round(finalPaise / 100).toLocaleString('en-IN')}</span>
                       </div>
                     </div>
+
+                    <div className="mt-3">
+                      <PaymentMethodSelector
+                        value={paymentMethod}
+                        onChange={setPaymentMethod}
+                        visible={finalPaise > 0}
+                      />
+                    </div>
                   </div>
                 )}
-              </div>
-            )}
           </main>
 
           {/* Sticky Bottom Action Bar */}
           <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-3.5 px-6 z-50">
-            {bookingStep === 1 ? (
+            {isDiningEvent ? (
+              <div className="max-w-xl mx-auto flex items-center justify-between w-full">
+                <div>
+                  <span className="text-[11px] font-semibold text-vybhz-purple block">
+                    {tierGuestSize !== null
+                      ? `${Math.max(1, ticketQuantity) * tierGuestSize} Guests`
+                      : `${Math.max(1, ticketQuantity)} ${Math.max(1, ticketQuantity) === 1 ? 'Ticket' : 'Tickets'}`}
+                    {appliedCoupon && (
+                      <span className="ml-1 text-emerald-600 font-bold">
+                        · {appliedCoupon.code} applied
+                      </span>
+                    )}
+                  </span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-base sm:text-lg font-bold text-gray-900">
+                      {finalPaise > 0
+                        ? `₹${Math.round(finalPaise / 100).toLocaleString('en-IN')}`
+                        : 'Free'}
+                    </span>
+                    {appliedCoupon && finalPaise > 0 && (
+                      <span className="text-xs text-gray-400 line-through">
+                        ₹{Math.round(subtotalPaise / 100).toLocaleString('en-IN')}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  disabled={isBooking}
+                  onClick={() => {
+                    if (!user) {
+                      navigate('/login', { state: { from: `/events/${id}` } });
+                      return;
+                    }
+                    setShowTerms(true);
+                  }}
+                  className="bg-gradient-to-r from-vybhz-pink to-vybhz-purple hover:opacity-95 disabled:opacity-60 text-white font-bold text-sm px-8 py-2.5 rounded-xl shadow-sm transition cursor-pointer flex items-center gap-2"
+                >
+                  {isBooking ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Processing...</span>
+                    </>
+                  ) : user ? (
+                    finalPaise > 0
+                      ? `Pay ₹${Math.round(finalPaise / 100).toLocaleString('en-IN')} →`
+                      : 'Reserve a Table →'
+                  ) : (
+                    'Login To Book'
+                  )}
+                </button>
+              </div>
+            ) : bookingStep === 1 ? (
               /* Step 1 Bottom Bar (matches Screenshots 3 & 4) */
               <div className="flex justify-center">
                 <button
@@ -1638,7 +1899,7 @@ export default function BookingPage() {
                   onClick={() => setBookingStep(2)}
                   className={`font-medium text-sm px-24 py-2.5 rounded-md transition-colors ${
                     selectedBookingDate
-                      ? 'bg-[#6D28D9] hover:bg-[#8B5CF6] text-white shadow-sm cursor-pointer'
+                      ? 'bg-vybhz-purple hover:bg-vybhz-pink text-white shadow-sm cursor-pointer'
                       : 'bg-[#C4C4C4] text-white cursor-not-allowed'
                   }`}
                 >
@@ -1689,7 +1950,7 @@ export default function BookingPage() {
                       }
                       setShowTerms(true);
                     }}
-                    className="bg-[#6D28D9] hover:bg-[#8B5CF6] disabled:bg-[#6D28D9]/70 text-white font-medium text-sm px-8 py-2.5 rounded-md shadow-sm transition-colors cursor-pointer flex items-center gap-2"
+                    className="bg-gradient-to-r from-vybhz-pink to-vybhz-purple hover:opacity-95 disabled:opacity-60 text-white font-bold text-sm px-8 py-2.5 rounded-xl shadow-sm transition cursor-pointer flex items-center gap-2"
                   >
                     {isBooking ? (
                       <>
@@ -1697,7 +1958,9 @@ export default function BookingPage() {
                         <span>Processing...</span>
                       </>
                     ) : user ? (
-                      'Proceed to Pay'
+                      finalPaise > 0
+                        ? `Pay ₹${Math.round(finalPaise / 100).toLocaleString('en-IN')} →`
+                        : 'Confirm Free Booking'
                     ) : (
                       'Login To Book'
                     )}
@@ -1726,7 +1989,7 @@ export default function BookingPage() {
       </Dialog>
       {isBooking && (
         <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-3 bg-black/70 backdrop-blur-sm text-white px-6 text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-[#7C3AED]" />
+          <Loader2 className="h-10 w-10 animate-spin text-vybhz-purple" />
           <p className="text-lg font-semibold">Initiating payment...</p>
           <p className="text-sm text-white/80">
             Connecting to secure payment gateway, please wait...

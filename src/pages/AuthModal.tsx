@@ -65,7 +65,7 @@ export const AuthModal: React.FC<ContactDetailsModalProps> = ({
       <div className="relative w-full max-w-[420px] bg-white rounded-2xl shadow-2xl overflow-hidden zoom-in-95 animate-in duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-[#F8F8FA]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-vybhz-line bg-vybhz-mist">
           <div>
             <h2 className="text-base font-bold text-slate-800">Contact Details</h2>
             <p className="text-[11px] text-slate-500">Where should we send your M-Tickets?</p>
@@ -99,7 +99,7 @@ export const AuthModal: React.FC<ContactDetailsModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full pl-10 pr-4 py-3 text-sm text-slate-800 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#6D28D9] focus:border-[#6D28D9]"
+                className="w-full pl-10 pr-4 py-3 text-sm text-slate-800 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-vybhz-purple focus:border-vybhz-purple"
                 required
                 autoFocus={!email}
               />
@@ -132,7 +132,7 @@ export const AuthModal: React.FC<ContactDetailsModalProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                 placeholder="9876543210"
-                className="w-full pl-20 pr-4 py-3 text-sm text-slate-800 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#6D28D9] focus:border-[#6D28D9]"
+                className="w-full pl-20 pr-4 py-3 text-sm text-slate-800 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-vybhz-purple focus:border-vybhz-purple"
                 required
                 autoFocus={Boolean(email && !phone)}
               />
@@ -159,7 +159,7 @@ export const AuthModal: React.FC<ContactDetailsModalProps> = ({
           {/* Action Button */}
           <button
             type="submit"
-            className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3.5 rounded-lg transition shadow-md text-sm mt-2 cursor-pointer"
+            className="w-full bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold py-3.5 rounded-lg transition shadow-md text-sm mt-2 cursor-pointer"
           >
             Continue to Payment
           </button>

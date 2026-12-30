@@ -67,9 +67,9 @@ const RatingModal: React.FC<RatingModalProps> = ({ isOpen, onClose, movieId, onS
           <div className="mb-8 px-4">
             <div className="relative w-full h-8 flex items-center">
               <div className="absolute w-full h-1 bg-gray-200 rounded-full overflow-hidden">
-                <div className="h-full bg-[#6D28D9] transition-all duration-150" style={{ width: `${(rating / 10) * 100}%` }} />
+                <div className="h-full bg-vybhz-purple transition-all duration-150" style={{ width: `${(rating / 10) * 100}%` }} />
               </div>
-              <div className="absolute top-1/2 -translate-y-1/2 text-[#6D28D9] transition-all duration-150 pointer-events-none" style={{ left: `calc(${(rating / 10) * 100}% - 12px)` }}>
+              <div className="absolute top-1/2 -translate-y-1/2 text-vybhz-purple transition-all duration-150 pointer-events-none" style={{ left: `calc(${(rating / 10) * 100}% - 12px)` }}>
                 <Star fill="currentColor" size={28} />
               </div>
               <input 
@@ -95,7 +95,7 @@ const RatingModal: React.FC<RatingModalProps> = ({ isOpen, onClose, movieId, onS
                     <button
                       key={tag} onClick={() => toggleTag(tag)}
                       className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-                        isSelected ? 'bg-red-50 border-[#6D28D9] text-[#6D28D9]' : 'bg-white border-gray-300 text-gray-600'
+                        isSelected ? 'bg-red-50 border-vybhz-purple text-vybhz-purple' : 'bg-white border-gray-300 text-gray-600'
                       }`}
                     >
                       #{tag}
@@ -119,7 +119,7 @@ const RatingModal: React.FC<RatingModalProps> = ({ isOpen, onClose, movieId, onS
             disabled={rating === 0 || isSubmitting}
             onClick={handleSubmit}
             className={`w-full py-3 rounded-lg font-semibold text-white transition-colors ${
-              rating === 0 || isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#6D28D9] hover:bg-[#8B5CF6]'
+              rating === 0 || isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-vybhz-purple hover:bg-vybhz-pink'
             }`}
           >
             {isSubmitting ? 'Submitting...' : 'Submit Rating'}

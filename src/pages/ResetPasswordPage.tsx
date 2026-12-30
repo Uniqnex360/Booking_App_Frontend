@@ -61,7 +61,7 @@ export default function ResetPasswordPage() {
 
   if (!valid) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F5F5FA]">
+      <div className="min-h-screen flex flex-col bg-vybhz-mist">
         <Header />
            <main className="flex-grow flex items-center justify-center p-6 pt-28 lg:pt-36 pb-12">
           <div className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 text-center">
@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
             <p className="text-slate-500 text-sm mb-6">
               This reset link is invalid or has expired. Request a new one.
             </p>
-            <Link to="/forgot-password" className="text-[#6D28D9] font-medium hover:underline">
+            <Link to="/forgot-password" className="text-vybhz-purple font-medium hover:underline">
               Request new link
             </Link>
           </div>
@@ -80,7 +80,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F5FA]">
+    <div className="min-h-screen flex flex-col bg-vybhz-mist">
       <Header />
            <main className="flex-grow flex items-center justify-center p-6 pt-28 lg:pt-36 pb-12">
         <form onSubmit={submit} className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 space-y-5">
@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-3 rounded-lg disabled:opacity-50"
+            className="w-full bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold py-3 rounded-lg disabled:opacity-50"
           >
             {loading ? "Updating…" : "Update password"}
           </button>

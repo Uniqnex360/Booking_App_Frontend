@@ -112,7 +112,7 @@ function RevenueDashboard({ partnerId }: { partnerId: string }) {
         </div>
         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
           <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">
-            <BarChart3 className="h-4 w-4 text-[#6D28D9]" /> Total Bookings
+            <BarChart3 className="h-4 w-4 text-vybhz-purple" /> Total Bookings
           </div>
           <p className="text-2xl font-black text-slate-900">
             {revenue.total_bookings}
@@ -131,7 +131,7 @@ function RevenueDashboard({ partnerId }: { partnerId: string }) {
       {revenue.by_event && revenue.by_event.length > 0 && (
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
           <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <CalendarDays className="h-4 w-4 text-[#6D28D9]" /> Revenue by Event
+            <CalendarDays className="h-4 w-4 text-vybhz-purple" /> Revenue by Event
           </h3>
           <div className="space-y-3">
             {revenue.by_event.map((ev: any) => (
@@ -315,7 +315,7 @@ function PartnerStatementDashboard() {
               onClick={() => setPeriod(p.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 period === p.id
-                  ? 'bg-[#6D28D9] text-white shadow-xs'
+                  ? 'bg-vybhz-purple text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -339,7 +339,7 @@ function PartnerStatementDashboard() {
       <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-            <FileText className="h-4 w-4 text-[#6D28D9]" />
+            <FileText className="h-4 w-4 text-vybhz-purple" />
             Account Statement Ledger
           </h3>
           <span className="text-xs text-slate-500">
@@ -741,7 +741,7 @@ function PartnerBankDashboard({ partner, onUpdated }: { partner: Partner; onUpda
                 type="submit"
                 size="sm"
                 disabled={saving}
-                className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white text-xs font-bold rounded-xl"
+                className="bg-vybhz-purple hover:bg-vybhz-pink text-white text-xs font-bold rounded-xl"
               >
                 {saving ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : null}
                 Save Bank Details
@@ -938,7 +938,7 @@ export default function PartnerDashboard() {
                   partner?.status === "APPROVED"
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold"
                     : partner?.status === "PENDING_APPROVAL"
-                      ? "bg-[#6D28D9]/5 text-[#6D28D9] border border-[#6D28D9]/30 font-bold"
+                      ? "bg-vybhz-purple/5 text-vybhz-purple border border-vybhz-purple/30 font-bold"
                       : "bg-slate-100 text-slate-600 border border-slate-200 font-bold"
                 }
               >
@@ -952,15 +952,15 @@ export default function PartnerDashboard() {
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500 mt-2">
               <span className="flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#6D28D9]" />{" "}
+                <MapPin className="h-3.5 w-3.5 text-vybhz-purple" />{" "}
                 {partner?.city}
               </span>
               <span className="flex items-center gap-1">
-                <Phone className="h-3.5 w-3.5 text-[#6D28D9]" />{" "}
+                <Phone className="h-3.5 w-3.5 text-vybhz-purple" />{" "}
                 {partner?.contact_phone}
               </span>
               <span className="flex items-center gap-1">
-                <Store className="h-3.5 w-3.5 text-[#6D28D9]" />{" "}
+                <Store className="h-3.5 w-3.5 text-vybhz-purple" />{" "}
                 {partner?.partner_type
                   ? (partnerTypeMeta[partner.partner_type]?.label ??
                     partner.partner_type)
@@ -990,7 +990,7 @@ export default function PartnerDashboard() {
                     onClick={() => navigate("/partner/retail/scanner")}
                     className="border-slate-300 hover:bg-slate-50 text-slate-800 font-bold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shadow-xs py-2 px-3 sm:px-4 cursor-pointer"
                   >
-                    <QrCode className="h-4 w-4 text-[#6D28D9]" /> Staff Scanner
+                    <QrCode className="h-4 w-4 text-vybhz-purple" /> Staff Scanner
                   </Button>
                 </>
               )}
@@ -1003,7 +1003,7 @@ export default function PartnerDashboard() {
                     onClick={() => navigate("/partner/coupons")}
                     className="border-slate-300 hover:bg-slate-50 text-slate-800 font-bold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shadow-xs py-2 px-3 sm:px-4 cursor-pointer"
                   >
-                    <Tag className="h-4 w-4 text-[#6D28D9]" /> Manage Coupons
+                    <Tag className="h-4 w-4 text-vybhz-purple" /> Manage Coupons
                   </Button>
                   <Button
                     onClick={() => navigate("/partner/dining/new")}
@@ -1022,11 +1022,11 @@ export default function PartnerDashboard() {
                     onClick={() => navigate("/partner/coupons")}
                     className="border-slate-300 hover:bg-slate-50 text-slate-800 font-bold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shadow-xs py-2 px-3 sm:px-4 cursor-pointer"
                   >
-                    <Tag className="h-4 w-4 text-[#6D28D9]" /> Manage Coupons
+                    <Tag className="h-4 w-4 text-vybhz-purple" /> Manage Coupons
                   </Button>
                   <Button
                     onClick={() => navigate("/partner/events/new")}
-                    className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shadow-xs py-2 px-3 sm:px-4 cursor-pointer"
+                    className="bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shadow-xs py-2 px-3 sm:px-4 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" /> Host Event
                   </Button>
@@ -1038,7 +1038,7 @@ export default function PartnerDashboard() {
 
         {partner?.status !== "APPROVED" ? (
           <div className="bg-white border border-slate-200 rounded-3xl p-10 text-center shadow-sm">
-            <Clock className="mx-auto h-10 w-10 text-[#6D28D9] mb-3" />
+            <Clock className="mx-auto h-10 w-10 text-vybhz-purple mb-3" />
             <h3 className="font-bold text-lg text-slate-900">
               Your application is under review
             </h3>
@@ -1058,7 +1058,7 @@ export default function PartnerDashboard() {
                     onClick={() => setActiveTab("ACTIVE")}
                     className={`flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       activeTab === "ACTIVE"
-                        ? "bg-[#6D28D9] text-white shadow-xs font-bold"
+                        ? "bg-vybhz-purple text-white shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                     }`}
                   >
@@ -1080,7 +1080,7 @@ export default function PartnerDashboard() {
                     onClick={() => setActiveTab("PENDING")}
                     className={`flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       activeTab === "PENDING"
-                        ? "bg-[#6D28D9] text-white shadow-xs font-bold"
+                        ? "bg-vybhz-purple text-white shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                     }`}
                   >
@@ -1102,7 +1102,7 @@ export default function PartnerDashboard() {
                     onClick={() => setActiveTab("PAST")}
                     className={`flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       activeTab === "PAST"
-                        ? "bg-[#6D28D9] text-white shadow-xs font-bold"
+                        ? "bg-vybhz-purple text-white shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                     }`}
                   >
@@ -1124,7 +1124,7 @@ export default function PartnerDashboard() {
                     onClick={() => setActiveTab("REVENUE")}
                     className={`flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       activeTab === "REVENUE"
-                        ? "bg-[#6D28D9] text-white shadow-xs font-bold"
+                        ? "bg-vybhz-purple text-white shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                     }`}
                   >
@@ -1137,7 +1137,7 @@ export default function PartnerDashboard() {
                     onClick={() => setActiveTab("STATEMENT")}
                     className={`flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       activeTab === "STATEMENT"
-                        ? "bg-[#6D28D9] text-white shadow-xs font-bold"
+                        ? "bg-vybhz-purple text-white shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                     }`}
                   >
@@ -1150,7 +1150,7 @@ export default function PartnerDashboard() {
                     onClick={() => setActiveTab("BANK")}
                     className={`flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       activeTab === "BANK"
-                        ? "bg-[#6D28D9] text-white shadow-xs font-bold"
+                        ? "bg-vybhz-purple text-white shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                     }`}
                   >
@@ -1177,7 +1177,7 @@ export default function PartnerDashboard() {
                     onClick={() => setVerticalFilter("EVENTS")}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition flex items-center gap-1 ${
                       verticalFilter === "EVENTS"
-                        ? "bg-[#6D28D9] text-white shadow-2xs"
+                        ? "bg-vybhz-purple text-white shadow-2xs"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                     }`}
                   >
@@ -1255,14 +1255,14 @@ export default function PartnerDashboard() {
                           )}
                           <div className="absolute top-3 right-3">
                             <Badge
-                              className={`border ${e.status === "PUBLISHED" && !isPast ? "bg-emerald-50 text-emerald-700 border-emerald-200" : e.status === "PENDING_APPROVAL" ? "bg-[#6D28D9]/5 text-[#6D28D9] border-[#6D28D9]/30" : "bg-slate-100 text-slate-600 border-slate-200"}`}
+                              className={`border ${e.status === "PUBLISHED" && !isPast ? "bg-emerald-50 text-emerald-700 border-emerald-200" : e.status === "PENDING_APPROVAL" ? "bg-vybhz-purple/5 text-vybhz-purple border-vybhz-purple/30" : "bg-slate-100 text-slate-600 border-slate-200"}`}
                             >
                               {isPast ? "COMPLETED" : e.status}
                             </Badge>
                           </div>
                         </div>
                         <div className="p-5">
-                          <span className="text-[10px] font-bold text-[#6D28D9] uppercase tracking-wider">
+                          <span className="text-[10px] font-bold text-vybhz-purple uppercase tracking-wider">
                             {e.category}
                           </span>
                           <h3 className="text-lg font-bold text-slate-900 mt-1 line-clamp-1">
@@ -1283,7 +1283,7 @@ export default function PartnerDashboard() {
                       </div>
                       <div className="p-5 pt-0 border-t border-slate-100 mt-4 flex items-center justify-between">
                         <div className="text-xs text-slate-500 flex items-center gap-1 font-medium">
-                          <Ticket className="h-3.5 w-3.5 text-[#6D28D9]" />{" "}
+                          <Ticket className="h-3.5 w-3.5 text-vybhz-purple" />{" "}
                           {e.ticket_categories?.length || 1} Tier(s)
                         </div>
                         <div className="flex items-center gap-1">
@@ -1363,7 +1363,7 @@ export default function PartnerDashboard() {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#6D28D9]/10 text-[#6D28D9] flex items-center justify-center font-bold shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-vybhz-purple/10 text-vybhz-purple flex items-center justify-center font-bold shrink-0">
                   <Edit3 className="w-5 h-5" />
                 </div>
                 <div>
@@ -1396,7 +1396,7 @@ export default function PartnerDashboard() {
                 {/* 1. General Event Info */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3.5 shadow-2xs">
                   <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                    <FileText className="w-3.5 h-3.5 text-[#6D28D9]" />
+                    <FileText className="w-3.5 h-3.5 text-vybhz-purple" />
                     <span>General Information</span>
                   </h4>
 
@@ -1436,7 +1436,7 @@ export default function PartnerDashboard() {
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3.5 shadow-2xs">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                     <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-[#6D28D9]" />
+                      <FileText className="w-3.5 h-3.5 text-vybhz-purple" />
                       <span>Terms &amp; Conditions (Bullet-wise)</span>
                     </h4>
                     <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
@@ -1466,7 +1466,7 @@ export default function PartnerDashboard() {
                 {/* 2. Venue & Location */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3.5 shadow-2xs">
                   <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                    <MapPin className="w-3.5 h-3.5 text-[#6D28D9]" />
+                    <MapPin className="w-3.5 h-3.5 text-vybhz-purple" />
                     <span>Venue & Geography</span>
                   </h4>
 
@@ -1522,7 +1522,7 @@ export default function PartnerDashboard() {
                 {/* 3. Event Poster & Visual Preview */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3.5 shadow-2xs">
                   <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                    <ImageIcon className="w-3.5 h-3.5 text-[#6D28D9]" />
+                    <ImageIcon className="w-3.5 h-3.5 text-vybhz-purple" />
                     <span>Event Poster & Visuals</span>
                   </h4>
 
@@ -1572,7 +1572,7 @@ export default function PartnerDashboard() {
                 {/* 4. Language & Age Classification */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3.5 shadow-2xs">
                   <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                    <Globe className="w-3.5 h-3.5 text-[#6D28D9]" />
+                    <Globe className="w-3.5 h-3.5 text-vybhz-purple" />
                     <span>Language & Audience Classification</span>
                   </h4>
 
@@ -1586,7 +1586,7 @@ export default function PartnerDashboard() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, language: e.target.value })
                         }
-                        className="w-full h-10 px-3 text-xs bg-slate-50/60 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#6D28D9] font-medium"
+                        className="w-full h-10 px-3 text-xs bg-slate-50/60 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-vybhz-purple font-medium"
                       >
                         <option value="">None / Not Specified</option>
                         <option value="english">English</option>
@@ -1608,7 +1608,7 @@ export default function PartnerDashboard() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, age_restriction: e.target.value })
                         }
-                        className="w-full h-10 px-3 text-xs bg-slate-50/60 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#6D28D9] font-medium"
+                        className="w-full h-10 px-3 text-xs bg-slate-50/60 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-vybhz-purple font-medium"
                       >
                         <option value="">All Ages (Family Friendly)</option>
                         <option value="3+">3+ Years</option>
@@ -1626,7 +1626,7 @@ export default function PartnerDashboard() {
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                     <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                      <Tag className="w-3.5 h-3.5 text-[#6D28D9]" />
+                      <Tag className="w-3.5 h-3.5 text-vybhz-purple" />
                       <span>Discovery Tags</span>
                     </h4>
                     <span className="text-[11px] text-slate-400">Click to toggle</span>
@@ -1655,8 +1655,8 @@ export default function PartnerDashboard() {
                           }}
                           className={`px-3 py-1.5 text-xs rounded-xl border transition-all cursor-pointer font-medium flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#6D28D9] text-white border-[#6D28D9] shadow-xs"
-                              : "bg-slate-50 hover:bg-white text-slate-700 border-slate-200 hover:border-[#6D28D9]"
+                              ? "bg-vybhz-purple text-white border-vybhz-purple shadow-xs"
+                              : "bg-slate-50 hover:bg-white text-slate-700 border-slate-200 hover:border-vybhz-purple"
                           }`}
                         >
                           <span>{isSelected ? "✓" : "+"}</span>
@@ -1671,7 +1671,7 @@ export default function PartnerDashboard() {
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                     <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#6D28D9]" />
+                      <Sparkles className="w-3.5 h-3.5 text-vybhz-purple" />
                       <span>Event Attributes & Highlights</span>
                     </h4>
                     <span className="text-[11px] text-slate-400">Controls filters & display badges</span>
@@ -1694,7 +1694,7 @@ export default function PartnerDashboard() {
                           key={flag.key}
                           className={`flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs transition-all select-none ${
                             checked
-                              ? "bg-[#F5F3FF] border-[#6D28D9] text-[#6D28D9] font-semibold shadow-xs"
+                              ? "bg-vybhz-mist border-vybhz-purple text-vybhz-purple font-semibold shadow-xs"
                               : "bg-slate-50/60 hover:bg-white border-slate-200 text-slate-700"
                           }`}
                         >
@@ -1707,7 +1707,7 @@ export default function PartnerDashboard() {
                                 [flag.key]: e.target.checked,
                               })
                             }
-                            className="rounded border-slate-300 text-[#6D28D9] focus:ring-[#6D28D9] h-4 w-4 shrink-0"
+                            className="rounded border-slate-300 text-vybhz-purple focus:ring-vybhz-purple h-4 w-4 shrink-0"
                           />
                           <span className="truncate">{flag.label}</span>
                         </label>
@@ -1734,7 +1734,7 @@ export default function PartnerDashboard() {
                   <Button
                     type="submit"
                     disabled={savingEdit}
-                    className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold rounded-xl h-10 px-5 text-xs gap-1.5 shadow-sm shadow-[#6D28D9]/20 cursor-pointer"
+                    className="bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold rounded-xl h-10 px-5 text-xs gap-1.5 shadow-sm shadow-vybhz-purple/20 cursor-pointer"
                   >
                     {savingEdit && <Loader2 className="h-4 w-4 animate-spin" />}
                     <span>Save Changes</span>

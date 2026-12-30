@@ -403,7 +403,7 @@ export default function SupportPage() {
           </div>
 
           {/* Red/Wine Solutions Ribbon Bar (Matches crimson red/wine) */}
-          <nav className="bg-[#6D28D9] px-6 py-2.5 flex items-center shadow-sm">
+          <nav className="bg-vybhz-purple px-6 py-2.5 flex items-center shadow-sm">
             <span className="text-white text-sm font-semibold tracking-wide">
               Solutions
             </span>
@@ -427,7 +427,7 @@ export default function SupportPage() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Enter your search term here..."
-                    className="flex-1 border border-[#cccccc] rounded-l px-4 py-2.5 text-sm text-[#333333] placeholder:text-[#999999] focus:outline-none focus:border-[#6D28D9]"
+                    className="flex-1 border border-[#cccccc] rounded-l px-4 py-2.5 text-sm text-[#333333] placeholder:text-[#999999] focus:outline-none focus:border-vybhz-purple"
                   />
                   <button
                     type="submit"
@@ -470,7 +470,7 @@ export default function SupportPage() {
                     <div
                       key={res.id}
                       onClick={() => setActiveArticle(res)}
-                      className="cursor-pointer p-2.5 bg-white rounded border border-gray-200 hover:border-[#6D28D9] transition flex items-center justify-between"
+                      className="cursor-pointer p-2.5 bg-white rounded border border-gray-200 hover:border-vybhz-purple transition flex items-center justify-between"
                     >
                       <span className="text-xs font-semibold text-[#049cdb] hover:underline">
                         {res.title}
@@ -491,7 +491,7 @@ export default function SupportPage() {
                 Knowledge base
               </h2>
               {/* Wine underline */}
-              <div className="w-full h-[2px] bg-[#6D28D9] mt-2 mb-4" />
+              <div className="w-full h-[2px] bg-vybhz-purple mt-2 mb-4" />
 
               <h3 className="text-base font-bold text-[#333333] mb-5">
                 Recommended Topics
@@ -543,11 +543,11 @@ export default function SupportPage() {
                 Do you know?
               </h2>
               {/* Wine underline */}
-              <div className="w-full h-[2px] bg-[#6D28D9] mt-2 mb-4" />
+              <div className="w-full h-[2px] bg-vybhz-purple mt-2 mb-4" />
 
               <ul className="space-y-4 text-xs text-[#333333] leading-relaxed">
                 <li className="flex items-start gap-2">
-                  <span className="text-[#6D28D9] font-bold text-sm shrink-0">&bull;</span>
+                  <span className="text-vybhz-purple font-bold text-sm shrink-0">&bull;</span>
                   <span>
                     Most of your booking &amp; refund related queries can be answered by logging into your{' '}
                     <strong className="text-[#222222]">Profile &gt; Purchase History</strong>. Please register and login before the purchase to avoid many booking related issues.
@@ -555,7 +555,7 @@ export default function SupportPage() {
                 </li>
 
                 <li className="flex items-start gap-2">
-                  <span className="text-[#6D28D9] font-bold text-sm shrink-0">&bull;</span>
+                  <span className="text-vybhz-purple font-bold text-sm shrink-0">&bull;</span>
                   <span>
                     In case money is deducted and booking failed, please be rest assured that you will receive the refund in{' '}
                     <strong className="text-[#222222]">max 5-7 working days</strong>. You can check Refund status in the{' '}
@@ -564,7 +564,7 @@ export default function SupportPage() {
                 </li>
 
                 <li className="flex items-start gap-2">
-                  <span className="text-[#6D28D9] font-bold text-sm shrink-0">&bull;</span>
+                  <span className="text-vybhz-purple font-bold text-sm shrink-0">&bull;</span>
                   <span>
                     Opt refund to <strong className="text-[#222222]">&quot;Vybhz Cash&quot;</strong> to get{' '}
                     <strong className="text-[#222222]">Instant credit</strong> for future purchases.{' '}
@@ -575,7 +575,7 @@ export default function SupportPage() {
                 </li>
 
                 <li className="flex items-start gap-2">
-                  <span className="text-[#6D28D9] font-bold text-sm shrink-0">&bull;</span>
+                  <span className="text-vybhz-purple font-bold text-sm shrink-0">&bull;</span>
                   <span>
                     Ticket cancellation is available for most of the cinemas. However, there are certain exceptions such as offer/loyalty points applied, cut-off time exceeded, monthly cancellation limit (3 times) exhausted, etc. which can prevent you from going ahead with the cancellation. Please note that there is no ticket cancellation applicable for Live Entertainment.
                   </span>
@@ -592,7 +592,7 @@ export default function SupportPage() {
           {activeArticle && (
             <>
               <DialogHeader className="border-b border-gray-100 pb-3 text-left">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#6D28D9] uppercase tracking-wider mb-1">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-vybhz-purple uppercase tracking-wider mb-1">
                   <span>Solution Article</span>
                 </div>
                 <DialogTitle className="text-lg font-bold text-[#333333] leading-snug">
@@ -658,7 +658,7 @@ export default function SupportPage() {
                 value={ticketData.name}
                 onChange={(e) => setTicketData({ ...ticketData, name: e.target.value })}
                 placeholder="Your name"
-                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-[#6D28D9]"
+                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-vybhz-purple"
               />
             </div>
 
@@ -670,7 +670,7 @@ export default function SupportPage() {
                 value={ticketData.email}
                 onChange={(e) => setTicketData({ ...ticketData, email: e.target.value })}
                 placeholder="name@example.com"
-                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-[#6D28D9]"
+                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-vybhz-purple"
               />
             </div>
 
@@ -681,7 +681,7 @@ export default function SupportPage() {
                 value={ticketData.phone}
                 onChange={(e) => setTicketData({ ...ticketData, phone: e.target.value })}
                 placeholder="+91 9876543210"
-                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-[#6D28D9]"
+                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-vybhz-purple"
               />
             </div>
 
@@ -690,7 +690,7 @@ export default function SupportPage() {
               <select
                 value={ticketData.category}
                 onChange={(e) => setTicketData({ ...ticketData, category: e.target.value })}
-                className="w-full p-2 rounded border border-gray-300 text-xs bg-white focus:outline-none focus:border-[#6D28D9]"
+                className="w-full p-2 rounded border border-gray-300 text-xs bg-white focus:outline-none focus:border-vybhz-purple"
               >
                 <option value="Booking & Cancellation">Booking &amp; Cancellation</option>
                 <option value="Payment & Refund">Payment &amp; Refund</option>
@@ -707,14 +707,14 @@ export default function SupportPage() {
                 value={ticketData.description}
                 onChange={(e) => setTicketData({ ...ticketData, description: e.target.value })}
                 placeholder="Please explain your issue in detail..."
-                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-[#6D28D9]"
+                className="w-full p-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-vybhz-purple"
               />
             </div>
 
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold py-2 rounded text-xs transition uppercase tracking-wider"
+              className="w-full bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold py-2 rounded text-xs transition uppercase tracking-wider"
             >
               {isSubmitting ? (
                 <>

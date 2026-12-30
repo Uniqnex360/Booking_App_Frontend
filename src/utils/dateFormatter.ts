@@ -38,3 +38,62 @@ export function isUpcoming(date: string | Date): boolean {
   const d = typeof date === 'string' ? new Date(date) : date;
   return d.getTime() >= new Date().getTime();
 }
+
+const IST_TZ = 'Asia/Kolkata';
+
+function toValidDate(input: string | Date | null | undefined): Date | null {
+  if (!input) return null;
+  const d = typeof input === 'string' ? new Date(input) : input;
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+export function formatISTDate(
+  input: string | Date | null | undefined,
+  options: Intl.DateTimeFormatOptions = {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  },
+): string {
+  const d = toValidDate(input);
+  if (!d) return '';
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: IST_TZ,
+    ...options,
+  }).format(d);
+}
+
+export function formatISTTime(input: string | Date | null | undefined): string {
+  const d = toValidDate(input);
+  if (!d) return '';
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: IST_TZ,
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  })
+    .format(d)
+    .replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase());
+}
+
+export function formatISTDateTime(
+  input: string | Date | null | undefined,
+  options: Intl.DateTimeFormatOptions = {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  },
+): string {
+  const d = toValidDate(input);
+  if (!d) return '';
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: IST_TZ,
+    ...options,
+  })
+    .format(d)
+    .replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase());
+}

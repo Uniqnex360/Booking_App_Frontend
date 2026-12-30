@@ -262,7 +262,7 @@ export default function TheatreVenuesPage() {
 
       {loading ? (
         <div className="py-24 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9]" />
+          <Loader2 className="w-8 h-8 animate-spin text-vybhz-purple" />
         </div>
       ) : venues.length === 0 ? (
         <div className="py-20 bg-white rounded-2xl border border-slate-200 text-center text-sm text-slate-400">
@@ -334,7 +334,7 @@ export default function TheatreVenuesPage() {
 
                     <div className="flex items-center justify-between text-slate-600">
                       <span>Commercial Terms:</span>
-                      <span className="font-semibold text-[#6D28D9]">
+                      <span className="font-semibold text-vybhz-purple">
                         {v.rate_type === "PERCENTAGE" ? `${v.rate_value}%` : `₹${v.rate_value}/ticket`} ({v.commission_model})
                       </span>
                     </div>
@@ -344,7 +344,7 @@ export default function TheatreVenuesPage() {
                 <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
                   <Link
                     to={`/theatre/showtimes?venue_id=${v.id}`}
-                    className="text-xs font-semibold text-[#6D28D9] hover:underline flex items-center gap-1"
+                    className="text-xs font-semibold text-vybhz-purple hover:underline flex items-center gap-1"
                   >
                     View Showtimes <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

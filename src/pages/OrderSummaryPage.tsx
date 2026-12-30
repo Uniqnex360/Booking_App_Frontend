@@ -117,19 +117,19 @@ export default function OrderSummaryPage() {
   if (!b) return <LoadingPage showFooter={false} />;
 
   return (
-    <div className="min-h-screen bg-[#F5F5FA]">
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-10 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3">
+    <div className="min-h-screen bg-vybhz-bg text-vybhz-ink font-sans">
+      <div className="bg-white border-b border-vybhz-line sticky top-0 z-10 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3">
         <div className="max-w-[900px] mx-auto px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => navigate(`/bookings/${bookingId}/food`)}
-              className="p-1 hover:bg-gray-100 rounded-full cursor-pointer"
+              className="p-1.5 hover:bg-vybhz-bg rounded-full cursor-pointer transition"
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronLeft className="h-5 w-5 text-vybhz-ink" />
             </button>
             <div className="min-w-0">
-              <p className="text-sm font-bold truncate">{b.movie_title || b.title}</p>
-              <p className="text-[11px] text-gray-500 truncate">
+              <p className="text-sm font-bold text-vybhz-ink truncate">{b.movie_title || b.title}</p>
+              <p className="text-[11px] text-vybhz-slate truncate">
                 {b.cinema_name || b.venue_name || b.screen_name || "Cinema"} |{" "}
                 {new Date(b.starts_at).toLocaleString("en-IN")}
               </p>
@@ -138,17 +138,17 @@ export default function OrderSummaryPage() {
         </div>
       </div>
 
-      <div className="max-w-[900px] mx-auto px-4 py-4 grid gap-4 md:grid-cols-[1fr_340px]">
+      <div className="max-w-[900px] mx-auto px-4 py-6 grid gap-5 md:grid-cols-[1fr_360px]">
         {/* left: contact */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4 space-y-3 h-fit">
-          <h2 className="text-sm font-bold">Your details</h2>
+        <div className="bg-white rounded-2xl border border-vybhz-line p-5 space-y-3.5 h-fit shadow-2xs">
+          <h2 className="text-base font-bold text-vybhz-ink">Your Details</h2>
           <div>
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value.trim())}
               placeholder="Email"
               type="email"
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-[#6D28D9]"
+              className="w-full border border-vybhz-line rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-vybhz-purple focus:ring-2 focus:ring-vybhz-purple/15"
             />
             {email.length > 0 && !/^\S+@\S+\.\S+$/.test(email) && (
               <p className="text-[11px] text-rose-500 mt-1 font-medium flex items-center gap-1">
@@ -159,7 +159,7 @@ export default function OrderSummaryPage() {
           </div>
           <div>
             <div className="relative flex items-center">
-              <span className="absolute left-3 text-xs font-bold text-gray-500 border-r border-gray-200 pr-2">
+              <span className="absolute left-3.5 text-xs font-bold text-vybhz-slate border-r border-vybhz-line pr-2">
                 +91
               </span>
               <input
@@ -170,7 +170,7 @@ export default function OrderSummaryPage() {
                 placeholder="10-digit mobile number"
                 inputMode="tel"
                 maxLength={10}
-                className="w-full pl-14 pr-3 py-2 text-sm border border-gray-300 rounded outline-none focus:border-[#6D28D9]"
+                className="w-full pl-14 pr-3.5 py-2.5 text-sm border border-vybhz-line rounded-xl outline-none focus:border-vybhz-purple focus:ring-2 focus:ring-vybhz-purple/15"
               />
             </div>
             {phone.length > 0 && !isValidIndianMobile(phone) && (
@@ -182,30 +182,30 @@ export default function OrderSummaryPage() {
               </p>
             )}
           </div>
-          <p className="text-[11px] text-gray-500">
+          <p className="text-[11px] text-vybhz-slate">
             Your e-ticket will be sent to these details.
           </p>
         </div>
 
         {/* right: summary */}
-        <div className="bg-white rounded-lg border border-gray-200 h-fit">
-          <div className="px-4 py-3 border-b border-gray-100 text-sm font-bold">
+        <div className="bg-white rounded-2xl border border-vybhz-line h-fit shadow-2xs overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-vybhz-line text-base font-bold text-vybhz-ink">
             Order Summary
           </div>
-          <div className="px-4 py-3 space-y-2 text-xs">
+          <div className="px-5 py-4 space-y-2.5 text-xs">
             <div className="flex justify-between gap-3">
-              <span className="text-gray-600">
+              <span className="text-vybhz-slate">
                 Tickets ({(b.seat_codes || []).join(", ")})
               </span>
-              <span className="font-semibold">{formatRupees(b.ticket_paise)}</span>
+              <span className="font-semibold text-vybhz-ink">{formatRupees(b.ticket_paise)}</span>
             </div>
 
             {(b.fnb_lines || []).map((l: any) => (
               <div key={l.item_id} className="flex justify-between gap-3">
-                <span className="text-gray-600">
+                <span className="text-vybhz-slate">
                   {l.name} × {l.quantity}
                 </span>
-                <span className="font-semibold">
+                <span className="font-semibold text-vybhz-ink">
                   {formatRupees(l.unit_price_paise * l.quantity)}
                 </span>
               </div>
@@ -217,12 +217,12 @@ export default function OrderSummaryPage() {
               const cgst = Math.round(gst / 2);
               const sgst = gst - cgst;
               return (
-                <div className="space-y-1 pt-1 border-t border-gray-100">
-                  <div className="flex justify-between text-gray-700">
+                <div className="space-y-1 pt-2 border-t border-vybhz-line">
+                  <div className="flex justify-between text-vybhz-ink">
                     <span>Convenience Fees</span>
                     <span className="font-semibold">{formatRupees(b.convenience_fee_paise)}</span>
                   </div>
-                  <div className="pl-2.5 space-y-0.5 text-[11px] text-gray-500">
+                  <div className="pl-2.5 space-y-0.5 text-[11px] text-vybhz-slate">
                     <div className="flex justify-between">
                       <span>• Base Handling Fee</span>
                       <span>{formatRupees(baseFee)}</span>
@@ -236,27 +236,27 @@ export default function OrderSummaryPage() {
               );
             })()}
 
-            <div className="border-t border-dashed border-gray-200 pt-3 flex justify-between text-sm">
-              <span className="font-bold">Amount payable</span>
-              <span className="font-bold">{formatRupees(b.total_paise)}</span>
+            <div className="border-t border-dashed border-vybhz-line pt-3 flex justify-between text-sm">
+              <span className="font-bold text-vybhz-ink">Total Amount</span>
+              <span className="font-extrabold text-vybhz-ink">{formatRupees(b.total_paise)}</span>
             </div>
           </div>
 
-          <div className="p-4 pt-0 space-y-2">
-            <p className="text-[10px] text-gray-500">
+          <div className="p-5 pt-0 space-y-2.5">
+            <p className="text-[10px] text-vybhz-slate">
               By proceeding, I express my consent to complete this transaction.
             </p>
             <button
               onClick={pay}
               disabled={paying}
-              className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-60 text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-vybhz-purple hover:bg-vybhz-pink disabled:opacity-60 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-vybhz-purple/20 transition"
             >
               {paying ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" /> Processing...
                 </>
               ) : (
-                <>Proceed to pay {formatRupees(b.total_paise)}</>
+                <>Pay {formatRupees(b.total_paise)}</>
               )}
             </button>
           </div>

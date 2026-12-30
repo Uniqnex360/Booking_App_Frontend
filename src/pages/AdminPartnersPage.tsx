@@ -72,7 +72,7 @@ import { AdminPartnerDetailModal } from './admin/AdminPartnerDetailModal';
 
 const statusBadge: Record<PartnerStatus, string> = {
   PENDING_APPROVAL:
-    'bg-[#6D28D9]/10 text-[#6D28D9] border-[#6D28D9]/30',
+    'bg-vybhz-purple/10 text-vybhz-purple border-vybhz-purple/30',
   APPROVED: 'bg-emerald-100 text-emerald-700 border-emerald-200',
   REJECTED: 'bg-red-100 text-red-700 border-red-200',
   SUSPENDED: 'bg-red-100 text-red-700 border-red-200',
@@ -184,9 +184,9 @@ export default function AdminPartnersPage() {
         <div className="flex border-b border-slate-200/60 gap-4 mb-6 pt-2">
           <button
             onClick={() => {}}
-            className="pb-3 text-sm font-semibold border-b-2 border-wine-700 text-slate-900 flex items-center gap-2"
+            className="pb-3 text-sm font-semibold border-b-2 border-vybhz-purple text-slate-900 flex items-center gap-2"
           >
-            <Users className="h-4 w-4 text-[#6D28D9]" />
+            <Users className="h-4 w-4 text-vybhz-purple" />
             Partner Verification
           </button>
           <a
@@ -199,8 +199,8 @@ export default function AdminPartnersPage() {
         </div>
         {/* Header */}
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#6D28D9]/5">
-            <Users className="h-6 w-6 text-[#6D28D9]" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-vybhz-purple/5">
+            <Users className="h-6 w-6 text-vybhz-purple" />
           </div>
           <div>
             <h1 className="font-serif text-3xl font-semibold text-slate-900">
@@ -231,7 +231,7 @@ export default function AdminPartnersPage() {
                 }}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   isSelected
-                    ? 'bg-[#6D28D9] text-white shadow-xs'
+                    ? 'bg-vybhz-purple text-white shadow-xs'
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
@@ -320,8 +320,8 @@ export default function AdminPartnersPage() {
             </div>
           ) : partners.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#6D28D9]/5">
-                <Users className="h-6 w-6 text-[#6D28D9]" />
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-vybhz-purple/5">
+                <Users className="h-6 w-6 text-vybhz-purple" />
               </div>
               <p className="font-serif text-lg font-semibold text-slate-900">
                 No partners found
@@ -369,8 +369,8 @@ export default function AdminPartnersPage() {
                       >
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-[#6D28D9]/5">
-                              <TypeIcon className="h-4 w-4 text-[#6D28D9]" />
+                            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-vybhz-purple/5">
+                              <TypeIcon className="h-4 w-4 text-vybhz-purple" />
                             </div>
                             <div>
                               <p className="text-sm font-semibold text-slate-900">
@@ -639,7 +639,7 @@ export default function AdminPartnersPage() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <DialogTitle className="font-serif text-xl font-semibold text-slate-900 flex items-center gap-2">
-                  <FileCheck className="h-5 w-5 text-[#6D28D9]" />
+                  <FileCheck className="h-5 w-5 text-vybhz-purple" />
                   KYC & Tax Compliance Verification
                 </DialogTitle>
                 <DialogDescription className="text-xs text-slate-500 mt-1">
@@ -690,7 +690,7 @@ export default function AdminPartnersPage() {
                   onClick={() => setActiveDocTab('gst')}
                   className={`pb-2.5 text-xs font-semibold border-b-2 transition-all flex items-center gap-1.5 ${
                     activeDocTab === 'gst'
-                      ? 'border-[#6D28D9] text-[#6D28D9]'
+                      ? 'border-vybhz-purple text-vybhz-purple'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
@@ -707,7 +707,7 @@ export default function AdminPartnersPage() {
                   onClick={() => setActiveDocTab('pan')}
                   className={`pb-2.5 text-xs font-semibold border-b-2 transition-all flex items-center gap-1.5 ${
                     activeDocTab === 'pan'
-                      ? 'border-[#6D28D9] text-[#6D28D9]'
+                      ? 'border-vybhz-purple text-vybhz-purple'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >

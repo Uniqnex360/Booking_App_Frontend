@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getAdminEventById, updateAdminEventStatus, updateAdminEventTerms } from '@/api/admin.api';
 import { STANDARD_EVENT_TERMS, normalizeTermsToBullets } from '@/lib/eventTerms';
+import { formatISTDate, formatISTTime } from '@/utils/dateFormatter';
 import type { EventItem } from '@/types/event.types';
 import {
   ArrowLeft,
@@ -344,11 +345,11 @@ export default function AdminEventDetailPage() {
                     Date & Schedule
                   </span>
                   <p className="font-semibold text-gray-900 text-xs">
-                    {event.starts_at ? format(parseISO(event.starts_at), 'dd MMM yyyy') : 'TBD'}
+                    {event.starts_at ? formatISTDate(event.starts_at, { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD'}
                   </p>
                   <p className="text-[11px] text-gray-500">
-                    {event.starts_at ? format(parseISO(event.starts_at), 'hh:mm a') : ''}
-                    {event.ends_at ? ` – ${format(parseISO(event.ends_at), 'hh:mm a')}` : ''}
+                    {event.starts_at ? formatISTTime(event.starts_at) : ''}
+                    {event.ends_at ? ` – ${formatISTTime(event.ends_at)}` : ''}
                   </p>
                 </div>
 

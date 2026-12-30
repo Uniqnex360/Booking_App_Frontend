@@ -7,67 +7,94 @@
 
 @layer base {
   :root {
+    --brand-purple: #6A00D7;
+    --brand-pink: #E4007F;
+    --brand-blue: #00B6FF;
+    --brand-teal: #00D4A6;
+    --brand-orange: #FF8A00;
+    --brand-yellow: #FFC400;
+    --brand-pink-badge: #FF2DAA;
+    --brand-text-primary: #0F172A;
+    --brand-text-secondary: #475569;
+    --brand-border: #E2E8F0;
+    --brand-section-bg: #F8F9FF;
+    --brand-surface: #FFFFFF;
+
+    --primary-wine: #6A00D7;
+    --primary-wine-hover: #E4007F;
+    --primary-wine-light: #F8F9FF;
+    --primary-wine-muted: #7C3AED;
+    --surface: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+
+    --background: 231 100% 99%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 270 100% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 231 100% 97%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 231 100% 98%;
+    --muted-foreground: 215 19% 35%;
+
+    --accent: 327 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 166 100% 42%;
+    --success-foreground: 222 47% 11%;
+
+    --warning: 46 100% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 270 100% 42%;
+
+    --chart-1: 270 100% 42%;
+    --chart-2: 327 100% 45%;
+    --chart-3: 166 100% 42%;
+    --chart-4: 32 100% 50%;
+    --chart-5: 197 100% 50%;
+
+    --radius: 0.625rem;
+
+    --wine-50: 231 100% 99%;
+    --wine-100: 270 100% 96%;
+    --wine-200: 270 95% 91%;
+    --wine-300: 270 90% 82%;
+    --wine-400: 270 88% 68%;
+    --wine-500: 270 92% 55%;
+    --wine-600: 270 100% 42%;
+    --wine-700: 270 100% 36%;
+    --wine-800: 275 100% 30%;
+    --wine-900: 280 100% 24%;
+    --wine-950: 285 100% 16%;
+  }
+
+  /* Pin previous shared tokens inside Header.tsx only so Phase 1 does not alter it */
+  .vybhz-app-header {
     --primary-wine: #6D28D9;
     --primary-wine-hover: #8B5CF6;
     --primary-wine-light: #F5F3FF;
     --primary-wine-muted: #7C3AED;
-    --surface: #FFFFFF;
-    --text-primary: #222222;
-    --text-secondary: #666666;
-
-    --background: 40 30% 98%;
-    --foreground: 30 15% 12%;
-
-    --card: 40 30% 99%;
-    --card-foreground: 30 15% 12%;
-
-    --popover: 40 30% 99%;
-    --popover-foreground: 30 15% 12%;
-
-    --primary: 263 70% 50%;
-    --primary-foreground: 40 30% 98%;
-
-    --secondary: 30 20% 94%;
-    --secondary-foreground: 30 15% 20%;
-
-    --muted: 30 15% 93%;
-    --muted-foreground: 30 10% 42%;
-
-    --accent: 262 83% 58%;
-    --accent-foreground: 40 30% 98%;
-
-    --destructive: 0 72% 50%;
-    --destructive-foreground: 40 30% 98%;
-
-    --success: 142 50% 35%;
-    --success-foreground: 40 30% 98%;
-
-    --warning: 38 80% 50%;
-    --warning-foreground: 30 15% 12%;
-
     --border: 30 15% 88%;
     --input: 30 15% 86%;
+    --foreground: 30 15% 12%;
+    --background: 40 30% 98%;
+    --primary: 263 70% 50%;
     --ring: 263 70% 50%;
-
-    --chart-1: 262 83% 58%;
-    --chart-2: 30 40% 55%;
-    --chart-3: 142 30% 40%;
-    --chart-4: 38 70% 60%;
-    --chart-5: 280 30% 50%;
-
-    --radius: 0.625rem;
-
-    --wine-50: 250 100% 98%;
-    --wine-100: 251 91% 95%;
-    --wine-200: 251 95% 92%;
-    --wine-300: 252 95% 85%;
-    --wine-400: 255 92% 76%;
-    --wine-500: 258 90% 66%;
-    --wine-600: 262 83% 58%;
-    --wine-700: 263 70% 50%;
-    --wine-800: 263 69% 42%;
-    --wine-900: 264 67% 35%;
-    --wine-950: 261 73% 23%;
   }
 
   .dark {

@@ -1,14 +1,14 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { format, parseISO, isToday, isTomorrow } from 'date-fns';
-import { ChevronDown, ImageOff, X, SlidersHorizontal, RotateCcw, Search, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ImageOff, X, SlidersHorizontal, RotateCcw, MapPin } from 'lucide-react';
 
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { CitySelectionModal } from '@/components/common/CitySelectionModal';
 import { getEvents, getActiveEventCategories } from '@/api/event.api';
+import { formatISTDate } from '@/utils/dateFormatter';
 import type { EventItem, EventCategoryRecord } from '@/types/event.types';
 import { WINE_COLOR, WINE_HOVER } from '@/constants/theme';
 
@@ -34,25 +34,20 @@ const LANGUAGE_OPTIONS = [
   { value: 'multi', label: 'Multi Language' },
 ];
 
-const TAG_OPTIONS = [
-  { value: 'outdoor', label: 'Outdoor' },
-  { value: 'fast_filling', label: 'Fast Filling' },
-  { value: 'must_attend', label: 'Must Attend' },
-  { value: 'unmissable', label: 'Unmissable' },
-  { value: 'kids_allowed', label: 'Kids Allowed' },
-  { value: 'masterclass', label: 'Masterclass' },
-  { value: 'new_year_party', label: 'New Year Party' },
-];
-
-const FLAG_OPTIONS = [
-  { value: 'is_online', label: 'Online' },
-  { value: 'is_outdoor', label: 'Outdoor' },
-  { value: 'is_fast_filling', label: 'Fast Filling' },
-  { value: 'is_must_attend', label: 'Must Attend' },
-  { value: 'is_unmissable', label: 'Unmissable' },
-  { value: 'is_kids_allowed', label: 'Kids Allowed' },
-  { value: 'is_masterclass', label: 'Masterclass' },
-  { value: 'is_new_year_party', label: 'New Year Party' },
+const MORE_FILTER_OPTIONS: Array<{
+  value: string;
+  label: string;
+  tag?: string;
+  flag?: string;
+}> = [
+  { value: 'is_online', label: 'Online', flag: 'is_online' },
+  { value: 'outdoor', label: 'Outdoor', tag: 'outdoor', flag: 'is_outdoor' },
+  { value: 'fast_filling', label: 'Fast Filling', tag: 'fast_filling', flag: 'is_fast_filling' },
+  { value: 'must_attend', label: 'Must Attend', tag: 'must_attend', flag: 'is_must_attend' },
+  { value: 'unmissable', label: 'Unmissable', tag: 'unmissable', flag: 'is_unmissable' },
+  { value: 'kids_allowed', label: 'Kids Allowed', tag: 'kids_allowed', flag: 'is_kids_allowed' },
+  { value: 'masterclass', label: 'Masterclass', tag: 'masterclass', flag: 'is_masterclass' },
+  { value: 'new_year_party', label: 'New Year Party', tag: 'new_year_party', flag: 'is_new_year_party' },
 ];
 
 const DATE_OPTIONS = [
@@ -105,7 +100,7 @@ function FilterAccordion({
       >
         <span className="flex items-center gap-2">
           <ChevronDown
-            className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
+            className={`h-4 w-4 text-vybhz-purple transition-transform duration-200 ${
               isOpen ? "rotate-0" : "-rotate-90"
             }`}
           />
@@ -113,7 +108,7 @@ function FilterAccordion({
         </span>
         <div className="flex items-center gap-2">
           {activeCount !== undefined && activeCount > 0 && (
-            <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold text-vybhz-purple bg-vybhz-purple/10 px-2 py-0.5 rounded-full">
               {activeCount}
             </span>
           )}
@@ -123,7 +118,7 @@ function FilterAccordion({
                 e.stopPropagation();
                 onClear();
               }}
-              className="text-xs text-gray-400 hover:text-[#6D28D9] transition-colors font-normal cursor-pointer"
+              className="text-xs text-gray-400 hover:text-vybhz-purple transition-colors font-normal cursor-pointer"
             >
               Clear
             </span>
@@ -161,8 +156,8 @@ function FilterButton({
       onClick={onClick}
       className={`px-3 py-1.5 rounded-sm text-xs font-normal transition-colors border cursor-pointer ${
         isActive
-          ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-2xs'
-          : 'bg-white text-[#6D28D9] border-gray-200 hover:border-[#6D28D9]/50 hover:bg-[#6D28D9]/5'
+          ? 'bg-vybhz-purple text-white border-vybhz-purple shadow-2xs'
+          : 'bg-white text-vybhz-purple border-gray-200 hover:border-vybhz-purple/50 hover:bg-vybhz-purple/5'
       }`}
     >
       {label}
@@ -175,15 +170,52 @@ export default function EventsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
 
   const activeCategory = searchParams.get('cat') || 'all';
   const activeCity = searchParams.get('city') || 'Kochi';
   const activeDate = searchParams.get('date') || '';
   const activePrice = searchParams.get('price') || '';
-  const search = searchParams.get('search') || '';
   const activeLangs = useMemo(() => searchParams.getAll('lang'), [searchParams]);
   const activeTags = useMemo(() => searchParams.getAll('tag'), [searchParams]);
   const activeFlags = useMemo(() => searchParams.getAll('flag'), [searchParams]);
+
+  const activeMoreFilters = useMemo(() => {
+    const selected = new Set<string>();
+    activeTags.forEach((t) => selected.add(t));
+    activeFlags.forEach((f) => {
+      const match = MORE_FILTER_OPTIONS.find((opt) => opt.flag === f);
+      selected.add(match ? match.value : f);
+    });
+    return Array.from(selected);
+  }, [activeTags, activeFlags]);
+
+  const toggleMoreFilter = (val: string) => {
+    const next = new URLSearchParams(searchParams);
+    const opt = MORE_FILTER_OPTIONS.find((o) => o.value === val);
+    const currentSet = new Set(activeMoreFilters);
+    if (currentSet.has(val)) {
+      currentSet.delete(val);
+    } else {
+      currentSet.add(val);
+    }
+    next.delete('tag');
+    next.delete('flag');
+    currentSet.forEach((item) => {
+      const itemOpt = MORE_FILTER_OPTIONS.find((o) => o.value === item);
+      if (itemOpt?.value === 'is_online' || (!itemOpt?.tag && itemOpt?.flag)) {
+        next.append('flag', itemOpt.flag!);
+      } else {
+        next.append('tag', item);
+      }
+    });
+    if (opt && !currentSet.has(val) && opt.flag) {
+      // ensure legacy flag param isn't left behind (already deleted above)
+    }
+    setSearchParams(next);
+  };
 
   const [openFilters, setOpenFilters] = useState<Record<string, boolean>>({
     categories: true,
@@ -193,20 +225,6 @@ export default function EventsPage() {
     price: false,
   });
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-  const [isCityModalOpen, setIsCityModalOpen] = useState(false);
-
-  const setCity = (nextCity: string) => {
-    const next = new URLSearchParams(searchParams);
-    next.set('city', nextCity);
-    setSearchParams(next);
-  };
-
-  const setSearch = (nextSearch: string) => {
-    const next = new URLSearchParams(searchParams);
-    if (nextSearch) next.set('search', nextSearch);
-    else next.delete('search');
-    setSearchParams(next);
-  };
 
   const clearAllFilters = () => {
     const next = new URLSearchParams();
@@ -219,14 +237,17 @@ export default function EventsPage() {
     if (activeCategory && activeCategory !== 'all') count++;
     if (activeDate) count++;
     if (activePrice) count++;
-    if (search) count++;
     count += activeLangs.length;
-    count += activeTags.length;
-    count += activeFlags.length;
+    count += activeMoreFilters.length;
     return count;
-  }, [activeCategory, activeDate, activePrice, activeLangs, activeTags, activeFlags, search]);
+  }, [activeCategory, activeDate, activePrice, activeLangs, activeMoreFilters]);
 
   const [dbCategories, setDbCategories] = useState<EventCategoryRecord[]>([]);
+  const [openEventDropdown, setOpenEventDropdown] = useState<'date' | 'lang' | 'price' | 'more' | null>(null);
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
+  const scrollCategories = (dir: -1 | 1) => {
+    categoryScrollRef.current?.scrollBy({ left: dir * 240, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     getActiveEventCategories()
@@ -242,17 +263,30 @@ export default function EventsPage() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       try {
+        setLoading(true);
+        setFetchError(null);
         const res = await getEvents({ limit: 100 });
-        setEvents(res);
+        if (!cancelled) {
+          setEvents(Array.isArray(res) ? res : []);
+          setHasLoaded(true);
+        }
       } catch {
-        toast.error('Failed to load events');
+        if (!cancelled) {
+          setFetchError('Unable to load events right now. Please try again.');
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     })();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [retryTick]);
 
   const setFilter = (key: string, val: string) => {
     const next = new URLSearchParams(searchParams);
@@ -336,15 +370,6 @@ export default function EventsPage() {
   // Client-side filtering logic
   const filteredEvents = useMemo(() => {
     return upcomingOrLiveEvents.filter((e) => {
-      // Search filter
-      if (search) {
-        const s = search.toLowerCase();
-        const matchesTitle = e.title?.toLowerCase().includes(s);
-        const matchesCat = e.category?.toLowerCase().includes(s);
-        const matchesVenue = e.venue_name?.toLowerCase().includes(s);
-        if (!matchesTitle && !matchesCat && !matchesVenue) return false;
-      }
-
       // Category filter
       const matchesCategory = activeCategory === 'all' || e.category === activeCategory;
       // City filter
@@ -362,17 +387,18 @@ export default function EventsPage() {
       const matchesLang =
         activeLangs.length === 0 || (e.language && activeLangs.includes(e.language));
 
-      // Tags filter (any match)
-      const matchesTags =
-        activeTags.length === 0 ||
-        (e.tags && e.tags.some((t: string) => activeTags.includes(t)));
-
-      // Boolean flags filter (every active flag must be true)
-      const matchesFlags =
-        activeFlags.length === 0 ||
-        activeFlags.every((flag) => {
-          const val = (e as unknown as Record<string, unknown>)[flag];
-          return val === true;
+      // Merged Tags & Event Attributes filter: shared option matches tag OR is_ flag
+      const matchesMoreFilters =
+        activeMoreFilters.length === 0 ||
+        activeMoreFilters.every((val) => {
+          const opt = MORE_FILTER_OPTIONS.find((o) => o.value === val);
+          const hasTag = opt?.tag
+            ? Boolean(e.tags && e.tags.includes(opt.tag))
+            : Boolean(e.tags && e.tags.includes(val));
+          const hasFlag = opt?.flag
+            ? (e as unknown as Record<string, unknown>)[opt.flag] === true
+            : (e as unknown as Record<string, unknown>)[val] === true;
+          return hasTag || hasFlag;
         });
 
       // Date filter
@@ -402,241 +428,72 @@ export default function EventsPage() {
         matchesCategory &&
         matchesCity &&
         matchesLang &&
-        matchesTags &&
-        matchesFlags &&
+        matchesMoreFilters &&
         matchesDate &&
         matchesPrice
       );
     });
-  }, [upcomingOrLiveEvents, search, activeCategory, activeCity, activeLangs, activeTags, activeFlags, activeDate, activePrice]);
+  }, [upcomingOrLiveEvents, activeCategory, activeCity, activeLangs, activeMoreFilters, activeDate, activePrice]);
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] text-[#333333] flex flex-col font-sans">
+    <div className="min-h-screen bg-vybhz-bg text-vybhz-ink flex flex-col font-sans">
       <Header />
 
       <main className="flex-grow max-w-[1240px] w-full mx-auto px-4 pt-[calc(80px+env(safe-area-inset-top,0px))] lg:pt-[calc(136px+env(safe-area-inset-top,0px))] pb-16">
-        {/* ─── Top Filter / Subheader Strip ─── */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-4 mb-4 border-b border-gray-200">
-          <div>
-            <h1 className="text-2xl font-bold text-[#1A1A2E] tracking-tight">
-              Events in {activeCity}
-            </h1>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Explore upcoming & currently running events in your city
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {/* Search Input */}
-            <div className="relative flex-1 sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search for Events..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]/30"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+        {/* ─── Purple Hero Banner ─── */}
+        <div className="rounded-2xl bg-gradient-to-r from-[#2D006B] via-vybhz-purple to-vybhz-pink p-5 sm:p-8 text-white shadow-sm mb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Discover Events in {activeCity}
+              </h1>
+              <p className="text-xs sm:text-sm text-white/85 mt-1">
+                Concerts, comedy, festivals, workshops and more in your city
+              </p>
             </div>
 
-            {/* City Selector */}
-            <button
-              type="button"
-              onClick={() => setIsCityModalOpen(true)}
-              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#6D28D9] flex items-center gap-2 cursor-pointer shadow-sm"
-            >
-              <span>{activeCity?.toLowerCase() === "bangalore" || activeCity?.toLowerCase() === "bengaluru" ? "Bengaluru" : activeCity}</span>
-              <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
-            </button>
-
-            {/* Mobile Filter Toggle */}
-            <button
-              type="button"
-              onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold text-gray-700 shadow-sm cursor-pointer"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6D28D9]" />
-              Filters
-              {activeFilterCount > 0 && (
-                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
-              )}
-            </button>
+            <div className="flex items-center gap-2.5">
+              {/* Mobile Filter Toggle */}
+              <button
+                type="button"
+                onClick={() => setIsMobileFilterOpen(true)}
+                className="lg:hidden flex items-center gap-1.5 bg-vybhz-surface text-vybhz-ink px-3 py-2 rounded-xl text-xs font-semibold shadow-sm cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-vybhz-purple" />
+                Filters
+                {activeFilterCount > 0 && (
+                  <span className="w-2 h-2 rounded-full bg-vybhz-pink" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* ─── Main Content Container (Sidebar + Grid) ─── */}
-        <div className="flex gap-8 items-start">
-          {/* ─── Left Filters Sidebar (Desktop) ─── */}
-          <aside className="hidden lg:block w-[240px] shrink-0 space-y-4">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-base font-bold text-[#1A1A2E]">Filters</h2>
-              {activeFilterCount > 0 && (
-                <button
-                  type="button"
-                  onClick={clearAllFilters}
-                  className="text-xs text-[#6D28D9] font-medium flex items-center gap-1 hover:underline cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  Clear All
-                </button>
-              )}
-            </div>
-
-            {/* Categories Filter */}
-            <FilterAccordion
-              title="Categories"
-              isOpen={openFilters.categories}
-              onToggle={() => setOpenFilters((p) => ({ ...p, categories: !p.categories }))}
-              onClear={() => updateCategory('all')}
-              showClear={activeCategory !== 'all'}
-              activeCount={activeCategory !== 'all' ? 1 : 0}
-            >
-              <div className="flex flex-wrap gap-2 pt-1">
-                {availableCategories.map((cat) => (
-                  <FilterButton
-                    key={cat.key}
-                    label={cat.label}
-                    isActive={activeCategory === cat.key}
-                    onClick={() => updateCategory(cat.key)}
-                  />
-                ))}
-              </div>
-            </FilterAccordion>
-
-            {/* Date Filter */}
-            <FilterAccordion
-              title="Date"
-              isOpen={openFilters.date}
-              onToggle={() => setOpenFilters((p) => ({ ...p, date: !p.date }))}
-              onClear={() => setFilter('date', '')}
-              showClear={Boolean(activeDate)}
-              activeCount={activeDate ? 1 : 0}
-            >
-              <div className="flex flex-wrap gap-2 pt-1">
-                {DATE_OPTIONS.map((opt) => (
-                  <FilterButton
-                    key={opt.value}
-                    label={opt.label}
-                    isActive={activeDate === opt.value}
-                    onClick={() => setFilter('date', opt.value)}
-                  />
-                ))}
-              </div>
-            </FilterAccordion>
-
-            {/* Languages Filter */}
-            <FilterAccordion
-              title="Languages"
-              isOpen={openFilters.languages}
-              onToggle={() => setOpenFilters((p) => ({ ...p, languages: !p.languages }))}
-              onClear={() => clearFilterGroup(['lang'])}
-              showClear={activeLangs.length > 0}
-              activeCount={activeLangs.length}
-            >
-              <div className="flex flex-wrap gap-2 pt-1">
-                {LANGUAGE_OPTIONS.map((opt) => (
-                  <FilterButton
-                    key={opt.value}
-                    label={opt.label}
-                    isActive={activeLangs.includes(opt.value)}
-                    onClick={() => toggleMulti('lang', opt.value, activeLangs)}
-                  />
-                ))}
-              </div>
-            </FilterAccordion>
-
-            {/* More Filters (Tags + Flags) */}
-            <FilterAccordion
-              title="More Filters"
-              isOpen={openFilters.more}
-              onToggle={() => setOpenFilters((p) => ({ ...p, more: !p.more }))}
-              onClear={() => clearFilterGroup(['tag', 'flag'])}
-              showClear={activeTags.length > 0 || activeFlags.length > 0}
-              activeCount={activeTags.length + activeFlags.length}
-            >
-              <div className="space-y-3 pt-1 w-full">
-                <div>
-                  <p className="text-[11px] text-[#999999] uppercase font-semibold mb-2">Tags</p>
-                  <div className="flex flex-wrap gap-2">
-                    {TAG_OPTIONS.map((opt) => (
-                      <FilterButton
-                        key={opt.value}
-                        label={opt.label}
-                        isActive={activeTags.includes(opt.value)}
-                        onClick={() => toggleMulti('tag', opt.value, activeTags)}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-[11px] text-[#999999] uppercase font-semibold mb-2">Event Attributes</p>
-                  <div className="flex flex-wrap gap-2">
-                    {FLAG_OPTIONS.map((opt) => (
-                      <FilterButton
-                        key={opt.value}
-                        label={opt.label}
-                        isActive={activeFlags.includes(opt.value)}
-                        onClick={() => toggleMulti('flag', opt.value, activeFlags)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </FilterAccordion>
-
-            {/* Price Filter */}
-            <FilterAccordion
-              title="Price"
-              isOpen={openFilters.price}
-              onToggle={() => setOpenFilters((p) => ({ ...p, price: !p.price }))}
-              onClear={() => setFilter('price', '')}
-              showClear={Boolean(activePrice)}
-              activeCount={activePrice ? 1 : 0}
-            >
-              <div className="flex flex-wrap gap-2 pt-1">
-                {PRICE_OPTIONS.map((opt) => (
-                  <FilterButton
-                    key={opt.value}
-                    label={opt.label}
-                    isActive={activePrice === opt.value}
-                    onClick={() => setFilter('price', opt.value)}
-                  />
-                ))}
-              </div>
-            </FilterAccordion>
-
-            <button
-              type="button"
-              onClick={() => navigate(`/venues?city=${activeCity}`)}
-              className="w-full mt-2 py-2.5 border rounded-lg text-xs font-semibold transition-colors cursor-pointer hover:bg-[#6D28D9]/5"
-              style={{ color: WINE_COLOR, borderColor: WINE_COLOR }}
-            >
-              Browse by Venues
-            </button>
-          </aside>
-
-          {/* ─── Main Content Section (Pills & Grid) ─── */}
-          <section className="flex-1 min-w-0">
+        {/* ─── Horizontal Category & Filter Bar ─── */}
+        <div>
+          <section className="min-w-0">
             {/* Horizontal Category & Quick Filter Pills */}
-            <div className="mb-4 sm:mb-6">
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            <div className="mb-3 relative flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Scroll categories left"
+                onClick={() => scrollCategories(-1)}
+                className="hidden sm:flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-vybhz-line bg-vybhz-surface text-vybhz-ink hover:border-vybhz-purple hover:text-vybhz-purple shadow-2xs transition cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <div
+                ref={categoryScrollRef}
+                className="flex-1 flex items-center gap-2 overflow-x-auto py-1 no-scrollbar"
+              >
                 {/* Category Pills */}
                 <button
                   type="button"
                   onClick={() => updateCategory('all')}
                   className={`px-3.5 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                     activeCategory === 'all'
-                      ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold'
-                      : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
+                      ? 'bg-vybhz-purple text-white border-vybhz-purple shadow-sm font-semibold'
+                      : 'bg-vybhz-surface text-vybhz-ink border-vybhz-line hover:border-vybhz-purple/50'
                   }`}
                 >
                   All Events
@@ -648,8 +505,8 @@ export default function EventsPage() {
                     onClick={() => updateCategory(cat.key)}
                     className={`px-3.5 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                       activeCategory === cat.key
-                        ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-sm font-semibold'
-                        : 'bg-white text-gray-700 border-gray-200 hover:border-[#6D28D9]/50 hover:text-[#6D28D9]'
+                        ? 'bg-vybhz-purple text-white border-vybhz-purple shadow-sm font-semibold'
+                        : 'bg-vybhz-surface text-vybhz-ink border-vybhz-line hover:border-vybhz-purple/50 hover:text-vybhz-purple'
                     }`}
                   >
                     {cat.label}
@@ -665,7 +522,7 @@ export default function EventsPage() {
                       onClick={() => setFilter('date', opt.value)}
                       className={`md:hidden px-3 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                         activeDate === opt.value
-                          ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-2xs font-semibold'
+                          ? 'bg-vybhz-purple text-white border-vybhz-purple shadow-2xs font-semibold'
                           : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -679,13 +536,146 @@ export default function EventsPage() {
                     onClick={() => setFilter('price', activePrice === 'free' ? '' : 'free')}
                     className={`md:hidden px-3 py-1.5 text-xs rounded-full whitespace-nowrap font-medium transition cursor-pointer border shrink-0 ${
                       activePrice === 'free'
-                        ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-2xs font-semibold'
+                        ? 'bg-vybhz-purple text-white border-vybhz-purple shadow-2xs font-semibold'
                         : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
                     }`}
                   >
                     Free
                   </button>
                 </div>
+              <button
+                type="button"
+                aria-label="Scroll categories right"
+                onClick={() => scrollCategories(1)}
+                className="hidden sm:flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-vybhz-line bg-vybhz-surface text-vybhz-ink hover:border-vybhz-purple hover:text-vybhz-purple shadow-2xs transition cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              </div>
+
+              {/* Desktop Horizontal Filter Dropdowns */}
+              <div className="hidden lg:flex flex-wrap items-center gap-2.5 mb-5 relative z-30">
+                {/* Date Dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenEventDropdown((p) => (p === 'date' ? null : 'date'))}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      activeDate
+                        ? 'bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold'
+                        : 'bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple'
+                    }`}
+                  >
+                    <span>Date{activeDate ? `: ${DATE_OPTIONS.find((d) => d.value === activeDate)?.label || activeDate}` : ''}</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                  {openEventDropdown === 'date' && (
+                    <div className="absolute left-0 mt-2 w-60 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3 z-40 flex flex-wrap gap-2">
+                      {DATE_OPTIONS.map((opt) => (
+                        <FilterButton
+                          key={opt.value}
+                          label={opt.label}
+                          isActive={activeDate === opt.value}
+                          onClick={() => setFilter('date', opt.value)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Price Dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenEventDropdown((p) => (p === 'price' ? null : 'price'))}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      activePrice
+                        ? 'bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold'
+                        : 'bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple'
+                    }`}
+                  >
+                    <span>Price{activePrice ? `: ${PRICE_OPTIONS.find((p) => p.value === activePrice)?.label || activePrice}` : ''}</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                  {openEventDropdown === 'price' && (
+                    <div className="absolute left-0 mt-2 w-64 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3 z-40 flex flex-wrap gap-2">
+                      {PRICE_OPTIONS.map((opt) => (
+                        <FilterButton
+                          key={opt.value}
+                          label={opt.label}
+                          isActive={activePrice === opt.value}
+                          onClick={() => setFilter('price', opt.value)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Languages Dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenEventDropdown((p) => (p === 'lang' ? null : 'lang'))}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      activeLangs.length > 0
+                        ? 'bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold'
+                        : 'bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple'
+                    }`}
+                  >
+                    <span>Languages{activeLangs.length > 0 ? ` (${activeLangs.length})` : ''}</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                  {openEventDropdown === 'lang' && (
+                    <div className="absolute left-0 mt-2 w-64 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3 z-40 flex flex-wrap gap-2">
+                      {LANGUAGE_OPTIONS.map((opt) => (
+                        <FilterButton
+                          key={opt.value}
+                          label={opt.label}
+                          isActive={activeLangs.includes(opt.value)}
+                          onClick={() => toggleMulti('lang', opt.value, activeLangs)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* More Filters Dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenEventDropdown((p) => (p === 'more' ? null : 'more'))}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      activeMoreFilters.length > 0
+                        ? 'bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold'
+                        : 'bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple'
+                    }`}
+                  >
+                    <span>More Filters{activeMoreFilters.length > 0 ? ` (${activeMoreFilters.length})` : ''}</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                  {openEventDropdown === 'more' && (
+                    <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3.5 z-40">
+                      <div className="flex flex-wrap gap-2">
+                        {MORE_FILTER_OPTIONS.map((opt) => (
+                          <FilterButton
+                            key={opt.value}
+                            label={opt.label}
+                            isActive={activeMoreFilters.includes(opt.value)}
+                            onClick={() => toggleMoreFilter(opt.value)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(`/venues?city=${activeCity}`)}
+                  className="ml-auto px-3.5 py-1.5 rounded-full text-xs font-semibold border border-vybhz-purple text-vybhz-purple hover:bg-vybhz-purple/5 transition cursor-pointer"
+                >
+                  Browse by Venues
+                </button>
               </div>
 
               {/* Active Filter Chips */}
@@ -693,19 +683,19 @@ export default function EventsPage() {
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span className="text-xs text-gray-500 font-medium">Active:</span>
                   {activeCategory !== 'all' && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20 font-medium">
                       {DISPLAY_LABELS[activeCategory] || activeCategory}
                       <X className="h-3 w-3 cursor-pointer hover:text-black" onClick={() => updateCategory('all')} />
                     </span>
                   )}
                   {activeDate && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20 font-medium">
                       Date: {activeDate === 'today' ? 'Today' : activeDate === 'tomorrow' ? 'Tomorrow' : 'This Weekend'}
                       <X className="h-3 w-3 cursor-pointer hover:text-black" onClick={() => setFilter('date', '')} />
                     </span>
                   )}
                   {activePrice && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20 font-medium">
                       Price: {PRICE_OPTIONS.find((p) => p.value === activePrice)?.label || activePrice}
                       <X className="h-3 w-3 cursor-pointer hover:text-black" onClick={() => setFilter('price', '')} />
                     </span>
@@ -713,7 +703,7 @@ export default function EventsPage() {
                   {activeLangs.map((lang) => (
                     <span
                       key={lang}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium capitalize"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20 font-medium capitalize"
                     >
                       {lang}
                       <X
@@ -722,34 +712,25 @@ export default function EventsPage() {
                       />
                     </span>
                   ))}
-                  {activeTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium"
-                    >
-                      #{tag}
-                      <X
-                        className="h-3 w-3 cursor-pointer hover:text-black"
-                        onClick={() => toggleMulti('tag', tag, activeTags)}
-                      />
-                    </span>
-                  ))}
-                  {activeFlags.map((flag) => (
-                    <span
-                      key={flag}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-[#F5F3FF] text-[#6D28D9] border border-[#6D28D9]/20 font-medium"
-                    >
-                      {flag.replace('is_', '')}
-                      <X
-                        className="h-3 w-3 cursor-pointer hover:text-black"
-                        onClick={() => toggleMulti('flag', flag, activeFlags)}
-                      />
-                    </span>
-                  ))}
+                  {activeMoreFilters.map((val) => {
+                    const opt = MORE_FILTER_OPTIONS.find((o) => o.value === val);
+                    return (
+                      <span
+                        key={val}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-vybhz-mist text-vybhz-purple border border-vybhz-purple/20 font-medium"
+                      >
+                        {opt?.label || val.replace('is_', '')}
+                        <X
+                          className="h-3 w-3 cursor-pointer hover:text-black"
+                          onClick={() => toggleMoreFilter(val)}
+                        />
+                      </span>
+                    );
+                  })}
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="text-xs text-[#6D28D9] font-bold hover:underline ml-1 cursor-pointer flex items-center gap-1"
+                    className="text-xs text-vybhz-purple font-bold hover:underline ml-1 cursor-pointer flex items-center gap-1"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Clear All
@@ -757,14 +738,38 @@ export default function EventsPage() {
                 </div>
               )}
 
-              {loading ? (
+              {loading || (!hasLoaded && !fetchError) ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="aspect-[2/3] bg-gray-200 rounded-lg animate-pulse" />
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="rounded-2xl bg-white border border-vybhz-line p-2.5 sm:p-3 animate-pulse"
+                    >
+                      <div className="aspect-[4/3] w-full rounded-xl bg-vybhz-mist mb-3" />
+                      <div className="space-y-2 px-0.5">
+                        <div className="h-4 bg-vybhz-mist rounded w-4/5" />
+                        <div className="h-3 bg-vybhz-mist rounded w-2/3" />
+                        <div className="h-3 bg-vybhz-mist rounded w-1/2" />
+                        <div className="h-8 bg-vybhz-mist rounded-xl w-full mt-2" />
+                      </div>
+                    </div>
                   ))}
                 </div>
+              ) : fetchError ? (
+                <div className="bg-white rounded-2xl border border-vybhz-line p-12 text-center">
+                  <MapPin className="h-10 w-10 mx-auto text-vybhz-slate/40 mb-3" />
+                  <p className="text-base font-bold text-vybhz-ink mb-1">Unable to load events</p>
+                  <p className="text-xs text-vybhz-slate mb-4">{fetchError}</p>
+                  <button
+                    type="button"
+                    onClick={() => setRetryTick((t) => t + 1)}
+                    className="bg-vybhz-purple hover:bg-vybhz-pink text-white text-xs font-bold px-5 py-2 rounded-xl transition cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                   {filteredEvents.map((event) => {
                     const lowestPrice =
                       event.ticket_categories && event.ticket_categories.length > 0
@@ -783,10 +788,10 @@ export default function EventsPage() {
                       <div
                         key={event.id}
                         onClick={() => navigate(`/booking/event/${event.id}`)}
-                        className="cursor-pointer group flex flex-col"
+                        className="cursor-pointer group flex flex-col rounded-2xl bg-white border border-vybhz-line p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition"
                       >
                         {/* Event Poster Card */}
-                        <div className="relative aspect-[2/3] w-full rounded-[8px] overflow-hidden bg-[#ebebeb] mb-3 shadow-sm group-hover:shadow-md transition-shadow">
+                        <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-vybhz-bg mb-2.5">
                           {event.poster_image_url ? (
                             <img
                               src={event.poster_image_url}
@@ -794,7 +799,7 @@ export default function EventsPage() {
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           ) : (
-                            <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 p-4 text-center">
+                            <div className="w-full h-full flex flex-col items-center justify-center text-vybhz-slate p-4 text-center">
                               <ImageOff className="h-8 w-8 mb-2 stroke-[1.5]" />
                               <span className="text-[11px] font-medium tracking-tight leading-tight">
                                 No Poster Available
@@ -803,49 +808,58 @@ export default function EventsPage() {
                           )}
 
                           {isLive && (
-                            <div className="absolute top-2 right-2 bg-[#6D28D9] text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow flex items-center gap-1">
+                            <div className="absolute top-2 right-2 bg-vybhz-purple text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                               LIVE
                             </div>
                           )}
-
-                          {/* Event Date Badge on Bottom Left */}
-                          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 pt-6">
-                            <span className="text-white text-[12px] font-medium tracking-tight">
-                              {event.starts_at ? `${format(parseISO(event.starts_at), 'EEE, d MMM')} onwards` : ''}
-                            </span>
-                          </div>
                         </div>
 
                         {/* Event Details */}
-                        <div className="flex flex-col flex-grow">
-                          <h3 className="text-[16px] font-bold text-[#222222] leading-[20px] mb-1 line-clamp-2 group-hover:text-[#6D28D9] transition-colors">
+                        <div className="flex flex-col flex-grow px-0.5">
+                          <h3 className="text-sm sm:text-base font-bold text-vybhz-ink leading-snug mb-1 line-clamp-1 group-hover:text-vybhz-purple transition-colors">
                             {event.title}
                           </h3>
 
-                          <p className="text-[14px] text-[#666666] leading-[18px] mb-1 line-clamp-1">
+                          {event.starts_at && (
+                            <p className="text-[11px] sm:text-xs font-medium text-vybhz-purple mb-0.5">
+                              {formatISTDate(event.starts_at, { weekday: 'short', day: 'numeric', month: 'short' })} onwards
+                            </p>
+                          )}
+
+                          <p className="text-[11px] sm:text-xs text-vybhz-slate leading-snug mb-0.5 line-clamp-1">
                             {event.venue_name}
                           </p>
 
-                          <p className="text-[14px] text-[#666666] leading-[18px] mb-2 capitalize">
+                          <p className="text-[11px] text-vybhz-slate/80 leading-snug mb-2 capitalize line-clamp-1">
                             {DISPLAY_LABELS[event.category] || event.category}
                             {event.language ? ` • ${event.language}` : ''}
                           </p>
 
                           {lowestPrice !== null && (
-                            <div className="mt-auto text-[14px] font-semibold text-[#333333]">
-                              {lowestPrice === 0 ? 'Free' : `₹ ${lowestPrice} onwards`}
+                            <div className="mt-auto text-xs sm:text-sm font-bold text-vybhz-ink">
+                              {lowestPrice === 0 ? 'Free' : `From ₹${lowestPrice}`}
                             </div>
                           )}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/booking/event/${event.id}`);
+                            }}
+                            className="mt-2.5 w-full rounded-xl bg-vybhz-purple hover:bg-vybhz-pink text-white text-xs sm:text-sm font-semibold py-2 transition cursor-pointer"
+                          >
+                            Book Tickets
+                          </button>
                         </div>
                       </div>
                     );
                   })}
 
                   {filteredEvents.length === 0 && (
-                    <div className="col-span-full py-16 text-center text-gray-500">
-                      <p className="text-lg font-bold mb-1">No events found</p>
-                      <p className="text-sm">Try selecting different filters or choosing another city.</p>
+                    <div className="col-span-full bg-white rounded-2xl border border-vybhz-line py-16 text-center text-vybhz-slate">
+                      <p className="text-base font-bold text-vybhz-ink mb-1">No events found</p>
+                      <p className="text-xs">Try selecting different filters or choosing another city.</p>
                     </div>
                   )}
                 </div>
@@ -879,10 +893,10 @@ export default function EventsPage() {
               {/* Header */}
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 shrink-0">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-[#6D28D9]" />
+                  <SlidersHorizontal className="h-4 w-4 text-vybhz-purple" />
                   <h3 className="font-bold text-base text-gray-900">Filters</h3>
                   {activeFilterCount > 0 && (
-                    <span className="bg-[#6D28D9] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-vybhz-purple text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {activeFilterCount}
                     </span>
                   )}
@@ -892,7 +906,7 @@ export default function EventsPage() {
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="text-xs font-semibold text-[#6D28D9] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-vybhz-purple hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
@@ -920,7 +934,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => updateCategory('all')}
-                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
+                        className="text-[11px] text-vybhz-purple font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -932,7 +946,7 @@ export default function EventsPage() {
                       onClick={() => updateCategory('all')}
                       className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                         activeCategory === 'all'
-                          ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
+                          ? 'bg-vybhz-purple text-white shadow-xs font-semibold'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                     >
@@ -945,7 +959,7 @@ export default function EventsPage() {
                         onClick={() => updateCategory(cat.key)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeCategory === cat.key
-                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
+                            ? 'bg-vybhz-purple text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -965,7 +979,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => setFilter('date', '')}
-                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
+                        className="text-[11px] text-vybhz-purple font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -979,7 +993,7 @@ export default function EventsPage() {
                         onClick={() => setFilter('date', opt.value)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeDate === opt.value
-                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
+                            ? 'bg-vybhz-purple text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -999,7 +1013,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => setFilter('price', '')}
-                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
+                        className="text-[11px] text-vybhz-purple font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1013,7 +1027,7 @@ export default function EventsPage() {
                         onClick={() => setFilter('price', opt.value)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activePrice === opt.value
-                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
+                            ? 'bg-vybhz-purple text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1033,7 +1047,7 @@ export default function EventsPage() {
                       <button
                         type="button"
                         onClick={() => clearFilterGroup(['lang'])}
-                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
+                        className="text-[11px] text-vybhz-purple font-medium cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1047,7 +1061,7 @@ export default function EventsPage() {
                         onClick={() => toggleMulti('lang', opt.value, activeLangs)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
                           activeLangs.includes(opt.value)
-                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
+                            ? 'bg-vybhz-purple text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1057,45 +1071,31 @@ export default function EventsPage() {
                   </div>
                 </div>
 
-                {/* Tags & Attributes */}
+                {/* More Filters */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
-                      Tags & Attributes
+                      More Filters
                     </span>
-                    {(activeTags.length > 0 || activeFlags.length > 0) && (
+                    {activeMoreFilters.length > 0 && (
                       <button
                         type="button"
                         onClick={() => clearFilterGroup(['tag', 'flag'])}
-                        className="text-[11px] text-[#6D28D9] font-medium cursor-pointer"
+                        className="text-[11px] text-vybhz-purple font-medium cursor-pointer"
                       >
                         Clear
                       </button>
                     )}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {TAG_OPTIONS.map((opt) => (
+                    {MORE_FILTER_OPTIONS.map((opt) => (
                       <button
                         key={opt.value}
                         type="button"
-                        onClick={() => toggleMulti('tag', opt.value, activeTags)}
+                        onClick={() => toggleMoreFilter(opt.value)}
                         className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
-                          activeTags.includes(opt.value)
-                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                        }`}
-                      >
-                        #{opt.label}
-                      </button>
-                    ))}
-                    {FLAG_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => toggleMulti('flag', opt.value, activeFlags)}
-                        className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${
-                          activeFlags.includes(opt.value)
-                            ? 'bg-[#6D28D9] text-white shadow-xs font-semibold'
+                          activeMoreFilters.includes(opt.value)
+                            ? 'bg-vybhz-purple text-white shadow-xs font-semibold'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
@@ -1113,7 +1113,7 @@ export default function EventsPage() {
                       setIsMobileFilterOpen(false);
                       navigate(`/venues?city=${activeCity}`);
                     }}
-                    className="w-full py-2.5 border border-[#6D28D9] text-[#6D28D9] rounded-xl text-xs font-bold hover:bg-[#6D28D9]/5 transition cursor-pointer"
+                    className="w-full py-2.5 border border-vybhz-purple text-vybhz-purple rounded-xl text-xs font-bold hover:bg-vybhz-purple/5 transition cursor-pointer"
                   >
                     Browse by Venues in {activeCity}
                   </button>
@@ -1125,7 +1125,7 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="w-full py-3 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold text-sm rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Show {filteredEvents.length} Events</span>
                 </button>
@@ -1134,16 +1134,6 @@ export default function EventsPage() {
           </div>
         )}
       </AnimatePresence>
-
-      <CitySelectionModal
-        isOpen={isCityModalOpen}
-        onClose={() => setIsCityModalOpen(false)}
-        currentCity={activeCity}
-        onSelectCity={(newCity) => {
-          setCity(newCity);
-          setIsCityModalOpen(false);
-        }}
-      />
 
       {!loading && <Footer />}
     </div>

@@ -7,6 +7,10 @@ import { useAuth } from "@/hooks/useAuth";
 import { formatRupees } from "@/utils/currencyFormatter";
 import { payForBooking, preloadRazorpayScript } from "@/lib/razorpayCheckout";
 import {
+  PaymentMethodSelector,
+  type RazorpayMethod,
+} from "@/components/checkout/PaymentMethodSelector";
+import {
   isValidIndianMobile,
   sanitizeMobileNumber,
   getSavedContactDetails,
@@ -60,6 +64,7 @@ export default function FoodPage() {
   const [isConfirming, setIsConfirming] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showContact, setShowContact] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<RazorpayMethod>("upi");
 
   // Contact inputs on Summary view
   const savedInitContact = getSavedContactDetails();
@@ -227,6 +232,12 @@ export default function FoodPage() {
 
       const movieTitle = booking?.movie_title || booking?.title || "Movie";
       const seatCodes = (booking?.seat_codes || []).join(", ");
+      const fnbAddonsPaise = Object.entries(cart).reduce((acc, [id, q]) => {
+        const item = menu.find((m) => m.id === id);
+        return acc + (item ? item.price_paise * q : 0);
+      }, 0);
+      const totalPayablePaise =
+        (booking?.total_paise || booking?.ticket_paise || 0) + fnbAddonsPaise;
 
       const res = await payForBooking({
         bookingId: bookingId!,
@@ -236,6 +247,7 @@ export default function FoodPage() {
           email: contact.email,
           contact: contact.phone,
         },
+        preferredMethod: totalPayablePaise > 0 ? paymentMethod : undefined,
         onConfirming: () => setIsConfirming(true),
       });
 
@@ -314,10 +326,10 @@ export default function FoodPage() {
 
       {/* ── 2. Order Summary View (Shown when noMenu is true, or user clicked Proceed from food) ── */}
       {(noMenu || showSummary) && !isConfirming && (
-        <div className="min-h-screen bg-[#F5F5FA] flex flex-col font-sans text-gray-900">
+        <div className="min-h-screen bg-vybhz-bg flex flex-col font-sans text-vybhz-ink">
           {/* Header with Safe Area Padding */}
-          <header className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3">
-            <div className="max-w-[900px] mx-auto px-4 flex items-center justify-between gap-3">
+          <header className="bg-white border-b border-vybhz-line sticky top-0 z-30 shadow-2xs pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3">
+            <div className="max-w-[960px] mx-auto px-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
@@ -328,16 +340,16 @@ export default function FoodPage() {
                       goBackToSeatMap();
                     }
                   }}
-                  className="p-1 hover:bg-gray-100 rounded-full cursor-pointer text-gray-700 hover:text-black transition"
+                  className="p-1.5 hover:bg-vybhz-bg rounded-full cursor-pointer text-vybhz-ink transition"
                   title="Back"
                 >
-                  <ChevronLeft className="h-6 w-6" />
+                  <ChevronLeft className="h-5 w-5" />
                 </button>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold truncate">
+                  <p className="text-sm font-bold text-vybhz-ink truncate">
                     {booking.movie_title || booking.title}
                   </p>
-                  <p className="text-[11px] text-gray-500 truncate">
+                  <p className="text-[11px] text-vybhz-slate truncate">
                     {booking.cinema_name ||
                       booking.venue_name ||
                       booking.screen_name ||
@@ -350,12 +362,12 @@ export default function FoodPage() {
           </header>
 
           {/* Main Content */}
-          <main className="max-w-[900px] mx-auto w-full px-4 py-4 grid gap-4 md:grid-cols-[1fr_360px] pb-24">
+          <main className="max-w-[960px] mx-auto w-full px-4 py-6 grid gap-5 md:grid-cols-[1fr_380px] pb-24">
             {/* Left Column: Contact Details */}
             <div className="space-y-4">
-              <div className="bg-white rounded-xl border border-gray-200 p-4 space-y-3 shadow-xs">
+              <div className="bg-white rounded-2xl border border-vybhz-line p-5 space-y-3.5 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-gray-900">
+                  <h2 className="text-base font-bold text-vybhz-ink">
                     Your Contact Details
                   </h2>
                   <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
@@ -363,7 +375,7 @@ export default function FoodPage() {
                   </span>
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-gray-600 block mb-1">
+                  <label className="text-[11px] font-semibold text-vybhz-slate block mb-1">
                     Email Address
                   </label>
                   <input
@@ -371,7 +383,7 @@ export default function FoodPage() {
                     onChange={(e) => setContactEmail(e.target.value.trim())}
                     placeholder="name@example.com"
                     type="email"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]"
+                    className="w-full border border-vybhz-line rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-vybhz-purple focus:ring-2 focus:ring-vybhz-purple/15"
                   />
                   {contactEmail.length > 0 && !/^\S+@\S+\.\S+$/.test(contactEmail) && (
                     <p className="text-[11px] text-rose-500 mt-1 font-medium flex items-center gap-1">
@@ -381,11 +393,11 @@ export default function FoodPage() {
                   )}
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-gray-600 block mb-1">
+                  <label className="text-[11px] font-semibold text-vybhz-slate block mb-1">
                     Mobile Number
                   </label>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3 text-xs font-bold text-gray-500 border-r border-gray-200 pr-2">
+                    <span className="absolute left-3.5 text-xs font-bold text-vybhz-slate border-r border-vybhz-line pr-2">
                       +91
                     </span>
                     <input
@@ -396,7 +408,7 @@ export default function FoodPage() {
                       placeholder="10-digit mobile number"
                       inputMode="tel"
                       maxLength={10}
-                      className="w-full pl-14 pr-3 py-2 text-sm border border-gray-300 rounded-lg outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]"
+                      className="w-full pl-14 pr-3.5 py-2.5 text-sm border border-vybhz-line rounded-xl outline-none focus:border-vybhz-purple focus:ring-2 focus:ring-vybhz-purple/15"
                     />
                   </div>
                   {contactPhone.length > 0 && !isValidIndianMobile(contactPhone) && (
@@ -408,7 +420,7 @@ export default function FoodPage() {
                     </p>
                   )}
                 </div>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[11px] text-vybhz-slate">
                   Your verified e-ticket and booking reference will be sent to
                   these details.
                 </p>
@@ -416,18 +428,18 @@ export default function FoodPage() {
             </div>
 
             {/* Right Column: Order Breakdown & Payment Button */}
-            <div className="bg-white rounded-xl border border-gray-200 h-fit shadow-xs overflow-hidden">
-              <div className="px-4 py-3 border-b border-gray-100 text-sm font-bold flex items-center gap-2">
-                <Ticket className="h-4 w-4 text-[#6D28D9]" />
+            <div className="bg-white rounded-2xl border border-vybhz-line h-fit shadow-2xs overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-vybhz-line text-base font-bold text-vybhz-ink flex items-center gap-2">
+                <Ticket className="h-4 w-4 text-vybhz-purple" />
                 <span>Order Summary</span>
               </div>
-              <div className="p-4 space-y-3 text-xs">
+              <div className="p-5 space-y-3 text-xs">
                 {/* Tickets */}
                 <div className="flex justify-between gap-3">
-                  <span className="text-gray-600">
+                  <span className="text-vybhz-slate">
                     Tickets ({(booking.seat_codes || []).join(", ")})
                   </span>
-                  <span className="font-semibold">
+                  <span className="font-semibold text-vybhz-ink">
                     {formatRupees(booking.ticket_paise || 0)}
                   </span>
                 </div>
@@ -438,11 +450,11 @@ export default function FoodPage() {
                   .map(([itemId, q]) => {
                     const menuItem = menu.find((m) => m.id === itemId);
                     return (
-                      <div key={itemId} className="flex justify-between gap-3 text-gray-600">
+                      <div key={itemId} className="flex justify-between gap-3 text-vybhz-slate">
                         <span>
                           {menuItem?.name || "Snack"} × {q}
                         </span>
-                        <span className="font-semibold text-gray-900">
+                        <span className="font-semibold text-vybhz-ink">
                           {formatRupees((menuItem?.price_paise || 0) * q)}
                         </span>
                       </div>
@@ -451,10 +463,10 @@ export default function FoodPage() {
 
                 {/* Convenience fee */}
                 {(booking.convenience_fee_paise || 0) > 0 && (
-                  <div className="space-y-1 pt-2 border-t border-gray-100 text-gray-600">
+                  <div className="space-y-1 pt-2 border-t border-vybhz-line text-vybhz-slate">
                     <div className="flex justify-between">
                       <span>Convenience Fees &amp; Taxes</span>
-                      <span className="font-semibold text-gray-900">
+                      <span className="font-semibold text-vybhz-ink">
                         {formatRupees(booking.convenience_fee_paise || 0)}
                       </span>
                     </div>
@@ -462,9 +474,9 @@ export default function FoodPage() {
                 )}
 
                 {/* Amount Payable */}
-                <div className="border-t border-dashed border-gray-200 pt-3 flex justify-between text-sm">
-                  <span className="font-bold text-gray-900">Amount Payable</span>
-                  <span className="font-black text-[#6D28D9] text-base">
+                <div className="border-t border-dashed border-vybhz-line pt-3 flex justify-between text-sm">
+                  <span className="font-bold text-vybhz-ink">Total Amount</span>
+                  <span className="font-extrabold text-vybhz-purple text-base">
                     {formatRupees(
                       (booking.total_paise || booking.ticket_paise || 0) +
                         Object.entries(cart).reduce((acc, [id, q]) => {
@@ -474,16 +486,30 @@ export default function FoodPage() {
                     )}
                   </span>
                 </div>
+
+                {/* Payment Method Selector (hidden for free bookings & native Capacitor) */}
+                <PaymentMethodSelector
+                  value={paymentMethod}
+                  onChange={setPaymentMethod}
+                  visible={
+                    (booking.total_paise || booking.ticket_paise || 0) +
+                      Object.entries(cart).reduce((acc, [id, q]) => {
+                        const item = menu.find((m) => m.id === id);
+                        return acc + (item ? item.price_paise * q : 0);
+                      }, 0) >
+                    0
+                  }
+                />
               </div>
 
               {/* Action buttons */}
-              <div className="p-4 pt-0 space-y-2">
-                <p className="text-[11px] text-gray-500 leading-tight">
+              <div className="p-5 pt-0 space-y-2.5">
+                <p className="text-[11px] text-vybhz-slate leading-tight">
                   By proceeding, you agree to our{" "}
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
-                    className="text-[#6D28D9] underline font-medium hover:text-[#8B5CF6] cursor-pointer"
+                    className="text-vybhz-purple underline font-medium hover:text-vybhz-pink cursor-pointer"
                   >
                     Terms of Service
                   </button>{" "}
@@ -491,7 +517,7 @@ export default function FoodPage() {
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
-                    className="text-[#6D28D9] underline font-medium hover:text-[#8B5CF6] cursor-pointer"
+                    className="text-vybhz-purple underline font-medium hover:text-vybhz-pink cursor-pointer"
                   >
                     Cancellation Policy
                   </button>
@@ -501,7 +527,7 @@ export default function FoodPage() {
                   type="button"
                   onClick={startPay}
                   disabled={saving}
-                  className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] active:bg-[#43071c] disabled:opacity-60 text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition"
+                  className="w-full bg-gradient-to-r from-vybhz-pink to-vybhz-purple hover:opacity-95 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-vybhz-purple/20 transition"
                 >
                   {saving ? (
                     <>
@@ -509,14 +535,20 @@ export default function FoodPage() {
                     </>
                   ) : (
                     <>
-                      Proceed to Pay{" "}
-                      {formatRupees(
-                        (booking.total_paise || booking.ticket_paise || 0) +
-                          Object.entries(cart).reduce((acc, [id, q]) => {
-                            const item = menu.find((m) => m.id === id);
-                            return acc + (item ? item.price_paise * q : 0);
-                          }, 0),
-                      )}
+                      {(booking.total_paise || booking.ticket_paise || 0) +
+                        Object.entries(cart).reduce((acc, [id, q]) => {
+                          const item = menu.find((m) => m.id === id);
+                          return acc + (item ? item.price_paise * q : 0);
+                        }, 0) >
+                      0
+                        ? `Pay ${formatRupees(
+                            (booking.total_paise || booking.ticket_paise || 0) +
+                              Object.entries(cart).reduce((acc, [id, q]) => {
+                                const item = menu.find((m) => m.id === id);
+                                return acc + (item ? item.price_paise * q : 0);
+                              }, 0),
+                          )} →`
+                        : "Confirm Free Booking"}
                     </>
                   )}
                 </button>

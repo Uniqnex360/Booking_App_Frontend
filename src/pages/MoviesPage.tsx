@@ -10,13 +10,11 @@ import {
   ChevronUp,
   MapPin,
   RotateCcw,
-  Search,
   SlidersHorizontal,
   Star,
   X,
 } from "lucide-react";
 import { detectCity, SUPPORTED_CITIES } from "@/utils/geolocation";
-import { CitySelectionModal } from "@/components/common/CitySelectionModal";
 import { withCity } from "@/lib/cityLink";
 
 interface MovieItem {
@@ -59,6 +57,9 @@ export default function MoviesPage() {
   const navigate = useNavigate();
   const [movies, setMovies] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
   const [dbFacets, setDbFacets] = useState<{
     languages: { name: string; count: number }[];
     genres: { name: string; count: number }[];
@@ -68,7 +69,6 @@ export default function MoviesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const city = searchParams.get("city") || "Kochi";
-  const search = searchParams.get("search") || "";
 
   // Filter states
   const [selectedTag, setSelectedTag] = useState<"all" | "new" | "re-release">("all");
@@ -83,7 +83,7 @@ export default function MoviesPage() {
     if (document.body) document.body.scrollTop = 0;
   }, [selectedTag]);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-  const [isCityModalOpen, setIsCityModalOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<"lang" | "genre" | "cert" | null>(null);
 
   // Accordion collapse state
   const [openSections, setOpenSections] = useState({
@@ -103,13 +103,6 @@ export default function MoviesPage() {
     setSearchParams(p);
   };
 
-  const setSearch = (next: string) => {
-    const p = new URLSearchParams(searchParams);
-    if (next) p.set("search", next);
-    else p.delete("search");
-    setSearchParams(p);
-  };
-
   useEffect(() => {
     if (searchParams.get("city")) return;
     detectCity().then((c) => {
@@ -118,18 +111,27 @@ export default function MoviesPage() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     const fetchMoviesAndFilters = async () => {
       try {
         setLoading(true);
+        setFetchError(null);
         // Fetch movies and dynamic database facets in parallel
         const [moviesData, filtersRes] = await Promise.allSettled([
           unwrap<MovieItem[]>(api.get(`/movies`, { params: { city, limit: 100, sort_by: sortBy } })),
           api.get(`/movies/filters`, { params: { city } }),
         ]);
 
+        if (cancelled) return;
+
         if (moviesData.status === "fulfilled") {
-          setMovies(moviesData.value);
+          setMovies(Array.isArray(moviesData.value) ? moviesData.value : []);
+          setHasLoaded(true);
+        } else {
+          console.error("Failed to load movies", moviesData.reason);
+          setFetchError("Unable to load movies right now. Please try again.");
         }
+
         if (filtersRes.status === "fulfilled" && filtersRes.value.data) {
           const payload = filtersRes.value.data?.data || filtersRes.value.data;
           if (payload?.languages || payload?.genres) {
@@ -137,13 +139,21 @@ export default function MoviesPage() {
           }
         }
       } catch (err) {
-        console.error("Failed to load movies or DB filters", err);
+        if (!cancelled) {
+          console.error("Failed to load movies or DB filters", err);
+          setFetchError("Unable to load movies right now. Please try again.");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
     fetchMoviesAndFilters();
-  }, [city, sortBy]);
+    return () => {
+      cancelled = true;
+    };
+  }, [city, sortBy, retryTick]);
 
   // Normalized filter states for robust case-insensitive comparisons
   const normalizedSelectedLangs = useMemo(
@@ -160,18 +170,6 @@ export default function MoviesPage() {
   );
 
   // Matcher helpers for each filter dimension
-  const matchesSearch = useCallback(
-    (m: MovieItem) => {
-      if (!search) return true;
-      const query = search.toLowerCase().trim();
-      const matchesTitle = m.title.toLowerCase().includes(query);
-      const matchesOrig = m.original_title ? m.original_title.toLowerCase().includes(query) : false;
-      const matchesGenre = m.genre ? m.genre.toLowerCase().includes(query) : false;
-      return matchesTitle || matchesOrig || matchesGenre;
-    },
-    [search]
-  );
-
   const matchesTag = useCallback(
     (m: MovieItem) => {
       if (selectedTag === "all") return true;
@@ -210,11 +208,11 @@ export default function MoviesPage() {
     [normalizedSelectedCerts]
   );
 
-  // Dynamic Languages: candidate movies match Search, Tag, Genre, Certificate
+  // Dynamic Languages: candidate movies match Tag, Genre, Certificate
   const dynamicLanguages = useMemo(() => {
     const counts = new Map<string, number>();
     movies.forEach((m) => {
-      if (matchesSearch(m) && matchesTag(m) && matchesGenre(m) && matchesCertificate(m)) {
+      if (matchesTag(m) && matchesGenre(m) && matchesCertificate(m)) {
         splitLangs(m.language).forEach((l) => {
           const clean = l.trim();
           if (clean) {
@@ -228,14 +226,14 @@ export default function MoviesPage() {
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([lang, count]) => ({ lang, count }));
-  }, [movies, matchesSearch, matchesTag, matchesGenre, matchesCertificate]);
+  }, [movies, matchesTag, matchesGenre, matchesCertificate]);
 
-  // Dynamic Genres: candidate movies match Search, Tag, Language, Certificate
+  // Dynamic Genres: candidate movies match Tag, Language, Certificate
   // When 'Tamil' is selected, genres narrow strictly to only the Tamil movies!
   const dynamicGenres = useMemo(() => {
     const counts = new Map<string, number>();
     movies.forEach((m) => {
-      if (matchesSearch(m) && matchesTag(m) && matchesLanguage(m) && matchesCertificate(m)) {
+      if (matchesTag(m) && matchesLanguage(m) && matchesCertificate(m)) {
         if (m.genre) {
           m.genre.split(/[,/&]/).forEach((g) => {
             const clean = g.trim();
@@ -257,13 +255,13 @@ export default function MoviesPage() {
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([genre, count]) => ({ genre, count }));
-  }, [movies, matchesSearch, matchesTag, matchesLanguage, matchesCertificate]);
+  }, [movies, matchesTag, matchesLanguage, matchesCertificate]);
 
-  // Dynamic Certificates: candidate movies match Search, Tag, Language, Genre
+  // Dynamic Certificates: candidate movies match Tag, Language, Genre
   const dynamicCertificates = useMemo(() => {
     const counts = new Map<string, number>();
     movies.forEach((m) => {
-      if (matchesSearch(m) && matchesTag(m) && matchesLanguage(m) && matchesGenre(m)) {
+      if (matchesTag(m) && matchesLanguage(m) && matchesGenre(m)) {
         if (m.certificate) {
           const c = m.certificate.trim().toUpperCase();
           counts.set(c, (counts.get(c) || 0) + 1);
@@ -273,22 +271,22 @@ export default function MoviesPage() {
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1])
       .map(([cert, count]) => ({ cert, count }));
-  }, [movies, matchesSearch, matchesTag, matchesLanguage, matchesGenre]);
+  }, [movies, matchesTag, matchesLanguage, matchesGenre]);
 
-  // Dynamic Release Counts: candidate movies match Search, Language, Genre, Certificate
+  // Dynamic Release Counts: candidate movies match Language, Genre, Certificate
   const releaseCounts = useMemo(() => {
     let totalCount = 0;
     let newCount = 0;
     let reReleaseCount = 0;
     movies.forEach((m) => {
-      if (matchesSearch(m) && matchesLanguage(m) && matchesGenre(m) && matchesCertificate(m)) {
+      if (matchesLanguage(m) && matchesGenre(m) && matchesCertificate(m)) {
         totalCount++;
         if (isReRelease(m)) reReleaseCount++;
         else newCount++;
       }
     });
     return { all: totalCount, new: newCount, reRelease: reReleaseCount };
-  }, [movies, matchesSearch, matchesLanguage, matchesGenre, matchesCertificate]);
+  }, [movies, matchesLanguage, matchesGenre, matchesCertificate]);
 
   // Auto-prune active genre filters that are no longer valid for the selected language
   useEffect(() => {
@@ -315,13 +313,12 @@ export default function MoviesPage() {
   // Filter logic (applies all dimensions to the final grid)
   const filteredMovies = useMemo(() => {
     return movies.filter((m) =>
-      matchesSearch(m) &&
       matchesTag(m) &&
       matchesLanguage(m) &&
       matchesGenre(m) &&
       matchesCertificate(m)
     );
-  }, [movies, matchesSearch, matchesTag, matchesLanguage, matchesGenre, matchesCertificate]);
+  }, [movies, matchesTag, matchesLanguage, matchesGenre, matchesCertificate]);
 
   const toggleLanguageFilter = (lang: string) => {
     const clean = lang.trim();
@@ -353,7 +350,6 @@ export default function MoviesPage() {
     setSelectedGenres([]);
     setSelectedCertificates([]);
     setSortBy("popularity");
-    setSearch("");
   };
 
   const hasActiveFilters =
@@ -361,192 +357,121 @@ export default function MoviesPage() {
     selectedLanguages.length > 0 ||
     selectedGenres.length > 0 ||
     selectedCertificates.length > 0 ||
-    sortBy !== "popularity" ||
-    search !== "";
+    sortBy !== "popularity";
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] text-[#333333] flex flex-col font-sans">
+    <div className="min-h-screen bg-vybhz-bg text-vybhz-ink flex flex-col font-sans">
       <Header />
 
       <main className="flex-grow max-w-[1240px] w-full mx-auto px-4 pt-[calc(80px+env(safe-area-inset-top,0px))] lg:pt-[calc(136px+env(safe-area-inset-top,0px))] pb-16">
-        {/* ─── Top Filter / Subheader Strip ─── */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-4 mb-4 border-b border-gray-200">
-          <div>
-            <h1 className="text-2xl font-bold text-[#1A1A2E] tracking-tight">
-              Movies in {city}
-            </h1>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Explore upcoming & currently running movies in your cinemas
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {/* Search Input */}
-            <div className="relative flex-1 sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search for Movies..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#6D28D9] focus:ring-1 focus:ring-[#6D28D9]/30"
-              />
-              {search && (
-                <button
-                  onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+        {/* ─── Purple Hero Banner ─── */}
+        <div className="rounded-2xl bg-gradient-to-r from-[#2D006B] via-vybhz-purple to-vybhz-pink p-5 sm:p-8 text-white shadow-sm mb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Movies in {city}
+              </h1>
+              <p className="text-xs sm:text-sm text-white/85 mt-1">
+                Latest releases, blockbusters and running movies in your cinemas
+              </p>
             </div>
 
-            {/* City Selector */}
-            <button
-              type="button"
-              onClick={() => setIsCityModalOpen(true)}
-              className="bg-white border border-gray-200 text-gray-700 font-medium rounded-lg py-2 px-3 text-xs sm:text-sm hover:border-[#6D28D9] flex items-center gap-2 cursor-pointer shadow-sm"
-            >
-              <span>{city?.toLowerCase() === "bangalore" || city?.toLowerCase() === "bengaluru" ? "Bengaluru" : city}</span>
-              <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
-            </button>
-
-            {/* Mobile Filter Toggle */}
-            <button
-              onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-1.5 bg-white border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold text-gray-700 shadow-sm"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6D28D9]" />
-              Filters
-              {hasActiveFilters && (
-                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
-              )}
-            </button>
+            <div className="flex items-center gap-2.5">
+              {/* Mobile Filter Toggle */}
+              <button
+                type="button"
+                onClick={() => setIsMobileFilterOpen(true)}
+                className="lg:hidden flex items-center gap-1.5 bg-white text-vybhz-ink px-3 py-2 rounded-xl text-xs font-semibold shadow-sm cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-vybhz-purple" />
+                Filters
+                {hasActiveFilters && (
+                  <span className="w-2 h-2 rounded-full bg-vybhz-pink" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* ─── Main Content Container (Sidebar + Grid) ─── */}
-        <div className="flex gap-8 items-start">
-          {/* ─── Left Filters Sidebar (Desktop) ─── */}
-          <aside className="hidden lg:block w-[240px] shrink-0 space-y-4">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-base font-bold text-[#1A1A2E]">Filters</h2>
-              {hasActiveFilters && (
-                <button
-                  onClick={clearAllFilters}
-                  className="text-xs text-[#6D28D9] font-medium flex items-center gap-1 hover:underline"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  Clear All
-                </button>
-              )}
-            </div>
-
-            {/* Release Tags Accordion (New Releases, Re-release) */}
-            <div className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+        {/* ─── Horizontal Filter Pills & Dropdowns ─── */}
+        <div className="mb-6">
+          {/* Release Type Pills Row */}
+          <div className="mb-3">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
               <button
-                onClick={() => toggleSection("tags")}
-                className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50 transition"
+                type="button"
+                onClick={() => setSelectedTag("all")}
+                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedTag === "all"
+                    ? "bg-vybhz-purple border-vybhz-purple text-white shadow-xs"
+                    : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple hover:text-vybhz-purple"
+                }`}
               >
-                <span className="flex items-center gap-2">
-                  <ChevronDown
-                    className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
-                      openSections.tags ? "rotate-0" : "-rotate-90"
-                    }`}
-                  />
-                  Release Type
-                </span>
-                {selectedTag !== "all" && (
-                  <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
-                    1
-                  </span>
-                )}
+                All Movies <span className="opacity-75 text-[11px]">({releaseCounts.all})</span>
               </button>
-
-              {openSections.tags && (
-                <div className="px-4 pb-4 pt-1 flex flex-wrap gap-2">
-                  <button
-                    onClick={() => setSelectedTag("all")}
-                    className={`text-xs px-3 py-1.5 rounded-md border transition ${
-                      selectedTag === "all"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
-                        : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
-                    }`}
-                  >
-                    All Movies <span className="opacity-75 text-[10px]">({releaseCounts.all})</span>
-                  </button>
-                  <button
-                    onClick={() => setSelectedTag(selectedTag === "new" ? "all" : "new")}
-                    className={`text-xs px-3 py-1.5 rounded-md border transition ${
-                      selectedTag === "new"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
-                        : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
-                    }`}
-                  >
-                    New Releases <span className="opacity-75 text-[10px]">({releaseCounts.new})</span>
-                  </button>
-                  <button
-                    onClick={() =>
-                      setSelectedTag(selectedTag === "re-release" ? "all" : "re-release")
-                    }
-                    className={`text-xs px-3 py-1.5 rounded-md border transition ${
-                      selectedTag === "re-release"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
-                        : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
-                    }`}
-                  >
-                    Re-Release <span className="opacity-75 text-[10px]">({releaseCounts.reRelease})</span>
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={() => setSelectedTag(selectedTag === "new" ? "all" : "new")}
+                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedTag === "new"
+                    ? "bg-vybhz-purple border-vybhz-purple text-white shadow-xs"
+                    : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple hover:text-vybhz-purple"
+                }`}
+              >
+                New Releases <span className="opacity-75 text-[11px]">({releaseCounts.new})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedTag(selectedTag === "re-release" ? "all" : "re-release")}
+                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedTag === "re-release"
+                    ? "bg-vybhz-purple border-vybhz-purple text-white shadow-xs"
+                    : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple hover:text-vybhz-purple"
+                }`}
+              >
+                Re-Release <span className="opacity-75 text-[11px]">({releaseCounts.reRelease})</span>
+              </button>
             </div>
+          </div>
 
-            {/* Languages Accordion */}
+          {/* Desktop Horizontal Filter Dropdowns (outside overflow-x-auto so popovers never clip) */}
+          <div className="hidden lg:flex flex-wrap items-center gap-2.5 relative z-30">
             {dynamicLanguages.length > 0 && (
-              <div className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+              <div className="relative hidden lg:block shrink-0">
                 <button
-                  onClick={() => toggleSection("languages")}
-                  className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50 transition"
+                  type="button"
+                  onClick={() => setOpenDropdown((p) => (p === "lang" ? null : "lang"))}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition cursor-pointer ${
+                    selectedLanguages.length > 0
+                      ? "bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold"
+                      : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple"
+                  }`}
                 >
-                  <span className="flex items-center gap-2">
-                    <ChevronDown
-                      className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
-                        openSections.languages ? "rotate-0" : "-rotate-90"
-                      }`}
-                    />
-                    Languages
-                  </span>
+                  <span>All Languages</span>
                   {selectedLanguages.length > 0 && (
-                    <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
+                    <span className="px-1.5 py-0.2 rounded-full bg-vybhz-purple text-white text-[10px] font-bold">
                       {selectedLanguages.length}
                     </span>
                   )}
+                  <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-
-                {openSections.languages && (
-                  <div className="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+                {openDropdown === "lang" && (
+                  <div className="absolute left-0 mt-2 w-64 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3 z-40 flex flex-wrap gap-2">
                     {dynamicLanguages.map(({ lang, count }) => {
                       const isSelected = normalizedSelectedLangs.includes(lang.trim().toLowerCase());
                       return (
                         <button
                           key={lang}
+                          type="button"
                           onClick={() => toggleLanguageFilter(lang)}
-                          className={`text-xs px-2.5 py-1.5 rounded-md border transition flex items-center gap-1.5 ${
+                          className={`text-xs px-2.5 py-1.5 rounded-full border transition flex items-center gap-1.5 cursor-pointer ${
                             isSelected
-                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium shadow-xs"
-                              : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
+                              ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
+                              : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple"
                           }`}
                         >
                           <span>{lang}</span>
-                          <span
-                            className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                              isSelected
-                                ? "bg-white/20 text-white font-bold"
-                                : "bg-gray-100 text-gray-500 font-medium"
-                            }`}
-                          >
-                            {count}
-                          </span>
+                          <span className="text-[10px] opacity-75">({count})</span>
                         </button>
                       );
                     })}
@@ -555,52 +480,42 @@ export default function MoviesPage() {
               </div>
             )}
 
-            {/* Genres Accordion */}
             {dynamicGenres.length > 0 && (
-              <div className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+              <div className="relative hidden lg:block shrink-0">
                 <button
-                  onClick={() => toggleSection("genres")}
-                  className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50 transition"
+                  type="button"
+                  onClick={() => setOpenDropdown((p) => (p === "genre" ? null : "genre"))}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition cursor-pointer ${
+                    selectedGenres.length > 0
+                      ? "bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold"
+                      : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple"
+                  }`}
                 >
-                  <span className="flex items-center gap-2">
-                    <ChevronDown
-                      className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
-                        openSections.genres ? "rotate-0" : "-rotate-90"
-                      }`}
-                    />
-                    Genres
-                  </span>
+                  <span>All Genres</span>
                   {selectedGenres.length > 0 && (
-                    <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
+                    <span className="px-1.5 py-0.2 rounded-full bg-vybhz-purple text-white text-[10px] font-bold">
                       {selectedGenres.length}
                     </span>
                   )}
+                  <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-
-                {openSections.genres && (
-                  <div className="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+                {openDropdown === "genre" && (
+                  <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3 z-40 flex flex-wrap gap-2">
                     {dynamicGenres.map(({ genre, count }) => {
                       const isSelected = normalizedSelectedGenres.includes(genre.trim().toLowerCase());
                       return (
                         <button
                           key={genre}
+                          type="button"
                           onClick={() => toggleGenreFilter(genre)}
-                          className={`text-xs px-2.5 py-1.5 rounded-md border transition flex items-center gap-1.5 ${
+                          className={`text-xs px-2.5 py-1.5 rounded-full border transition flex items-center gap-1.5 cursor-pointer ${
                             isSelected
-                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium shadow-xs"
-                              : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
+                              ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
+                              : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple"
                           }`}
                         >
                           <span>{genre}</span>
-                          <span
-                            className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                              isSelected
-                                ? "bg-white/20 text-white font-bold"
-                                : "bg-gray-100 text-gray-500 font-medium"
-                            }`}
-                          >
-                            {count}
-                          </span>
+                          <span className="text-[10px] opacity-75">({count})</span>
                         </button>
                       );
                     })}
@@ -609,52 +524,42 @@ export default function MoviesPage() {
               </div>
             )}
 
-            {/* Certificate Accordion */}
             {dynamicCertificates.length > 0 && (
-              <div className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+              <div className="relative hidden lg:block shrink-0">
                 <button
-                  onClick={() => toggleSection("certificates")}
-                  className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50 transition"
+                  type="button"
+                  onClick={() => setOpenDropdown((p) => (p === "cert" ? null : "cert"))}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition cursor-pointer ${
+                    selectedCertificates.length > 0
+                      ? "bg-vybhz-purple/10 border-vybhz-purple text-vybhz-purple font-semibold"
+                      : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple"
+                  }`}
                 >
-                  <span className="flex items-center gap-2">
-                    <ChevronDown
-                      className={`h-4 w-4 text-[#6D28D9] transition-transform duration-200 ${
-                        openSections.certificates ? "rotate-0" : "-rotate-90"
-                      }`}
-                    />
-                    Certification
-                  </span>
+                  <span>Certification</span>
                   {selectedCertificates.length > 0 && (
-                    <span className="text-[11px] font-bold text-[#6D28D9] bg-[#6D28D9]/10 px-2 py-0.5 rounded-full">
+                    <span className="px-1.5 py-0.2 rounded-full bg-vybhz-purple text-white text-[10px] font-bold">
                       {selectedCertificates.length}
                     </span>
                   )}
+                  <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-
-                {openSections.certificates && (
-                  <div className="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+                {openDropdown === "cert" && (
+                  <div className="absolute left-0 mt-2 w-56 rounded-2xl bg-vybhz-surface border border-vybhz-line shadow-xl p-3 z-40 flex flex-wrap gap-2">
                     {dynamicCertificates.map(({ cert, count }) => {
                       const isSelected = selectedCertificates.includes(cert);
                       return (
                         <button
                           key={cert}
+                          type="button"
                           onClick={() => toggleCertificateFilter(cert)}
-                          className={`text-xs px-2.5 py-1.5 rounded-md border transition flex items-center gap-1.5 ${
+                          className={`text-xs px-2.5 py-1.5 rounded-full border transition flex items-center gap-1.5 cursor-pointer ${
                             isSelected
-                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium shadow-xs"
-                              : "bg-white border-gray-200 text-gray-700 hover:border-[#6D28D9] hover:text-[#6D28D9]"
+                              ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
+                              : "bg-vybhz-surface border-vybhz-line text-vybhz-ink hover:border-vybhz-purple"
                           }`}
                         >
                           <span>{cert}</span>
-                          <span
-                            className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                              isSelected
-                                ? "bg-white/20 text-white font-bold"
-                                : "bg-gray-100 text-gray-500 font-medium"
-                            }`}
-                          >
-                            {count}
-                          </span>
+                          <span className="text-[10px] opacity-75">({count})</span>
                         </button>
                       );
                     })}
@@ -662,29 +567,71 @@ export default function MoviesPage() {
                 )}
               </div>
             )}
-          </aside>
 
-          {/* ─── Right Movie Grid Section ─── */}
-          <div className="flex-1 min-w-0">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="text-xs text-vybhz-purple font-semibold flex items-center gap-1 hover:underline shrink-0 ml-1 cursor-pointer"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Clear All
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* ─── Movie Grid Section ─── */}
+        <div>
+          <div>
             {/* Movies List */}
-            {loading ? (
-              <div className="flex justify-center items-center py-28">
-                <Loader />
+            {loading || (!hasLoaded && !fetchError) ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                {Array.from({ length: 8 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl bg-white border border-vybhz-line p-2.5 sm:p-3 animate-pulse"
+                  >
+                    <div className="aspect-[2/3] w-full rounded-xl bg-vybhz-mist" />
+                    <div className="pt-2.5 px-1 space-y-2">
+                      <div className="h-4 bg-vybhz-mist rounded w-3/4" />
+                      <div className="h-3 bg-vybhz-mist rounded w-1/2" />
+                      <div className="h-8 bg-vybhz-mist rounded-xl w-full mt-2" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : fetchError ? (
+              <div className="bg-white rounded-2xl border border-vybhz-line p-12 text-center">
+                <MapPin className="h-10 w-10 mx-auto text-vybhz-slate/40 mb-3" />
+                <h3 className="text-base font-bold text-vybhz-ink">
+                  Unable to load movies
+                </h3>
+                <p className="text-xs text-vybhz-slate mt-1 max-w-sm mx-auto">
+                  {fetchError}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setRetryTick((t) => t + 1)}
+                  className="mt-4 bg-vybhz-purple text-white text-xs font-bold px-5 py-2 rounded-xl hover:bg-vybhz-pink transition cursor-pointer"
+                >
+                  Retry
+                </button>
               </div>
             ) : filteredMovies.length === 0 ? (
-              <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-                <MapPin className="h-10 w-10 mx-auto text-gray-300 mb-3" />
-                <h3 className="text-base font-bold text-gray-800">
+              <div className="bg-white rounded-2xl border border-vybhz-line p-12 text-center">
+                <MapPin className="h-10 w-10 mx-auto text-vybhz-slate/40 mb-3" />
+                <h3 className="text-base font-bold text-vybhz-ink">
                   No Movies Found
                 </h3>
-                <p className="text-xs text-gray-400 mt-1 max-w-sm mx-auto">
+                <p className="text-xs text-vybhz-slate mt-1 max-w-sm mx-auto">
                   We couldn't find any movies matching your active search or
                   filter criteria in {city}.
                 </p>
                 {hasActiveFilters && (
                   <button
                     onClick={clearAllFilters}
-                    className="mt-4 bg-[#6D28D9] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#d83552] transition"
+                    className="mt-4 bg-vybhz-purple text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-vybhz-pink transition cursor-pointer"
                   >
                     Reset All Filters
                   </button>
@@ -692,71 +639,73 @@ export default function MoviesPage() {
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                {filteredMovies.map((movie) => (
-                  <div
-                    key={movie.id}
-                    onClick={() =>
-                      navigate(withCity(`/movies/${movie.id}`, city))
-                    }
-                    className="group cursor-pointer flex flex-col"
-                  >
-                    {/* Poster Card */}
-                    <div className="aspect-[2/3] w-full bg-gray-200 rounded-lg overflow-hidden relative shadow-sm group-hover:shadow-md transition duration-200">
-                      {movie.poster_url ? (
-                        <img
-                          src={movie.poster_url}
-                          alt={movie.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300 ease-out"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
-                          No Poster
-                        </div>
-                      )}
-
-                      {(movie.rating != null || movie.external_rating != null) && (
-                        <div className="absolute bottom-0 inset-x-0 bg-black/80 px-2.5 py-1.5 flex items-center justify-between text-white text-[11px]">
-                          <div className="flex items-center gap-1">
-                            <Star className="h-3 w-3 text-[#6D28D9] fill-[#6D28D9]" />
-                            <span className="font-bold">
-                              {movie.rating != null
-                                ? `${movie.rating}/10`
-                                : `${movie.external_rating}/10`}
-                            </span>
-                            {movie.rating == null && movie.external_rating != null && (
-                              <span className="text-[10px] text-gray-400">TMDB</span>
-                            )}
+                {filteredMovies.map((movie) => {
+                  const ratingValue = movie.rating ?? movie.external_rating;
+                  return (
+                    <div
+                      key={movie.id}
+                      onClick={() =>
+                        navigate(withCity(`/movies/${movie.id}`, city))
+                      }
+                      className="group cursor-pointer flex flex-col rounded-2xl bg-white border border-vybhz-line p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition"
+                    >
+                      {/* Poster Card */}
+                      <div className="aspect-[2/3] w-full bg-vybhz-bg rounded-xl overflow-hidden relative">
+                        {movie.poster_url ? (
+                          <img
+                            src={movie.poster_url}
+                            alt={movie.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition duration-300 ease-out"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-vybhz-slate text-xs">
+                            No Poster
                           </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Movie Info */}
-                    <div className="pt-2.5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="font-bold text-sm sm:text-base text-gray-900 line-clamp-1 group-hover:text-[#6D28D9] transition leading-snug">
-                          {movie.title}
-                        </h3>
-                        <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5 flex items-center gap-1.5">
-                          {movie.certificate?.toUpperCase() === "A" ? (
-                            <span className="bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold px-1.5 py-0.2 rounded">
-                              A (18+)
-                            </span>
-                          ) : (
-                            <span>{movie.certificate}</span>
-                          )}
-                          <span>•</span>
-                          <span>{movie.language}</span>
-                        </p>
-                        {movie.genre && (
-                          <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">
-                            {movie.genre}
-                          </p>
                         )}
                       </div>
+
+                      {/* Movie Info */}
+                      <div className="pt-2.5 px-0.5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h3 className="font-bold text-sm sm:text-base text-vybhz-ink line-clamp-1 group-hover:text-vybhz-purple transition leading-snug">
+                            {movie.title}
+                          </h3>
+                          <p className="text-[11px] sm:text-xs text-vybhz-slate mt-0.5 flex items-center gap-1.5 flex-wrap">
+                            <span>{movie.language}</span>
+                            {movie.certificate && (
+                              <>
+                                <span>•</span>
+                                {movie.certificate.toUpperCase() === "A" ? (
+                                  <span className="bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold px-1.5 py-0.2 rounded">
+                                    A (18+)
+                                  </span>
+                                ) : (
+                                  <span>{movie.certificate}</span>
+                                )}
+                              </>
+                            )}
+                          </p>
+                          {ratingValue != null && (
+                            <div className="flex items-center gap-1 mt-1 text-xs font-bold text-vybhz-ink">
+                              <Star className="h-3.5 w-3.5 text-vybhz-yellow fill-vybhz-yellow" />
+                              <span>{ratingValue}</span>
+                            </div>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(withCity(`/movies/${movie.id}`, city));
+                          }}
+                          className="mt-3 w-full rounded-xl bg-vybhz-purple hover:bg-vybhz-pink text-white text-xs sm:text-sm font-semibold py-2 transition cursor-pointer"
+                        >
+                          Book Tickets
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -794,7 +743,7 @@ export default function MoviesPage() {
                     onClick={() => setSortBy("popularity")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       sortBy === "popularity"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -804,7 +753,7 @@ export default function MoviesPage() {
                     onClick={() => setSortBy("rating")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       sortBy === "rating"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -814,7 +763,7 @@ export default function MoviesPage() {
                     onClick={() => setSortBy("latest")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       sortBy === "latest"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -833,7 +782,7 @@ export default function MoviesPage() {
                     onClick={() => setSelectedTag("all")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       selectedTag === "all"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -846,7 +795,7 @@ export default function MoviesPage() {
                     onClick={() => setSelectedTag(selectedTag === "new" ? "all" : "new")}
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       selectedTag === "new"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -861,7 +810,7 @@ export default function MoviesPage() {
                     }
                     className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                       selectedTag === "re-release"
-                        ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                        ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                         : "bg-white border-gray-200 text-gray-700"
                     }`}
                   >
@@ -888,7 +837,7 @@ export default function MoviesPage() {
                           onClick={() => toggleLanguageFilter(lang)}
                           className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                              ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                               : "bg-white border-gray-200 text-gray-700"
                           }`}
                         >
@@ -918,7 +867,7 @@ export default function MoviesPage() {
                           onClick={() => toggleGenreFilter(genre)}
                           className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                              ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                               : "bg-white border-gray-200 text-gray-700"
                           }`}
                         >
@@ -948,7 +897,7 @@ export default function MoviesPage() {
                           onClick={() => toggleCertificateFilter(cert)}
                           className={`text-xs px-3 py-1.5 rounded-md border flex items-center gap-1.5 ${
                             isSelected
-                              ? "bg-[#6D28D9] border-[#6D28D9] text-white font-medium"
+                              ? "bg-vybhz-purple border-vybhz-purple text-white font-medium"
                               : "bg-white border-gray-200 text-gray-700"
                           }`}
                         >
@@ -973,7 +922,7 @@ export default function MoviesPage() {
               </button>
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 py-3 text-xs font-bold text-white bg-[#6D28D9] rounded-lg shadow-sm"
+                className="flex-1 py-3 text-xs font-bold text-white bg-vybhz-purple rounded-lg shadow-sm"
               >
                 Apply
               </button>
@@ -983,12 +932,6 @@ export default function MoviesPage() {
       )}
 
       {!loading && <Footer />}
-      <CitySelectionModal
-        isOpen={isCityModalOpen}
-        onClose={() => setIsCityModalOpen(false)}
-        currentCity={city}
-        onSelectCity={setCity}
-      />
     </div>
   );
 }

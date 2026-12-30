@@ -224,7 +224,7 @@ export default function PartnerCouponsPage() {
               <ArrowLeft className="h-4 w-4" /> Back to Dashboard
             </Button>
             <h1 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Tag className="h-8 w-8 text-[#6D28D9]" /> Event & Experience Coupons
+              <Tag className="h-8 w-8 text-vybhz-purple" /> Event & Experience Coupons
             </h1>
             <p className="text-slate-500 text-sm mt-1">
               Create discount coupons for your events and experiences to drive bookings.
@@ -233,7 +233,7 @@ export default function PartnerCouponsPage() {
 
           <Button
             onClick={() => setCreateModalOpen(true)}
-            className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold rounded-2xl flex items-center gap-2 shadow-sm py-2.5 px-5"
+            className="bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold rounded-2xl flex items-center gap-2 shadow-sm py-2.5 px-5"
           >
             <Plus className="h-4 w-4" /> Create Coupon
           </Button>
@@ -243,7 +243,7 @@ export default function PartnerCouponsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">
-              <Ticket className="h-4 w-4 text-[#6D28D9]" /> Total Coupons
+              <Ticket className="h-4 w-4 text-vybhz-purple" /> Total Coupons
             </div>
             <p className="text-3xl font-black text-slate-900">{coupons.length}</p>
           </div>
@@ -273,7 +273,7 @@ export default function PartnerCouponsPage() {
             </p>
             <Button
               onClick={() => setCreateModalOpen(true)}
-              className="mt-6 bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold rounded-2xl"
+              className="mt-6 bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold rounded-2xl"
             >
               <Plus className="h-4 w-4 mr-2" /> Create First Coupon
             </Button>
@@ -301,7 +301,7 @@ export default function PartnerCouponsPage() {
                     return (
                       <tr key={c.id} className="hover:bg-slate-50/50 transition-colors">
                         <td className="py-4 px-6 font-mono font-bold text-slate-900 text-base">
-                          <span className="bg-[#6D28D9]/10 text-[#6D28D9] px-2.5 py-1 rounded-lg border border-[#6D28D9]/20">
+                          <span className="bg-vybhz-purple/10 text-vybhz-purple px-2.5 py-1 rounded-lg border border-vybhz-purple/20">
                             {c.code}
                           </span>
                         </td>
@@ -394,7 +394,7 @@ export default function PartnerCouponsPage() {
         <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2 text-slate-900">
-              <Tag className="h-5 w-5 text-[#6D28D9]" /> Create Coupon
+              <Tag className="h-5 w-5 text-vybhz-purple" /> Create Coupon
             </DialogTitle>
           </DialogHeader>
 
@@ -439,7 +439,7 @@ export default function PartnerCouponsPage() {
                       name="discountType"
                       checked={discountType === "PERCENT"}
                       onChange={() => setDiscountType("PERCENT")}
-                      className="accent-[#6D28D9]"
+                      className="accent-vybhz-purple"
                     />
                     <span>Percentage (%)</span>
                   </label>
@@ -449,7 +449,7 @@ export default function PartnerCouponsPage() {
                       name="discountType"
                       checked={discountType === "FLAT"}
                       onChange={() => setDiscountType("FLAT")}
-                      className="accent-[#6D28D9]"
+                      className="accent-vybhz-purple"
                     />
                     <span>Flat Amount (₹)</span>
                   </label>
@@ -570,7 +570,7 @@ export default function PartnerCouponsPage() {
               </Button>
               <Button
                 type="submit"
-                className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold"
+                className="bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold"
                 disabled={submitting}
               >
                 {submitting ? (

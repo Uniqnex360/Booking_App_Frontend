@@ -1022,7 +1022,7 @@ export default function SeatPerspective3D({
 
     // Pleated vertical crimson curtains along side walls (matching cinema reference photograph)
     const sideCurtainMat = new THREE.MeshStandardMaterial({
-      color: "#881337", // Rich cinema crimson
+      color: "#6A00D7", // Vybhz purple
       roughness: 0.82,
       metalness: 0.04,
     });

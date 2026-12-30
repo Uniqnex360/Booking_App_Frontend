@@ -457,7 +457,7 @@ export function QuickAuthModal() {
       >
         {loading && (
           <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-white/70 cursor-wait">
-            <Loader2 className="w-8 h-8 animate-spin text-[#6D28D9]" />
+            <Loader2 className="w-8 h-8 animate-spin text-vybhz-purple" />
           </div>
         )}
 
@@ -620,7 +620,7 @@ export function QuickAuthModal() {
                 href="/terms"
                 target="_blank"
                 rel="noreferrer"
-                className="underline hover:text-[#6D28D9] font-medium"
+                className="underline hover:text-vybhz-purple font-medium"
               >
                 Terms &amp; Conditions
               </a>{" "}
@@ -629,7 +629,7 @@ export function QuickAuthModal() {
                 href="/terms"
                 target="_blank"
                 rel="noreferrer"
-                className="underline hover:text-[#6D28D9] font-medium"
+                className="underline hover:text-vybhz-purple font-medium"
               >
                 Privacy Policy
               </a>
@@ -688,7 +688,7 @@ export function QuickAuthModal() {
                     className={`relative flex items-center border rounded-lg px-3.5 py-3 transition ${
                       isEmailValid
                         ? "border-emerald-500 ring-1 ring-emerald-500/20"
-                        : "border-gray-300 focus-within:border-[#6D28D9]"
+                        : "border-gray-300 focus-within:border-vybhz-purple"
                     }`}
                   >
                     <input
@@ -711,7 +711,7 @@ export function QuickAuthModal() {
                   disabled={!isEmailValid || loading}
                   className={`w-full py-3.5 rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center ${
                     isEmailValid && !loading
-                      ? "bg-[#6D28D9] hover:bg-[#8B5CF6] text-white cursor-pointer"
+                      ? "bg-vybhz-purple hover:bg-vybhz-pink text-white cursor-pointer"
                       : "bg-[#E0E0E0] text-gray-400 cursor-not-allowed"
                   }`}
                 >
@@ -735,7 +735,7 @@ export function QuickAuthModal() {
                         setError(null);
                         setEmailStep("enter-email");
                       }}
-                      className="text-xs text-[#6D28D9] hover:underline font-medium"
+                      className="text-xs text-vybhz-purple hover:underline font-medium"
                     >
                       Change
                     </button>
@@ -749,7 +749,7 @@ export function QuickAuthModal() {
                   <label className="block text-xs font-medium text-gray-600 mb-1.5">
                     Password
                   </label>
-                  <div className="relative flex items-center border border-gray-300 rounded-lg px-3.5 py-3 focus-within:border-[#6D28D9]">
+                  <div className="relative flex items-center border border-gray-300 rounded-lg px-3.5 py-3 focus-within:border-vybhz-purple">
                     <input
                       type={showPassword ? "text" : "password"}
                       disabled={loading}
@@ -780,7 +780,7 @@ export function QuickAuthModal() {
                 <div className="flex justify-end">
                   <a
                     href="/forgot-password"
-                    className="text-xs text-[#6D28D9] hover:underline"
+                    className="text-xs text-vybhz-purple hover:underline"
                   >
                     Forgot password?
                   </a>
@@ -791,7 +791,7 @@ export function QuickAuthModal() {
                   disabled={!isEmailValid || !password || loading}
                   className={`w-full py-3.5 rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center ${
                     isEmailValid && password && !loading
-                      ? "bg-[#6D28D9] hover:bg-[#8B5CF6] text-white cursor-pointer"
+                      ? "bg-vybhz-purple hover:bg-vybhz-pink text-white cursor-pointer"
                       : "bg-[#E0E0E0] text-gray-400 cursor-not-allowed"
                   }`}
                 >
@@ -809,7 +809,7 @@ export function QuickAuthModal() {
                     onClick={handleSendEmailOtp}
                     className={`text-xs underline transition ${
                       isEmailValid && !loading
-                        ? "text-gray-500 hover:text-[#6D28D9] cursor-pointer"
+                        ? "text-gray-500 hover:text-vybhz-purple cursor-pointer"
                         : "text-gray-300 cursor-not-allowed no-underline"
                     }`}
                   >
@@ -873,7 +873,7 @@ export function QuickAuthModal() {
                   onFocus={() => setActiveOtpIndex(idx)}
                   className={`w-full h-12 border rounded-xl text-center font-bold text-lg text-gray-900 transition-all outline-none ${
                     activeOtpIndex === idx
-                      ? "border-[#6D28D9] ring-2 ring-[#6D28D9]/20 bg-white shadow-xs"
+                      ? "border-vybhz-purple ring-2 ring-[#6A00D7]/20 bg-white shadow-xs"
                       : digit
                         ? "border-gray-800 bg-white"
                         : "border-gray-300 bg-gray-50/50 hover:bg-white"
@@ -895,7 +895,7 @@ export function QuickAuthModal() {
                   type="button"
                   onClick={handleResendEmailOtp}
                   disabled={loading}
-                  className="text-xs font-bold text-[#6D28D9] hover:underline"
+                  className="text-xs font-bold text-vybhz-purple hover:underline"
                 >
                   Resend OTP
                 </button>
@@ -908,7 +908,7 @@ export function QuickAuthModal() {
               disabled={!isOtpComplete || loading}
               className={`w-full py-3.5 rounded-lg text-sm font-semibold transition shadow-sm flex items-center justify-center ${
                 isOtpComplete && !loading
-                  ? "bg-[#6D28D9] hover:bg-[#8B5CF6] text-white cursor-pointer"
+                  ? "bg-vybhz-purple hover:bg-vybhz-pink text-white cursor-pointer"
                   : "bg-[#F7DCE2] text-white/90 cursor-not-allowed"
               }`}
             >

@@ -163,12 +163,12 @@ export default function AdminModerationPage() {
       <Header hideLocation />
 
       {/* Header */}
-      <div className="bg-gradient-to-b from-wine-50 to-background pt-28 pb-8">
+      <div className="bg-gradient-to-b from-vybhz-mist to-background pt-28 pb-8">
         <div className="mx-auto max-w-6xl px-4  pb-8 sm:px-6 lg:px-8">
 
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#6D28D9]/5">
-              <ShieldCheck className="h-6 w-6 text-[#6D28D9]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-vybhz-purple/5">
+              <ShieldCheck className="h-6 w-6 text-vybhz-purple" />
             </div>
             <div>
               <h1 className="font-serif text-3xl font-semibold text-slate-900">
@@ -195,9 +195,9 @@ export default function AdminModerationPage() {
           </a>
           <button
             onClick={() => {}}
-            className="pb-3 text-sm font-semibold border-b-2 border-wine-700 text-slate-900 flex items-center gap-2"
+            className="pb-3 text-sm font-semibold border-b-2 border-vybhz-purple text-slate-900 flex items-center gap-2"
           >
-            <CalendarClock className="h-4 w-4 text-[#6D28D9]" />
+            <CalendarClock className="h-4 w-4 text-vybhz-purple" />
             Event Moderation
           </button>
         </div>
@@ -324,7 +324,7 @@ export default function AdminModerationPage() {
               >
                 <div className="flex flex-col gap-4 p-5 sm:flex-row">
                   {/* Poster */}
-                  <div className="h-32 w-full flex-shrink-0 overflow-hidden rounded-xl bg-[#6D28D9]/5 sm:h-24 sm:w-24">
+                  <div className="h-32 w-full flex-shrink-0 overflow-hidden rounded-xl bg-vybhz-purple/5 sm:h-24 sm:w-24">
                     {event.poster_image_url ? (
                       <img
                         src={event.poster_image_url}
@@ -333,7 +333,7 @@ export default function AdminModerationPage() {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <ImageOff className="h-6 w-6 text-wine-300" />
+                        <ImageOff className="h-6 w-6 text-vybhz-purple/40" />
                       </div>
                     )}
                   </div>
@@ -349,7 +349,7 @@ export default function AdminModerationPage() {
                           {event.venue_name}
                         </p>
                       </div>
-                      <Badge className="border bg-[#6D28D9]/10 text-[#6D28D9] border-[#6D28D9]/30">
+                      <Badge className="border bg-vybhz-purple/10 text-vybhz-purple border-vybhz-purple/30">
                         <Clock className="mr-1 h-3 w-3" />
                         Pending
                       </Badge>
@@ -390,7 +390,7 @@ export default function AdminModerationPage() {
                       onClick={() => setSelectedEventForDetails(event)}
                       className="rounded-full border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                     >
-                      <Eye className="h-3.5 w-3.5 mr-1 text-[#6D28D9]" />
+                      <Eye className="h-3.5 w-3.5 mr-1 text-vybhz-purple" />
                       Details
                     </Button>
 
@@ -525,8 +525,8 @@ export default function AdminModerationPage() {
 function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#6D28D9]/5">
-        <ShieldCheck className="h-8 w-8 text-[#6D28D9]" />
+      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-vybhz-purple/5">
+        <ShieldCheck className="h-8 w-8 text-vybhz-purple" />
       </div>
       <h3 className="font-serif text-xl font-semibold text-slate-900">
         No Pending Approvals

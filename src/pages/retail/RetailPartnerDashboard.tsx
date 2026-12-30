@@ -152,7 +152,7 @@ export default function RetailPartnerDashboard() {
           <div className="pt-4">
             <button
               onClick={() => navigate('/partner/dashboard')}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-rose-700 text-white font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-vybhz-purple to-rose-700 text-white font-bold text-sm shadow-lg hover:brightness-110 transition cursor-pointer"
             >
               Return to Partner Dashboard
             </button>
@@ -199,7 +199,7 @@ export default function RetailPartnerDashboard() {
             <div className="flex items-center gap-2">
               <Link
                 to="/partner/retail/scanner"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-rose-700 hover:from-[#8B5CF6] text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-vybhz-purple to-rose-700 hover:from-[#E4007F] text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition"
               >
                 <QrCode className="w-4 h-4" />
                 <span>Open Staff QR Scanner</span>

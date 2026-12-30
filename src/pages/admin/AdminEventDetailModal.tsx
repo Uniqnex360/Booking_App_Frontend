@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { updateAdminEventTerms, getAdminEventById } from '@/api/admin.api';
 import { STANDARD_EVENT_TERMS, normalizeTermsToBullets } from '@/lib/eventTerms';
+import { formatISTDate, formatISTTime } from '@/utils/dateFormatter';
 import {
   Dialog,
   DialogContent,
@@ -216,11 +217,11 @@ export function AdminEventDetailModal({
                     Schedule
                   </span>
                   <p className="font-semibold text-gray-900">
-                    {event.starts_at ? format(parseISO(event.starts_at), 'EEEE, dd MMMM yyyy') : 'TBD'}
+                    {event.starts_at ? formatISTDate(event.starts_at, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) : 'TBD'}
                   </p>
                   <p className="text-gray-500 font-mono text-[11px] mt-0.5">
-                    {event.starts_at ? format(parseISO(event.starts_at), 'hh:mm a') : ''}
-                    {event.ends_at ? ` - ${format(parseISO(event.ends_at), 'hh:mm a')}` : ''}
+                    {event.starts_at ? formatISTTime(event.starts_at) : ''}
+                    {event.ends_at ? ` - ${formatISTTime(event.ends_at)}` : ''}
                   </p>
                 </div>
 

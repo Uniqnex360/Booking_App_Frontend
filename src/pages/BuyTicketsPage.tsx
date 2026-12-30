@@ -786,7 +786,7 @@ export default function BuyTicketsPage() {
 
   if (!movie) {
     return (
-      <div className="min-h-screen bg-[#F5F5FA] flex flex-col">
+      <div className="min-h-screen bg-vybhz-mist flex flex-col">
         <Header />
         <div className="flex-grow flex justify-center items-center py-20 text-gray-500">
           Shows not found.
@@ -796,7 +796,7 @@ export default function BuyTicketsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5FA] flex flex-col font-sans overflow-x-clip">
+    <div className="min-h-screen bg-vybhz-mist flex flex-col font-sans overflow-x-clip">
       {" "}
       <Header />
       <div className="bg-white border-b border-gray-200 pt-[calc(84px+env(safe-area-inset-top,0px))] sm:pt-[calc(100px+env(safe-area-inset-top,0px))] lg:pt-[calc(144px+env(safe-area-inset-top,0px))] pb-3 sm:pb-5 lg:pb-6">
@@ -805,10 +805,10 @@ export default function BuyTicketsPage() {
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 px-2.5 py-1 -ml-2.5 rounded-lg text-xs sm:text-sm font-semibold text-gray-600 hover:text-[#6D28D9] hover:bg-gray-100 active:scale-95 transition group cursor-pointer"
+              className="inline-flex items-center gap-2 px-2.5 py-1 -ml-2.5 rounded-lg text-xs sm:text-sm font-semibold text-gray-600 hover:text-vybhz-purple hover:bg-gray-100 active:scale-95 transition group cursor-pointer"
               title="Back to Movie Details"
             >
-              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition text-gray-600 group-hover:text-[#6D28D9]" />
+              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition text-gray-600 group-hover:text-vybhz-purple" />
               <span>Back to Movie Details</span>
             </button>
           </div>
@@ -817,7 +817,7 @@ export default function BuyTicketsPage() {
             <button
               type="button"
               onClick={handleBack}
-              className="sm:hidden p-1 -ml-1 text-gray-700 hover:text-[#6D28D9] hover:bg-gray-100 active:scale-95 rounded-lg transition shrink-0"
+              className="sm:hidden p-1 -ml-1 text-gray-700 hover:text-vybhz-purple hover:bg-gray-100 active:scale-95 rounded-lg transition shrink-0"
               title="Back to Movie Details"
               aria-label="Back to Movie Details"
             >
@@ -877,14 +877,14 @@ export default function BuyTicketsPage() {
               <button
                 type="button"
                 onClick={handleBack}
-                className="text-xs text-[#6D28D9] hover:underline font-semibold mb-3 transition cursor-pointer block mx-auto"
+                className="text-xs text-vybhz-purple hover:underline font-semibold mb-3 transition cursor-pointer block mx-auto"
               >
                 ← Back to Movie Details
               </button>
               <button
                 type="button"
                 onClick={handleOpenCityModal}
-                className="border border-[#6D28D9] text-[#6D28D9] hover:bg-[#6D28D9] hover:text-white px-5 py-2 rounded-md text-xs font-semibold transition cursor-pointer"
+                className="border border-vybhz-purple text-vybhz-purple hover:bg-vybhz-purple hover:text-white px-5 py-2 rounded-md text-xs font-semibold transition cursor-pointer"
               >
                 Change Location
               </button>
@@ -899,7 +899,7 @@ export default function BuyTicketsPage() {
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="self-center h-[38px] sm:h-[46px] px-2 sm:px-2.5 flex items-center justify-center rounded-lg text-gray-700 hover:text-[#6D28D9] hover:bg-gray-100 active:scale-95 transition cursor-pointer shrink-0 border border-gray-200 bg-white shadow-2xs"
+                  className="self-center h-[38px] sm:h-[46px] px-2 sm:px-2.5 flex items-center justify-center rounded-lg text-gray-700 hover:text-vybhz-purple hover:bg-gray-100 active:scale-95 transition cursor-pointer shrink-0 border border-gray-200 bg-white shadow-2xs"
                   title="Back to Movie Details"
                   aria-label="Back to Movie Details"
                 >
@@ -915,7 +915,7 @@ export default function BuyTicketsPage() {
                         onClick={() => setSelectedDate(dk)}
                         className={`w-[48px] sm:w-[62px] h-full py-1 sm:py-2 flex flex-col items-center justify-center rounded-none transition cursor-pointer shrink-0 ${
                           isActive
-                            ? "bg-[#6D28D9] text-white shadow-xs"
+                            ? "bg-vybhz-purple text-white shadow-xs"
                             : "text-gray-700 hover:bg-gray-100"
                         }`}
                       >
@@ -948,7 +948,7 @@ export default function BuyTicketsPage() {
 <div className="flex items-center h-[36px] sm:h-[44px] lg:h-full w-full lg:w-auto lg:shrink-0 overflow-x-auto lg:overflow-visible border-t border-gray-100 lg:border-t-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[11px] sm:text-xs">                <div className="relative h-full flex items-center border-r border-gray-200 px-3 sm:px-4">
                   <button
                     onClick={() => toggleDropdown("langFormat")}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-gray-900 h-full whitespace-nowrap cursor-pointer hover:text-[#6D28D9] transition"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-gray-900 h-full whitespace-nowrap cursor-pointer hover:text-vybhz-purple transition"
                   >
                     <Languages className="w-3.5 h-3.5 text-gray-500" />
                     <span>{activeFormatDisplay}</span>
@@ -959,7 +959,7 @@ export default function BuyTicketsPage() {
                     />
                   </button>
                   {langFormatFilter !== "all" && (
-                    <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#6D28D9]" />
+                    <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-vybhz-purple" />
                   )}
 
                   {openDropdown === "langFormat" && (
@@ -974,12 +974,12 @@ export default function BuyTicketsPage() {
                         }}
                         className={`w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-gray-50 transition cursor-pointer ${
                           langFormatFilter === "all"
-                            ? "text-[#6D28D9] font-bold bg-[#6D28D9]/5"
+                            ? "text-vybhz-purple font-bold bg-vybhz-purple/5"
                             : "text-gray-700 font-medium"
                         }`}
                       >
                         <span>All Languages & Formats</span>
-                        {langFormatFilter === "all" && <Check className="w-3.5 h-3.5 text-[#6D28D9]" />}
+                        {langFormatFilter === "all" && <Check className="w-3.5 h-3.5 text-vybhz-purple" />}
                       </button>
 
                       {distinctLanguages.length > 0 && (
@@ -998,12 +998,12 @@ export default function BuyTicketsPage() {
                                 }}
                                 className={`w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-gray-50 transition cursor-pointer ${
                                   isSelected
-                                    ? "text-[#6D28D9] font-bold bg-[#6D28D9]/5"
+                                    ? "text-vybhz-purple font-bold bg-vybhz-purple/5"
                                     : "text-gray-700 font-medium"
                                 }`}
                               >
                                 <span>{lang} (All Formats)</span>
-                                {isSelected && <Check className="w-3.5 h-3.5 text-[#6D28D9]" />}
+                                {isSelected && <Check className="w-3.5 h-3.5 text-vybhz-purple" />}
                               </button>
                             );
                           })}
@@ -1026,12 +1026,12 @@ export default function BuyTicketsPage() {
                                 }}
                                 className={`w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-gray-50 transition cursor-pointer ${
                                   isSelected
-                                    ? "text-[#6D28D9] font-bold bg-[#6D28D9]/5"
+                                    ? "text-vybhz-purple font-bold bg-vybhz-purple/5"
                                     : "text-gray-700 font-medium"
                                 }`}
                               >
                                 <span>{opt}</span>
-                                {isSelected && <Check className="w-3.5 h-3.5 text-[#6D28D9]" />}
+                                {isSelected && <Check className="w-3.5 h-3.5 text-vybhz-purple" />}
                               </button>
                             );
                           })}
@@ -1046,7 +1046,7 @@ export default function BuyTicketsPage() {
                     onClick={() => toggleDropdown("price")}
                     className={`flex items-center gap-1 text-xs text-gray-700 hover:text-gray-900 h-full whitespace-nowrap cursor-pointer font-normal ${
                       selectedPriceRanges.length > 0
-                        ? "text-[#6D28D9] font-semibold"
+                        ? "text-vybhz-purple font-semibold"
                         : ""
                     }`}
                   >
@@ -1092,7 +1092,7 @@ export default function BuyTicketsPage() {
                               type="checkbox"
                               checked={isChecked}
                               readOnly
-                              className="h-4 w-4 rounded border-gray-300 text-[#6D28D9] focus:ring-[#6D28D9] accent-[#6D28D9] pointer-events-none cursor-pointer"
+                              className="h-4 w-4 rounded border-gray-300 text-vybhz-purple focus:ring-vybhz-purple accent-vybhz-purple pointer-events-none cursor-pointer"
                             />
                           </div>
                         );
@@ -1106,7 +1106,7 @@ export default function BuyTicketsPage() {
                     onClick={() => toggleDropdown("special")}
                     className={`flex items-center gap-1 text-xs text-gray-700 hover:text-gray-900 h-full whitespace-nowrap cursor-pointer font-normal ${
                       selectedSpecialFormats.length > 0
-                        ? "text-[#6D28D9] font-semibold"
+                        ? "text-vybhz-purple font-semibold"
                         : ""
                     }`}
                   >
@@ -1141,7 +1141,7 @@ export default function BuyTicketsPage() {
                               type="checkbox"
                               checked={isChecked}
                               readOnly
-                              className="h-4 w-4 rounded border-gray-300 text-[#6D28D9] focus:ring-[#6D28D9] accent-[#6D28D9] pointer-events-none cursor-pointer"
+                              className="h-4 w-4 rounded border-gray-300 text-vybhz-purple focus:ring-vybhz-purple accent-vybhz-purple pointer-events-none cursor-pointer"
                             />
                           </div>
                         );
@@ -1155,7 +1155,7 @@ export default function BuyTicketsPage() {
                     onClick={() => toggleDropdown("other")}
                     className={`flex items-center gap-1 text-xs text-gray-700 hover:text-gray-900 h-full whitespace-nowrap cursor-pointer font-normal ${
                       selectedOtherFilters.length > 0
-                        ? "text-[#6D28D9] font-semibold"
+                        ? "text-vybhz-purple font-semibold"
                         : ""
                     }`}
                   >
@@ -1195,7 +1195,7 @@ export default function BuyTicketsPage() {
                               type="checkbox"
                               checked={isChecked}
                               readOnly
-                              className="h-4 w-4 rounded border-gray-300 text-[#6D28D9] focus:ring-[#6D28D9] accent-[#6D28D9] pointer-events-none cursor-pointer"
+                              className="h-4 w-4 rounded border-gray-300 text-vybhz-purple focus:ring-vybhz-purple accent-vybhz-purple pointer-events-none cursor-pointer"
                             />
                           </div>
                         );
@@ -1209,7 +1209,7 @@ export default function BuyTicketsPage() {
                     onClick={() => toggleDropdown("time")}
                     className={`flex items-center gap-1 text-xs text-gray-700 hover:text-gray-900 h-full whitespace-nowrap cursor-pointer font-normal ${
                       preferredTime !== "any"
-                        ? "text-[#6D28D9] font-semibold"
+                        ? "text-vybhz-purple font-semibold"
                         : ""
                     }`}
                   >
@@ -1252,7 +1252,7 @@ export default function BuyTicketsPage() {
                             }}
                             className={`w-full text-left px-4 py-2.5 text-xs hover:bg-gray-50 ${
                               preferredTime === key
-                                ? "text-[#6D28D9] font-semibold"
+                                ? "text-vybhz-purple font-semibold"
                                 : "text-gray-700"
                             }`}
                           >
@@ -1316,7 +1316,7 @@ export default function BuyTicketsPage() {
                             <div
                               className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                                 isSelected
-                                  ? "border-[#6D28D9] bg-[#6D28D9]"
+                                  ? "border-vybhz-purple bg-vybhz-purple"
                                   : "border-gray-300"
                               }`}
                             >
@@ -1367,7 +1367,7 @@ export default function BuyTicketsPage() {
             </div>
           </div>
 
-          <div className="bg-[#F5F5FA] border-b border-gray-200">
+          <div className="bg-vybhz-mist border-b border-gray-200">
             <div className="max-w-[1240px] mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-end sm:justify-between gap-3 text-[10px] sm:text-xs text-gray-500">
               {showSubtitleNotice ? (
                 <div className="hidden sm:flex items-center gap-1.5">
@@ -1421,7 +1421,7 @@ export default function BuyTicketsPage() {
                         setSelectedOtherFilters([]);
                         setSearchQuery("");
                       }}
-                      className="px-4 py-2 text-xs font-semibold bg-[#6D28D9] text-white rounded-lg hover:bg-[#5B21B6] transition shadow-xs"
+                      className="px-4 py-2 text-xs font-semibold bg-vybhz-purple text-white rounded-lg hover:bg-vybhz-purple transition shadow-xs"
                     >
                       Clear All Filters
                     </button>
@@ -1476,7 +1476,7 @@ export default function BuyTicketsPage() {
                             <div className="flex items-center gap-1.5">
                               <h3
                                 onClick={() => setSelectedCinemaInfo(venue)}
-                                className="text-xs sm:text-base font-bold text-gray-900 hover:text-[#6D28D9] transition leading-snug cursor-pointer truncate sm:whitespace-normal"
+                                className="text-xs sm:text-base font-bold text-gray-900 hover:text-vybhz-purple transition leading-snug cursor-pointer truncate sm:whitespace-normal"
                               >
                                 {venue.venue_name}
                               </h3>
@@ -1494,12 +1494,12 @@ export default function BuyTicketsPage() {
                         <button
                           type="button"
                           onClick={() => toggleFavorite(venue.venue_id)}
-                          className="text-gray-300 hover:text-[#6D28D9] p-1 transition cursor-pointer shrink-0"
+                          className="text-gray-300 hover:text-vybhz-purple p-1 transition cursor-pointer shrink-0"
                           title="Bookmark Cinema"
                         >
                           <Heart
                             className={`h-4 w-4 sm:h-5 sm:w-5 ${
-                              isFav ? "fill-[#6D28D9] text-[#6D28D9]" : ""
+                              isFav ? "fill-vybhz-purple text-vybhz-purple" : ""
                             }`}
                           />
                         </button>
@@ -1727,14 +1727,14 @@ export default function BuyTicketsPage() {
             <button
               type="button"
               onClick={handleOpenCityModal}
-              className="text-xs text-gray-500 hover:text-[#6D28D9] font-medium mb-3 transition cursor-pointer block mx-auto"
+              className="text-xs text-gray-500 hover:text-vybhz-purple font-medium mb-3 transition cursor-pointer block mx-auto"
             >
               Unable to find what you are looking for?
             </button>
             <button
               type="button"
               onClick={handleOpenCityModal}
-              className="border border-[#6D28D9] text-[#6D28D9] hover:bg-[#6D28D9] hover:text-white px-5 py-2 rounded-md text-xs font-semibold transition cursor-pointer"
+              className="border border-vybhz-purple text-vybhz-purple hover:bg-vybhz-purple hover:text-white px-5 py-2 rounded-md text-xs font-semibold transition cursor-pointer"
             >
               Change Location
             </button>
@@ -1778,7 +1778,7 @@ export default function BuyTicketsPage() {
               </div>
               <Link
                 to="/partner/become"
-                className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold text-xs px-5 py-2.5 rounded-md transition shrink-0 cursor-pointer shadow-xs whitespace-nowrap"
+                className="bg-vybhz-purple hover:bg-vybhz-pink text-white font-semibold text-xs px-5 py-2.5 rounded-md transition shrink-0 cursor-pointer shadow-xs whitespace-nowrap"
               >
                 Contact today!
               </Link>
@@ -1823,7 +1823,7 @@ export default function BuyTicketsPage() {
                       isOddOnCouple
                         ? "opacity-30 cursor-not-allowed text-gray-300"
                         : tempTicketCount === n
-                          ? "bg-[#7C3AED] text-white shadow-md font-bold cursor-pointer"
+                          ? "bg-vybhz-purple text-white shadow-md font-bold cursor-pointer"
                           : "text-gray-700 hover:bg-gray-100 cursor-pointer"
                     }`}
                   >
@@ -1863,7 +1863,7 @@ export default function BuyTicketsPage() {
               </div>
             </div>
 
-            <div className="bg-[#F8F9FA] border-t border-gray-100 py-2.5 px-4 text-center text-xs text-gray-600 flex items-center justify-center flex-wrap gap-1">
+            <div className="bg-vybhz-mist border-t border-gray-100 py-2.5 px-4 text-center text-xs text-gray-600 flex items-center justify-center flex-wrap gap-1">
               <span>Book the</span>
               <span className="inline-block w-3.5 h-3.5 border-2 border-[#E5A100] rounded-xs bg-[#FFF8E7] mx-0.5" />
               <span className="font-bold text-gray-800">Bestseller Seats</span>
@@ -1874,7 +1874,7 @@ export default function BuyTicketsPage() {
               <button
                 type="button"
                 onClick={handleTicketChangeConfirm}
-                className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold rounded-lg py-3 text-sm sm:text-base transition cursor-pointer shadow-xs"
+                className="w-full bg-vybhz-purple hover:bg-vybhz-purple text-white font-bold rounded-lg py-3 text-sm sm:text-base transition cursor-pointer shadow-xs"
               >
                 Select Seats
               </button>
@@ -1957,8 +1957,8 @@ export default function BuyTicketsPage() {
                 <Heart
                   className={`h-4 w-4 transition ${
                     favorites[selectedCinemaInfo.venue_id]
-                      ? "fill-[#6D28D9] text-[#6D28D9]"
-                      : "text-gray-400 group-hover:text-[#6D28D9]"
+                      ? "fill-vybhz-purple text-vybhz-purple"
+                      : "text-gray-400 group-hover:text-vybhz-purple"
                   }`}
                 />
                 <span className="text-xs font-semibold text-gray-700 group-hover:text-gray-900">

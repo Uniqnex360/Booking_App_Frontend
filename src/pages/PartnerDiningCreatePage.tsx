@@ -325,7 +325,7 @@ export default function PartnerDiningCreatePage() {
         <div className="mb-6">
           <Link
             to="/partner/dashboard"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-[#6D28D9] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-vybhz-purple transition-colors"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Partner Dashboard
           </Link>
@@ -334,7 +334,7 @@ export default function PartnerDiningCreatePage() {
         {/* Header Title Box */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200/80 shadow-xs mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <span className="p-2.5 rounded-xl bg-amber-50 text-[#6D28D9] border border-amber-200">
+            <span className="p-2.5 rounded-xl bg-amber-50 text-vybhz-purple border border-amber-200">
               <Utensils className="h-6 w-6" />
             </span>
             <div>
@@ -362,7 +362,7 @@ export default function PartnerDiningCreatePage() {
               onClick={() => setActiveTab(tab.id as any)}
               className={`py-3 px-5 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === tab.id
-                  ? "border-[#6D28D9] text-[#6D28D9]"
+                  ? "border-vybhz-purple text-vybhz-purple"
                   : "border-transparent text-gray-500 hover:text-gray-900"
               }`}
             >
@@ -455,7 +455,7 @@ export default function PartnerDiningCreatePage() {
                         onClick={() => setValue("price_range", tier.val)}
                         className={`p-3 rounded-xl border text-left transition-all ${
                           watchedPriceRange === tier.val
-                            ? "border-[#6D28D9] bg-rose-50/50 ring-2 ring-[#6D28D9]/20 text-[#6D28D9]"
+                            ? "border-vybhz-purple bg-rose-50/50 ring-2 ring-[#6A00D7]/20 text-vybhz-purple"
                             : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
                         }`}
                       >
@@ -481,7 +481,7 @@ export default function PartnerDiningCreatePage() {
                           onClick={() => toggleCuisine(c)}
                           className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${
                             isSelected
-                              ? "bg-[#6D28D9] text-white border-[#6D28D9]"
+                              ? "bg-vybhz-purple text-white border-vybhz-purple"
                               : "bg-gray-50 text-gray-700 border-gray-200 hover:border-gray-300"
                           }`}
                         >
@@ -513,7 +513,7 @@ export default function PartnerDiningCreatePage() {
                         onClick={() => setValue("age_restriction", opt.val)}
                         className={`p-2.5 rounded-xl border text-left transition-all ${
                           watchedAgeRestriction === opt.val
-                            ? "border-[#6D28D9] bg-rose-50/50 ring-2 ring-[#6D28D9]/20 text-[#6D28D9]"
+                            ? "border-vybhz-purple bg-rose-50/50 ring-2 ring-[#6A00D7]/20 text-vybhz-purple"
                             : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
                         }`}
                       >
@@ -587,7 +587,7 @@ export default function PartnerDiningCreatePage() {
                 <Button
                   type="button"
                   onClick={() => setActiveTab("schedule")}
-                  className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white"
+                  className="bg-vybhz-purple hover:bg-vybhz-pink text-white"
                 >
                   Next: Schedule & Timing <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -645,7 +645,7 @@ export default function PartnerDiningCreatePage() {
                 <Button
                   type="button"
                   onClick={() => setActiveTab("pricing")}
-                  className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white"
+                  className="bg-vybhz-purple hover:bg-vybhz-pink text-white"
                 >
                   Next: Dining Packages <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -677,7 +677,7 @@ export default function PartnerDiningCreatePage() {
                       max_per_booking: 6,
                     })
                   }
-                  className="text-xs text-[#6D28D9] border-[#6D28D9]"
+                  className="text-xs text-vybhz-purple border-vybhz-purple"
                 >
                   <Plus className="h-3.5 w-3.5 mr-1" /> Add Package Tier
                 </Button>
@@ -751,7 +751,7 @@ export default function PartnerDiningCreatePage() {
                 <Button
                   type="button"
                   onClick={() => setActiveTab("media")}
-                  className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white"
+                  className="bg-vybhz-purple hover:bg-vybhz-pink text-white"
                 >
                   Next: Cover Photo <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -815,7 +815,7 @@ export default function PartnerDiningCreatePage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white px-8 font-bold"
+                  className="bg-vybhz-purple hover:bg-vybhz-pink text-white px-8 font-bold"
                 >
                   {isSubmitting ? (
                     <>

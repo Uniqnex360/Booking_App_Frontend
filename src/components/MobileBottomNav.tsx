@@ -117,7 +117,7 @@ export function MobileBottomNav() {
     <>
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] pb-[env(safe-area-inset-bottom,0px)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-vybhz-surface border-t border-vybhz-line shadow-[0_-2px_10px_rgba(0,0,0,0.05)] pb-[env(safe-area-inset-bottom,0px)]"
       >
         <div className="flex items-center justify-around h-14 sm:h-16 px-2">
           {navItems.map((item) => {
@@ -131,8 +131,8 @@ export function MobileBottomNav() {
                   onClick={item.onClick}
                   className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors select-none cursor-pointer ${
                     item.isActive
-                      ? "text-[#6D28D9] font-bold"
-                      : "text-gray-500 hover:text-gray-800 font-medium"
+                      ? "text-vybhz-purple font-bold"
+                      : "text-vybhz-slate hover:text-vybhz-ink font-medium"
                   }`}
                 >
                   <div className="relative">
@@ -146,7 +146,7 @@ export function MobileBottomNav() {
                   </div>
                   <span
                     className={`text-[10px] sm:text-xs mt-1 transition-all ${
-                      item.isActive ? "font-bold text-[#6D28D9]" : "font-medium text-gray-500"
+                      item.isActive ? "font-bold text-vybhz-purple" : "font-medium text-vybhz-slate"
                     }`}
                   >
                     {item.label}
@@ -173,8 +173,8 @@ export function MobileBottomNav() {
                 }}
                 className={`flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors select-none ${
                   item.isActive
-                    ? "text-[#6D28D9] font-bold"
-                    : "text-gray-500 hover:text-gray-800 font-medium"
+                    ? "text-vybhz-purple font-bold"
+                    : "text-vybhz-slate hover:text-vybhz-ink font-medium"
                 }`}
               >
                 <div className="relative">
@@ -188,7 +188,7 @@ export function MobileBottomNav() {
                 </div>
                 <span
                   className={`text-[10px] sm:text-xs mt-1 transition-all ${
-                    item.isActive ? "font-bold text-[#6D28D9]" : "font-medium text-gray-500"
+                    item.isActive ? "font-bold text-vybhz-purple" : "font-medium text-vybhz-slate"
                   }`}
                 >
                   {item.label}

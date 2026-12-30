@@ -350,7 +350,7 @@ export default function BecomePartnerPage() {
             You are already registered and approved as a verified partner for <strong>{existingPartner.business_name}</strong>.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button asChild className="bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold px-6 py-2.5 rounded-xl shadow-md cursor-pointer">
+            <Button asChild className="bg-vybhz-purple hover:bg-vybhz-pink text-white font-bold px-6 py-2.5 rounded-xl shadow-md cursor-pointer">
               <Link to={targetDashboard}>Go to Partner Portal</Link>
             </Button>
             <Button
@@ -387,10 +387,10 @@ export default function BecomePartnerPage() {
       <div className="min-h-screen bg-slate-50">
         <Header />
         <div className="mx-auto max-w-2xl px-4 pt-32 pb-20 text-center">
-          <Clock className="mx-auto h-16 w-16 text-[#6D28D9] mb-4" />
+          <Clock className="mx-auto h-16 w-16 text-vybhz-purple mb-4" />
           <h1 className="text-3xl font-serif font-bold">Application Under Review</h1>
           <p className="text-slate-500 mt-2">You have already submitted an application for <strong>{existingPartner.business_name}</strong>.</p>
-          <Button asChild className="mt-6 bg-[#6D28D9]">
+          <Button asChild className="mt-6 bg-vybhz-purple">
             <Link to="/partner/dashboard">Go to Dashboard</Link>
           </Button>
         </div>
@@ -402,10 +402,10 @@ export default function BecomePartnerPage() {
       <Header />
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#8B5CF6] via-[#6D28D9] to-[#2E1065]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#E4007F] via-[#6A00D7] to-[#2E1065]">
         <div className="absolute inset-0 " />
-        <div className="absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#6D28D9]/20 blur-3xl" />
-        <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-wine-400/10 blur-3xl" />
+        <div className="absolute -right-20 top-0 h-72 w-72 rounded-full bg-vybhz-purple/20 blur-3xl" />
+        <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-vybhz-pink/15 blur-3xl" />
         <div className="relative mx-auto max-w-4xl pt-32 px-4 py-16 text-center sm:px-6 lg:px-8">
           <div className="mx-auto mb-4  flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 backdrop-blur">
             <Sparkles className="h-8 w-8 text-slate-900" />
@@ -434,7 +434,7 @@ export default function BecomePartnerPage() {
   )}
         <Link
           to="/"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-[#8B5CF6]"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-vybhz-pink"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to home
@@ -451,7 +451,7 @@ export default function BecomePartnerPage() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-[#6D28D9]" />
+              <Sparkles className="w-4 h-4 text-vybhz-purple" />
               Experience & Dining Partner
             </button>
             <button
@@ -463,7 +463,7 @@ export default function BecomePartnerPage() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Film className="w-4 h-4 text-[#6D28D9]" />
+              <Film className="w-4 h-4 text-vybhz-purple" />
               Cinema & Multiplex Operator
             </button>
           </div>
@@ -585,7 +585,7 @@ export default function BecomePartnerPage() {
                       placeholder="e.g., We use Vista ticketing software / Looking for direct gateway settlement / 4 screens in Lulu Mall."
                       value={theatreData.message}
                       onChange={(e) => setTheatreData({ ...theatreData, message: e.target.value })}
-                      className="mt-1 w-full rounded-md border border-slate-200 p-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#6D28D9]"
+                      className="mt-1 w-full rounded-md border border-slate-200 p-2.5 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-vybhz-purple"
                       rows={3}
                     />
                   </div>
@@ -593,7 +593,7 @@ export default function BecomePartnerPage() {
                   <Button
                     type="submit"
                     disabled={submittingTheatre}
-                    className="w-full bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-semibold py-2.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-4"
+                    className="w-full bg-vybhz-purple hover:bg-vybhz-pink text-white font-semibold py-2.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-4"
                   >
                     {submittingTheatre ? (
                       <>
@@ -626,7 +626,7 @@ export default function BecomePartnerPage() {
               <Label className="text-sm font-medium">Partner Category *</Label>
               <select
                 {...register('partner_type')}
-                className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-[#6D28D9]"
+                className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-vybhz-purple"
               >
                 <option value="experience_partner">Dining & Culinary Experience Partner</option>
                 <option value="retail_chain">Fashion & Retail Chain (Multi-Branch Showrooms)</option>
@@ -777,7 +777,7 @@ export default function BecomePartnerPage() {
             <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 sm:p-5">
               <div>
                 <h4 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <FileCheck className="h-4 w-4 text-[#6D28D9]" />
+                  <FileCheck className="h-4 w-4 text-vybhz-purple" />
                   KYC Verification Documents
                 </h4>
                 <p className="mt-0.5 text-xs text-slate-500">
@@ -869,11 +869,11 @@ export default function BecomePartnerPage() {
                       />
                       <label
                         htmlFor="gst_file_input"
-                        className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-white p-4 text-center cursor-pointer transition-colors hover:border-[#6D28D9] hover:bg-[#6D28D9]/5"
+                        className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-white p-4 text-center cursor-pointer transition-colors hover:border-vybhz-purple hover:bg-vybhz-purple/5"
                       >
                         {uploadingGst ? (
                           <div className="flex flex-col items-center gap-1.5 py-2">
-                            <Loader2 className="h-6 w-6 animate-spin text-[#6D28D9]" />
+                            <Loader2 className="h-6 w-6 animate-spin text-vybhz-purple" />
                             <span className="text-xs font-medium text-slate-600">Uploading & verifying GST doc...</span>
                           </div>
                         ) : (
@@ -981,11 +981,11 @@ export default function BecomePartnerPage() {
                       />
                       <label
                         htmlFor="pan_file_input"
-                        className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-white p-4 text-center cursor-pointer transition-colors hover:border-[#6D28D9] hover:bg-[#6D28D9]/5"
+                        className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-white p-4 text-center cursor-pointer transition-colors hover:border-vybhz-purple hover:bg-vybhz-purple/5"
                       >
                         {uploadingPan ? (
                           <div className="flex flex-col items-center gap-1.5 py-2">
-                            <Loader2 className="h-6 w-6 animate-spin text-[#6D28D9]" />
+                            <Loader2 className="h-6 w-6 animate-spin text-vybhz-purple" />
                             <span className="text-xs font-medium text-slate-600">Uploading & verifying PAN doc...</span>
                           </div>
                         ) : (
@@ -1016,7 +1016,7 @@ export default function BecomePartnerPage() {
             <Button
               type="submit"
               disabled={submitting}
-              className="h-11 w-full rounded-xl bg-[#6D28D9] text-sm font-semibold shadow-sm transition-all hover:bg-[#8B5CF6] hover:shadow-md"
+              className="h-11 w-full rounded-xl bg-vybhz-purple text-sm font-semibold shadow-sm transition-all hover:bg-vybhz-pink hover:shadow-md"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

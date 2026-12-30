@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Heart, ChevronDown } from 'lucide-react';
+import { Search, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Header } from '@/components/Header';
@@ -35,40 +35,25 @@ export default function VenuesPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5]" style={{ fontFamily: "'Roboto', sans-serif !important" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-      
-      <style>{`
-        * { font-family: 'Roboto', sans-serif !important; }
-      `}</style>
-
+    <div className="min-h-screen bg-vybhz-mist text-vybhz-ink pb-20 md:pb-0 font-sans">
       <Header />
 
-      <main className="pt-[104px] pb-20">
-        <div className="mx-auto max-w-[1240px] px-4 mt-8">
-          
+      <main className="pt-[calc(80px+env(safe-area-inset-top,0px))] lg:pt-[104px] pb-20">
+        <div className="mx-auto max-w-[1240px] px-4 mt-6 sm:mt-8">
           {/* Top Bar with Title and Controls */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-            <h1 className="text-[24px] font-bold text-[#333333] tracking-tight">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 sm:mb-8 gap-4">
+            <h1 className="text-xl sm:text-2xl font-bold text-vybhz-ink tracking-tight">
               Venues For Events In {activeCity}
             </h1>
 
-            <div className="flex items-center gap-4">
-              {/* Category Select Mockup */}
-              <div className="relative group">
-                <button className="flex items-center justify-between w-[140px] bg-white border border-[#EEEEEE] rounded-[4px] px-3 py-2 text-[14px] text-[#333333]">
-                  <span>Events</span>
-                  <ChevronDown className="h-4 w-4 text-[#999999]" />
-                </button>
-              </div>
-
+            <div className="flex items-center gap-3 w-full md:w-auto">
               {/* Search Bar */}
-              <div className="relative w-full md:w-[300px]">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#999999]" />
+              <div className="relative w-full md:w-[320px]">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-vybhz-slate" />
                 <input
                   type="text"
                   placeholder="Search by venues or area"
-                  className="w-full bg-white border border-[#EEEEEE] rounded-[4px] pl-10 pr-4 py-2 text-[14px] text-[#333333] focus:outline-none placeholder:text-[#BBBBBB]"
+                  className="w-full bg-vybhz-surface border border-vybhz-line rounded-xl pl-10 pr-4 py-2.5 text-sm text-vybhz-ink focus:outline-none focus:border-vybhz-purple placeholder:text-vybhz-slate/70 shadow-xs"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -78,27 +63,27 @@ export default function VenuesPage() {
 
           {/* Venue Grid */}
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="h-32 bg-white rounded-[8px] border border-[#EEEEEE] animate-pulse" />
+                <div key={i} className="h-32 bg-vybhz-surface rounded-2xl border border-vybhz-line animate-pulse" />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {filteredVenues.map((venue, idx) => (
-                <div 
-                  key={idx} 
-                  className="bg-white p-5 rounded-[8px] border border-[#EEEEEE] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex gap-4 transition-shadow hover:shadow-md cursor-pointer"
+                <div
+                  key={idx}
+                  className="bg-vybhz-surface p-5 rounded-2xl border border-vybhz-line shadow-xs flex gap-4 transition hover:border-vybhz-purple/40 hover:shadow-md"
                 >
-                  <div className="pt-1">
-                    <Heart className="h-[18px] w-[18px] text-[#999999] stroke-[1.5px]" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vybhz-mist text-vybhz-purple">
+                    <MapPin className="h-5 w-5" />
                   </div>
-                  
-                  <div className="flex flex-col">
-                    <h3 className="text-[16px] font-bold text-[#333333] mb-1 leading-tight tracking-tight">
+
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="text-base font-bold text-vybhz-ink mb-1 leading-tight tracking-tight">
                       {venue.venue_name}: {venue.city}
                     </h3>
-                    <p className="text-[13px] text-[#666666] leading-[1.6] line-clamp-2">
+                    <p className="text-sm text-vybhz-slate leading-relaxed line-clamp-2">
                       {venue.venue_address || 'Address details not available'}
                     </p>
                   </div>
@@ -108,8 +93,8 @@ export default function VenuesPage() {
           )}
 
           {!loading && filteredVenues.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-[#999999]">No venues found matching your search.</p>
+            <div className="text-center py-20 bg-vybhz-surface rounded-2xl border border-vybhz-line">
+              <p className="text-vybhz-slate">No venues found matching your search.</p>
             </div>
           )}
         </div>

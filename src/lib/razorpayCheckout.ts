@@ -2,6 +2,10 @@ import { api, unwrap } from "@/api/client";
 import { loadScript } from "@/utils/loadScript";
 import { Capacitor } from "@capacitor/core";
 import { Checkout } from "capacitor-razorpay";
+import {
+  buildRazorpayDisplayConfig,
+  type RazorpayMethod,
+} from "@/components/checkout/PaymentMethodSelector";
 
 export type PayResult =
   | { kind: "PAID"; bookingId: string; refCode?: string }
@@ -21,6 +25,7 @@ export async function payForBooking(opts: {
   bookingId: string;
   description: string;
   prefill: { name?: string; email?: string; contact?: string };
+  preferredMethod?: RazorpayMethod;
   onConfirming?: () => void;
 }): Promise<PayResult> {
   // Always create the order fresh on Pay click, so the amount includes food.
@@ -44,7 +49,7 @@ export async function payForBooking(opts: {
           name: "Vybhz Cinemas",
           description: opts.description,
           prefill: opts.prefill,
-          theme: { color: "#6D28D9" },
+          theme: { color: "#6A00D7" },
         } as any),
       });
       // result.response may be a JSON string or an object depending on platform/SDK version
@@ -96,7 +101,10 @@ export async function payForBooking(opts: {
       name: "Vybhz Cinemas",
       description: opts.description,
       prefill: opts.prefill,
-      theme: { color: "#6D28D9" },
+      theme: { color: "#6A00D7" },
+      ...(opts.preferredMethod
+        ? { config: buildRazorpayDisplayConfig(opts.preferredMethod) }
+        : {}),
       handler: async (r: any) => {
         opts.onConfirming?.();
         try {

@@ -27,6 +27,7 @@ import { OAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { signInWithGoogleNative } from '@/lib/googleAuth';
 import { signInWithAppleNative } from '@/lib/appleAuth';
+import { syncLocalWishlistOnLogin } from '@/api/wishlist.api';
 
 
 interface AuthContextValue {
@@ -145,6 +146,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     fetchUser();
   }, [fetchUser]);
+
+  useEffect(() => {
+    if (user?.id) {
+      syncLocalWishlistOnLogin();
+    }
+  }, [user?.id]);
 
   const signIn = async (payload: LoginPayload) => {
     try {

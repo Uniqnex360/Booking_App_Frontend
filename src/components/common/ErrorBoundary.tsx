@@ -57,9 +57,9 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-[#F5F5FA] flex items-center justify-center p-4">
+        <div className="min-h-screen bg-vybhz-mist flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-gray-200 shadow-xl max-w-md w-full p-6 text-center space-y-4">
-            <div className="w-14 h-14 bg-rose-50 text-[#6D28D9] rounded-full flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 bg-rose-50 text-vybhz-purple rounded-full flex items-center justify-center mx-auto">
               <AlertCircle className="w-8 h-8" />
             </div>
 
@@ -84,7 +84,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#6D28D9] text-white font-semibold text-sm hover:bg-[#8B5CF6] transition cursor-pointer shadow-sm"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-vybhz-purple text-white font-semibold text-sm hover:bg-vybhz-pink transition cursor-pointer shadow-sm"
               >
                 <RotateCw className="w-4 h-4" />
                 Reload Page

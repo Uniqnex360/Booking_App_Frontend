@@ -67,7 +67,7 @@ export function TermsModal({
         <div className="px-5 py-4 overflow-y-auto max-h-[55vh]">
           <ul className="list-disc list-outside pl-4 space-y-2.5 text-xs text-gray-700 leading-relaxed">
             {list.map((t, i) => (
-              <li key={i} className="marker:text-[#6D28D9]">
+              <li key={i} className="marker:text-vybhz-purple">
                 {t}
               </li>
             ))}
@@ -87,7 +87,7 @@ export function TermsModal({
             type="button"
             disabled={isLoading}
             onClick={onAccept}
-            className="flex-1 bg-[#6D28D9] hover:bg-[#8B5CF6] active:bg-[#43071c] disabled:opacity-60 text-white font-bold py-3 rounded-xl text-sm cursor-pointer flex items-center justify-center gap-2 shadow-sm transition"
+            className="flex-1 bg-vybhz-purple hover:bg-vybhz-pink active:bg-vybhz-purple disabled:opacity-60 text-white font-bold py-3 rounded-xl text-sm cursor-pointer flex items-center justify-center gap-2 shadow-sm transition"
           >
             {isLoading ? (
               <>
