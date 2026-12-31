@@ -50,7 +50,7 @@ workflows:
       - name: Set build number
         script: |
           cd ios/App
-          agvtool new-version -all $BUILD_NUMBER
+          agvtool new-version -all $((BUILD_NUMBER + 56))
 
       - name: Build IPA binary
         script: |
